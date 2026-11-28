@@ -95,6 +95,17 @@ def ticker_mapping(payload: dict[str, Any]) -> dict[str, str]:
     return output
 
 
+def resolve_cik(ticker: str, mapping: dict[str, str], config: dict[str, Any]) -> str | None:
+    """Use a documented historical issuer override only where one is configured."""
+    override = config.get("issuer_overrides", {}).get(ticker)
+    if override:
+        cik = str(override.get("cik", "")).zfill(10)
+        if not cik.isdigit():
+            raise ValueError(f"{ticker}: configured issuer override has an invalid CIK")
+        return cik
+    return mapping.get(ticker)
+
+
 def write_new(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
@@ -134,7 +145,7 @@ def collect_snapshot(output_root: Path | None = None, config_path: Path = CONFIG
         files.append(manifest_entry(staging, "company_tickers.json", "ticker_mapping", None, None, TICKER_URL))
 
         for ticker in config["tickers"]:
-            cik = mapping.get(ticker)
+            cik = resolve_cik(ticker, mapping, config)
             if not cik:
                 failures.append({"ticker": ticker, "reason": "not in SEC ticker mapping"})
                 continue
@@ -176,6 +187,7 @@ def collect_snapshot(output_root: Path | None = None, config_path: Path = CONFIG
             "purpose": config["purpose"], "availability_rule": config["availability_rule"],
             "approved_candidate_concepts": config["approved_candidate_concepts"],
             "not_approved_for_model_features": config["not_approved_for_model_features"],
+            "issuer_overrides": config.get("issuer_overrides", {}),
             "requested_tickers": config["tickers"], "files": files, "failed": failures,
             "status": "complete" if not failures else "incomplete",
             "important_limitations": [

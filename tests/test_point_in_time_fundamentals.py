@@ -1,10 +1,15 @@
 """Point-in-time SEC feature invariants using small dated filings."""
 
 import unittest
+import hashlib
+import json
+from pathlib import Path
 
 import pandas as pd
 
-from src.data_pipeline.build_point_in_time_fundamentals import build_panel, resolve_fact_versions, extract_instant_facts
+from src.data_pipeline.build_point_in_time_fundamentals import (
+    build_panel, resolve_fact_versions, extract_instant_facts, run,
+)
 
 
 def row(field, end, filed, accession, value):
@@ -64,6 +69,18 @@ class FundamentalPanelTests(unittest.TestCase):
         selected, conflicts = resolve_fact_versions(facts)
         self.assertTrue(selected.empty)
         self.assertEqual(len(conflicts), 2)
+
+    def test_run_rejects_snapshot_that_has_not_passed_validation(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as temp:
+            sec_dir = Path(temp) / "sec"
+            sec_dir.mkdir()
+            (sec_dir / "metadata.json").write_text(json.dumps({
+                "schema_version": 1, "status": "incomplete", "requested_tickers": ["A"] * 50,
+                "files": [], "failed": [],
+            }), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                run(sec_dir=sec_dir)
 
 
 if __name__ == "__main__":

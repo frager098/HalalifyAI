@@ -2,7 +2,9 @@ import hashlib
 import gzip
 import json
 
-from src.data_pipeline.collect_sec_point_in_time_snapshot import fetch_bytes, load_config, ticker_mapping
+from src.data_pipeline.collect_sec_point_in_time_snapshot import (
+    fetch_bytes, load_config, resolve_cik, ticker_mapping,
+)
 from src.data_pipeline.validate_sec_point_in_time_snapshot import validate_snapshot
 
 
@@ -43,6 +45,12 @@ def test_config_has_exactly_50_unique_tickers():
 
 def test_ticker_mapping_normalizes_cik_and_ticker():
     assert ticker_mapping({"0": {"ticker": "aapl", "cik_str": 320193}}) == {"AAPL": "0000320193"}
+
+
+def test_documented_historical_issuer_override_wins_over_current_ticker_map():
+    config = {"issuer_overrides": {"XOM": {"cik": "0000034088"}}}
+    assert resolve_cik("XOM", {"XOM": "0002115436"}, config) == "0000034088"
+    assert resolve_cik("AAPL", {"AAPL": "0000320193"}, config) == "0000320193"
 
 
 def test_fetch_bytes_unpacks_gzip_response(monkeypatch):
