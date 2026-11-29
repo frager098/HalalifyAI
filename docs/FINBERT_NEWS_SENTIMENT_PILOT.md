@@ -23,6 +23,12 @@ but the requested historical range returned no coverage. If it is zero, the
 account's News entitlement or credentials need checking. In either case, do
 not treat an empty snapshot as usable sentiment data.
 
+To test one exact historical range without writing files, add both dates:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.probe_alpaca_news_access --ticker AAPL --start 2025-01-01T00:00:00Z --end 2025-12-31T23:59:59Z
+```
+
 ## Run order
 
 From the HalalifyAI folder in Git Bash, first install the optional scorer
