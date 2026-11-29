@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "stage": "research_sentiment_data_pilot",
+  "status": "approved_for_collection_not_approved_as_model_feature",
+  "purpose": "Collect a small, timestamped Alpaca News sample before selecting or evaluating a sentiment scorer.",
+  "provider": "alpaca_news",
+  "endpoint": "https://data.alpaca.markets/v1beta1/news",
+  "tickers": ["AAPL", "MSFT", "NVDA"],
+  "start": "2024-01-01T00:00:00Z",
+  "end": "2024-12-31T23:59:59Z",
+  "sort": "asc",
+  "page_limit": 50,
+  "include_content": false,
+  "request_delay_seconds": 0.25,
+  "availability_rule": "Use an article only after its created_at timestamp. This pilot produces evidence only; it does not join news to model rows.",
+  "excluded_from_current_model": true,
+  "limitations": [
+    "News coverage is provider-specific and is not a complete record of all public information.",
+    "Headlines and summaries are raw text, not positive or negative sentiment labels.",
+    "A scorer must be selected and tested on chronological folds before sentiment enters a prediction model."
+  ]
+}
