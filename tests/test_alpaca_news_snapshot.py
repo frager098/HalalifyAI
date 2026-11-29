@@ -60,7 +60,7 @@ def test_fetch_page_unpacks_compressed_alpaca_response(monkeypatch):
 def test_valid_snapshot_and_daily_table(tmp_path):
     root = make_snapshot(tmp_path)
     assert validate_snapshot(root)["status"] == "passed"
-    output = build_daily_table(root)
+    output = build_daily_table(root, tmp_path / "daily_table")
     daily = (output / "daily_news_coverage.csv").read_text(encoding="utf-8")
     assert "AAPL,2024-01-02,1,1" in daily
     assert json.loads((output / "metadata.json").read_text())["is_sentiment_score"] is False
