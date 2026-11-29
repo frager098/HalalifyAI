@@ -10,6 +10,19 @@ stock is halal, or train the HalalifyAI return/risk model.
 This first pilot intentionally uses only AAPL, MSFT, and NVDA during 2024.
 It must not be joined to the 50-stock model yet.
 
+## If the snapshot has zero articles
+
+Do not score an empty table. First run this read-only diagnostic:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.probe_alpaca_news_access --ticker AAPL
+```
+
+If `latest_articles_returned` is above zero, Alpaca News works for the account
+but the requested historical range returned no coverage. If it is zero, the
+account's News entitlement or credentials need checking. In either case, do
+not treat an empty snapshot as usable sentiment data.
+
 ## Run order
 
 From the HalalifyAI folder in Git Bash, first install the optional scorer

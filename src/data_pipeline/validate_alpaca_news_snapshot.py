@@ -68,6 +68,12 @@ def validate_snapshot(snapshot_dir: Path) -> dict[str, Any]:
             else:
                 ticker_counts[expected] += 1
 
+    # A technically well-formed empty response is not useful evidence for a
+    # sentiment experiment. Treat it as a failed collection, rather than
+    # letting later scoring fail with a much less clear "no articles" result.
+    if not article_ids:
+        failures.append({"reason": "no_articles_collected"})
+
     passed = metadata.get("status") == "complete" and not metadata.get("failed") and not failures
     return {
         "snapshot": snapshot_dir.name, "status": "passed" if passed else "failed",

@@ -70,3 +70,16 @@ def test_tampered_news_snapshot_fails(tmp_path):
     report = validate_snapshot(make_snapshot(tmp_path, tamper=True))
     assert report["status"] == "failed"
     assert report["problems"][0]["reason"] == "missing_or_checksum_mismatch"
+
+
+def test_empty_news_snapshot_fails_validation(tmp_path):
+    root = make_snapshot(tmp_path)
+    page = root / "AAPL_0001.json"
+    page.write_text(json.dumps({"news": []}), encoding="utf-8")
+    metadata = json.loads((root / "metadata.json").read_text(encoding="utf-8"))
+    metadata["pages"][0]["article_count"] = 0
+    metadata["pages"][0]["sha256"] = digest(page)
+    (root / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+    report = validate_snapshot(root)
+    assert report["status"] == "failed"
+    assert report["problems"][-1]["reason"] == "no_articles_collected"
