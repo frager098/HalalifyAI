@@ -1,6 +1,7 @@
 import json
 
 from src.data_pipeline.collect_sec_filing_text_snapshot import select_filings
+from src.data_pipeline.validate_sec_filing_text_snapshot import is_sec_html_or_inline_xbrl
 from src.features.extract_sec_filing_management_discussion import extract_management_discussion
 from src.features.score_sec_filing_text_sentiment import chunk_text
 
@@ -31,3 +32,8 @@ def test_extract_10k_item_7_body():
 def test_chunk_text_preserves_all_words_in_order():
     chunks = chunk_text("one two three four five", size=2)
     assert chunks == ["one two", "three four", "five"]
+
+
+def test_validator_accepts_xml_prefixed_inline_xbrl():
+    content = b"<?xml version='1.0'?>\n<!-- filing -->\n<html xmlns:ix='http://www.xbrl.org/2013/inlineXBRL'>"
+    assert is_sec_html_or_inline_xbrl(content)

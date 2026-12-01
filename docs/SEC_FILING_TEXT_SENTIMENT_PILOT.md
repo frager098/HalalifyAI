@@ -37,6 +37,13 @@ Copy the timestamped folder printed by the command. Then validate it:
 .venv/Scripts/python.exe -m src.data_pipeline.validate_sec_filing_text_snapshot data/raw/sec_filing_text/NEW_TIMESTAMP
 ```
 
+If you already created an older validation report before the Inline XBRL
+validator update, preserve it and write the corrected check under a new name:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.validate_sec_filing_text_snapshot data/raw/sec_filing_text/NEW_TIMESTAMP --report-name validation_report_after_inline_xbrl_fix.json
+```
+
 Only after it says `"status": "passed"`, extract the MD&A sections:
 
 ```bash
