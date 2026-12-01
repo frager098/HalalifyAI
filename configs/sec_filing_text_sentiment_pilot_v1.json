@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "stage": "research_sec_filing_text_sentiment_pilot",
+  "status": "approved_for_collection_not_approved_as_model_feature",
+  "purpose": "Collect and score Apple 2024 SEC filing management-discussion text as a free, dated sentiment research pilot.",
+  "ticker": "AAPL",
+  "forms": ["10-Q", "10-K"],
+  "filing_start": "2024-01-01",
+  "filing_end": "2024-12-31",
+  "request_delay_seconds": 0.25,
+  "sections": {
+    "10-Q": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations",
+    "10-K": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations"
+  },
+  "availability_rule": "A filing-text score is usable only from the next calendar day after the SEC filing date. A future model join must select only eligible filings.",
+  "excluded_from_current_model": true,
+  "limitations": [
+    "SEC filing text is management disclosure, not independent news coverage.",
+    "The pilot uses one issuer and cannot be joined to the existing 50-stock model.",
+    "Heading-based extraction must be reviewed on a small sample before expansion."
+  ]
+}

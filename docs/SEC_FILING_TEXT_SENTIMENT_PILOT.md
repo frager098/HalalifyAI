@@ -1,0 +1,66 @@
+# SEC filing-text sentiment pilot
+
+## What this is
+
+This is a free replacement for unavailable historical newspaper-news data.
+It collects Apple’s official 2024 SEC 10-Q and 10-K filing pages, then extracts
+the Management Discussion and Analysis (MD&A) section. FinBERT can later score
+the financial language in that text.
+
+It is **not news sentiment**. It is **management disclosure sentiment**. It
+does not decide Shariah compliance and is not yet part of the prediction model.
+
+## Why it is historically safe
+
+Each report has an SEC filing date. Its text becomes eligible only from the
+next calendar day after that date. We never use a report merely because its
+financial quarter ended earlier.
+
+## Run order
+
+Set the SEC identifier in Git Bash for this terminal only:
+
+```bash
+export SEC_USER_AGENT="HalalifyAI FYP your-email@example.com"
+```
+
+Collect Apple’s four 2024 10-Q/10-K primary filing pages from the already
+validated SEC snapshot:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.collect_sec_filing_text_snapshot data/raw/sec_snapshots/20261128T170255Z
+```
+
+Copy the timestamped folder printed by the command. Then validate it:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.validate_sec_filing_text_snapshot data/raw/sec_filing_text/NEW_TIMESTAMP
+```
+
+Only after it says `"status": "passed"`, extract the MD&A sections:
+
+```bash
+.venv/Scripts/python.exe -m src.features.extract_sec_filing_management_discussion data/raw/sec_filing_text/NEW_TIMESTAMP
+```
+
+The result is local, Git-ignored evidence under:
+
+```text
+data/interim/sec_filing_text/NEW_TIMESTAMP/management_discussion_sections.csv
+```
+
+Open that CSV and inspect the four rows before FinBERT is used. Confirm that
+each row starts with Item 2 (10-Q) or Item 7 (10-K) and looks like Apple’s
+management discussion—not a contents page or unrelated section.
+
+After that review, score the sections with the FinBERT packages already
+installed for the earlier pilot:
+
+```bash
+.venv/Scripts/python.exe -m src.features.score_sec_filing_text_sentiment data/interim/sec_filing_text/NEW_TIMESTAMP
+```
+
+This creates `finbert_sentiment/filing_text_sentiment.csv`. Each filing has
+average positive, negative, neutral and `mean_sentiment_score` values. The
+score becomes eligible **the day after that filing's SEC filing date**. It is
+not a price-return percentage and it does not train the model yet.
