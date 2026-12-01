@@ -48,7 +48,13 @@ def section_patterns(form: str) -> tuple[re.Pattern[str], re.Pattern[str], str]:
     if form == "10-K":
         return (
             re.compile(r"ITEM\s+7\.?\s+MANAGEMENT.{0,180}?DISCUSSION.{0,180}?ANALYSIS", re.I),
-            re.compile(r"ITEM\s+(?:7A|8)\.?(?:\s|$)", re.I),
+            # Do not stop at a sentence that merely mentions "Item 8". SEC
+            # reports commonly cite that item inside MD&A. Match the actual
+            # following heading wording instead.
+            re.compile(
+                r"ITEM\s+(?:7A\.?\s+QUANTITATIVE\s+AND\s+QUALITATIVE\s+DISCLOSURES\s+ABOUT\s+MARKET\s+RISK|8\.?\s+FINANCIAL\s+STATEMENTS\s+AND\s+SUPPLEMENTARY\s+DATA)",
+                re.I,
+            ),
             "Item 7 MD&A",
         )
     raise ValueError(f"Unsupported form: {form}")

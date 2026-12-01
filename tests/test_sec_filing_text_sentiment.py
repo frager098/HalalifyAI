@@ -23,7 +23,9 @@ def test_extract_10q_item_2_body_not_table_of_contents():
 
 
 def test_extract_10k_item_7_body():
-    text = "ITEM 7. MANAGEMENT DISCUSSION AND ANALYSIS " + "body " * 150 + " ITEM 7A. QUANTITATIVE DISCLOSURES"
+    text = ("ITEM 7. MANAGEMENT DISCUSSION AND ANALYSIS " + "body " * 100
+            + " Item 8 of this Form 10-K is mentioned here. " + "body " * 100
+            + " ITEM 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK")
     extracted, section = extract_management_discussion(text, "10-K")
     assert section == "Item 7 MD&A"
     assert "body" in extracted
