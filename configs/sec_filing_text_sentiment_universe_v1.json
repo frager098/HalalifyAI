@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "stage": "research_sec_filing_text_sentiment_universe",
+  "status": "approved_for_collection_not_approved_as_model_feature",
+  "purpose": "Build a timestamped, pre-2026 SEC filing-text research dataset for the existing 50-stock universe.",
+  "tickers": ["AAPL", "MSFT", "NVDA", "AMD", "AVGO", "ORCL", "ADBE", "CRM", "CSCO", "INTC", "GOOGL", "META", "NFLX", "AMZN", "TSLA", "HD", "LOW", "NKE", "SBUX", "MCD", "COST", "WMT", "JNJ", "LLY", "ABBV", "MRK", "TMO", "ABT", "DHR", "CAT", "DE", "HON", "UPS", "UNP", "GE", "XOM", "CVX", "COP", "SLB", "JPM", "BAC", "GS", "MS", "V", "MA", "PG", "KO", "PEP", "LIN", "NEE"],
+  "forms": ["10-Q", "10-K"],
+  "filing_start": "2020-01-01",
+  "filing_end": "2025-12-31",
+  "request_delay_seconds": 0.25,
+  "availability_rule": "A filing-text score is usable only from the next calendar day after the SEC filing date. A trading-session join must use only eligible scores.",
+  "excluded_from_current_model": true,
+  "limitations": ["SEC filing text is management disclosure, not independent news coverage.", "This research dataset must be evaluated chronologically before any model use.", "The current Phase 9 contract excludes SEC features; no current selected model is changed."]
+}

@@ -27,8 +27,10 @@ def sha256(path: Path) -> str:
 
 def load_config(path: Path = CONFIG) -> dict[str, Any]:
     config = json.loads(Path(path).read_text(encoding="utf-8"))
-    if config.get("ticker") != "AAPL" or set(config.get("forms", [])) != {"10-Q", "10-K"}:
-        raise ValueError("This pilot is intentionally limited to AAPL 10-Q and 10-K filings")
+    tickers = config.get("tickers") or ([config["ticker"]] if config.get("ticker") else [])
+    if not tickers or len(tickers) != len(set(tickers)) or set(config.get("forms", [])) != {"10-Q", "10-K"}:
+        raise ValueError("Configuration must have unique tickers and 10-Q/10-K forms")
+    config["tickers"] = [str(ticker).upper() for ticker in tickers]
     return config
 
 
@@ -53,16 +55,6 @@ def select_filings(submissions: dict[str, Any], config: dict[str, Any]) -> list[
 def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, config_path: Path = CONFIG, user_agent: str | None = None) -> Path:
     config = load_config(config_path)
     sec_snapshot_dir = Path(sec_snapshot_dir)
-    submissions_path = sec_snapshot_dir / f"{config['ticker']}_submissions.json"
-    if not submissions_path.is_file():
-        raise FileNotFoundError(f"Expected SEC submissions evidence: {submissions_path}")
-    submissions = json.loads(submissions_path.read_text(encoding="utf-8-sig"))
-    cik = str(submissions.get("cik", "")).zfill(10)
-    if not cik.isdigit():
-        raise ValueError("SEC submissions evidence has no valid CIK")
-    filings = select_filings(submissions, config)
-    if not filings:
-        raise ValueError("No matching AAPL filings were found in the supplied SEC snapshot")
     user_agent = user_agent or require_user_agent()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output_root = Path(output_root or RAW_ROOT)
@@ -71,18 +63,29 @@ def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, co
         raise FileExistsError(f"Output already exists: {final}")
     staging.mkdir(parents=True)
     manifest = []
-    for filing in filings:
-        accession_digits = filing["accession"].replace("-", "")
-        url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession_digits}/{filing['primary_document']}"
-        content = fetch_bytes(url, user_agent, float(config["request_delay_seconds"]))
-        filename = f"{config['ticker']}_{filing['filing_date']}_{filing['form']}_{accession_digits}.html"
-        path = staging / filename
-        path.write_bytes(content)
-        manifest.append({**filing, "cik": cik, "file": filename, "url": url, "sha256": sha256(path), "bytes": path.stat().st_size})
+    for ticker in config["tickers"]:
+        submissions_path = sec_snapshot_dir / f"{ticker}_submissions.json"
+        if not submissions_path.is_file():
+            raise FileNotFoundError(f"Expected SEC submissions evidence: {submissions_path}")
+        submissions = json.loads(submissions_path.read_text(encoding="utf-8-sig"))
+        cik = str(submissions.get("cik", "")).zfill(10)
+        if not cik.isdigit():
+            raise ValueError(f"{ticker}: SEC submissions evidence has no valid CIK")
+        filings = select_filings(submissions, config)
+        if not filings:
+            raise ValueError(f"{ticker}: no matching filings were found in the supplied SEC snapshot")
+        for filing in filings:
+            accession_digits = filing["accession"].replace("-", "")
+            url = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession_digits}/{filing['primary_document']}"
+            content = fetch_bytes(url, user_agent, float(config["request_delay_seconds"]))
+            filename = f"{ticker}_{filing['filing_date']}_{filing['form']}_{accession_digits}.html"
+            path = staging / filename
+            path.write_bytes(content)
+            manifest.append({**filing, "ticker": ticker, "cik": cik, "file": filename, "url": url, "sha256": sha256(path), "bytes": path.stat().st_size})
     metadata = {
         "schema_version": 1, "status": "complete", "provider": "SEC EDGAR",
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "source_sec_snapshot": sec_snapshot_dir.name,
-        "ticker": config["ticker"], "filings": manifest, "config": config,
+        "tickers": config["tickers"], "filings": manifest, "config": config,
     }
     (staging / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     staging.rename(final)

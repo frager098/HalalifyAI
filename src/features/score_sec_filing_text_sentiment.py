@@ -32,13 +32,13 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
         raise ValueError("Input is not a completed SEC-text extraction")
     table_path = input_dir / "management_discussion_sections.csv"
     sections = pd.read_csv(table_path)
-    required = {"ticker", "form", "filing_date", "accession", "source_url", "section", "section_text"}
+    required = {"ticker", "form", "filing_date", "accession", "source_url", "section", "section_text", "scoring_text"}
     if missing := sorted(required.difference(sections.columns)):
         raise ValueError(f"Missing section columns: {missing}")
     config = load_config(config_path)
     chunks = []
     for row in sections.itertuples(index=False):
-        for number, text in enumerate(chunk_text(row.section_text), start=1):
+        for number, text in enumerate(chunk_text(row.scoring_text), start=1):
             chunks.append({"ticker": row.ticker, "form": row.form, "filing_date": row.filing_date, "accession": row.accession,
                            "source_url": row.source_url, "section": row.section, "chunk_number": number, "text": text})
     if not chunks:

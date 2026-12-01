@@ -12,6 +12,7 @@
     "10-Q": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations",
     "10-K": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations"
   },
+  "boilerplate_policy": "Remove only the standard forward-looking safe-harbor paragraph and the corporate-website availability paragraph from the scoring copy. Preserve the original extracted section and all business, risk, financial, and liquidity discussion.",
   "availability_rule": "A filing-text score is usable only from the next calendar day after the SEC filing date. A future model join must select only eligible filings.",
   "excluded_from_current_model": true,
   "limitations": [

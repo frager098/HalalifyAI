@@ -71,3 +71,26 @@ This creates `finbert_sentiment/filing_text_sentiment.csv`. Each filing has
 average positive, negative, neutral and `mean_sentiment_score` values. The
 score becomes eligible **the day after that filing's SEC filing date**. It is
 not a price-return percentage and it does not train the model yet.
+
+## 50-stock research collection after the pilot
+
+The separate `sec_filing_text_sentiment_universe_v1.json` configuration
+requests the project’s 50 tickers, only 10-Q/10-K filings dated from 2020-01-01
+through 2025-12-31. It deliberately excludes the reserved 2026 period.
+
+Run this only after the Apple pilot is reviewed:
+
+```bash
+.venv/Scripts/python.exe -m src.data_pipeline.collect_sec_filing_text_snapshot data/raw/sec_snapshots/20261128T170255Z --config configs/sec_filing_text_sentiment_universe_v1.json
+```
+
+This can take time because it downloads many official filing pages politely,
+with a delay between SEC requests. It writes a new immutable raw folder and
+will never overwrite the Apple pilot or an earlier universe collection.
+
+After collection, use the exact same validate and extraction commands with the
+new timestamped raw folder. The extracted table keeps both `section_text`
+(original MD&A) and `scoring_text` (the copy with only repeated legal/website
+boilerplate removed). The current Phase 9 prediction contract still excludes
+SEC features; a separate chronological experiment is required before any
+model can use these scores.

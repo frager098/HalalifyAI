@@ -74,6 +74,19 @@ def extract_management_discussion(text: str, form: str) -> tuple[str, str]:
     raise ValueError(f"Could not find a usable end heading for {section_name}")
 
 
+def remove_scoring_boilerplate(section_text: str) -> tuple[str, int]:
+    """Remove only repeated legal/website paragraphs from the *scoring* copy."""
+    patterns = [
+        r"This Item and other sections of this Quarterly Report.*?except as required by law\. ",
+        r"Available Information The Company periodically provides.*?inactive textual references only\. ",
+    ]
+    cleaned = section_text
+    for pattern in patterns:
+        cleaned = re.sub(pattern, "", cleaned, flags=re.I | re.S)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned, len(section_text) - len(cleaned)
+
+
 def extract_sections(snapshot_dir: Path, output_dir: Path | None = None) -> Path:
     snapshot_dir = Path(snapshot_dir)
     validation = validate_snapshot(snapshot_dir)
@@ -84,10 +97,14 @@ def extract_sections(snapshot_dir: Path, output_dir: Path | None = None) -> Path
     for filing in metadata["filings"]:
         text = html_to_text((snapshot_dir / filing["file"]).read_bytes())
         section_text, section_name = extract_management_discussion(text, filing["form"])
+        scoring_text, removed_characters = remove_scoring_boilerplate(section_text)
         rows.append({
-            "ticker": metadata["ticker"], "form": filing["form"], "filing_date": filing["filing_date"],
+            # Older one-ticker pilot snapshots stored ticker at metadata level;
+            # new universe snapshots store it per filing.
+            "ticker": filing.get("ticker", metadata.get("ticker")), "form": filing["form"], "filing_date": filing["filing_date"],
             "accession": filing["accession"], "source_url": filing["url"], "section": section_name,
-            "section_text": section_text, "section_characters": len(section_text),
+            "section_text": section_text, "scoring_text": scoring_text,
+            "section_characters": len(section_text), "boilerplate_characters_removed": removed_characters,
         })
     output_dir = Path(output_dir or ROOT / "data" / "interim" / "sec_filing_text" / snapshot_dir.name)
     if output_dir.exists():
@@ -97,9 +114,9 @@ def extract_sections(snapshot_dir: Path, output_dir: Path | None = None) -> Path
     frame.to_csv(output_dir / "management_discussion_sections.csv", index=False)
     (output_dir / "metadata.json").write_text(json.dumps({
         "schema_version": 1, "status": "complete_not_approved_as_model_feature", "source_snapshot": snapshot_dir.name,
-        "source_validation": "passed", "filing_rows": len(frame),
+        "source_validation": "passed", "filing_rows": len(frame), "tickers": sorted(frame["ticker"].unique().tolist()),
         "availability_rule": metadata["config"]["availability_rule"],
-        "extraction_method": "HTML text followed by Item 2 or Item 7 heading extraction; manually review pilot output before expansion.",
+        "extraction_method": "HTML text followed by Item 2 or Item 7 heading extraction; original text retained. The scoring copy removes only documented repeated legal/website boilerplate.",
         "limitations": metadata["config"]["limitations"],
     }, indent=2) + "\n", encoding="utf-8")
     return output_dir
