@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "contract_version": "market-prediction-v1",
+  "status": "development_package_ready",
+  "evidence_status": "development_only",
+  "scope": "research_market_only",
+  "purpose": "Runtime and HTTP integration contract for the packaged Phase 9 return and risk predictors.",
+  "supersedes_for_runtime": {
+    "path": "configs/phase9_inference_contract_v1.json",
+    "sha256": "eed051bcaa3e25b2121d6f62734dfcbb49bad78afa97a19ca61a3d055fbe3258",
+    "note": "Version 1 remains immutable training and package provenance. Version 2 supersedes it only for runtime integration status and package authorization."
+  },
+  "decision_time": "after_close_of_session_date",
+  "horizon_trading_sessions": 20,
+  "package_allowed": true,
+  "packages": {
+    "return": {
+      "internal_model_version": "phase9_return_v1",
+      "product_alias": "return-predictor-v1",
+      "directory": "reports/model_evaluation/phase9_return_package_v1",
+      "manifest": {
+        "path": "reports/model_evaluation/phase9_return_package_v1/manifest.json",
+        "sha256": "d5025df0007f6e81fd916b3ca9a058bd1c0f5b4c08251c0cf1857a610ac47e86"
+      },
+      "artifact": {
+        "path": "reports/model_evaluation/phase9_return_package_v1/return_model.joblib",
+        "sha256": "e7c0e21f644363f069ffd9d52a2bf0c299fed7cd043e80ba844779ae700d401c"
+      },
+      "model_kind": "LogisticRegression",
+      "preprocessing": "fitted StandardScaler inside joblib Pipeline",
+      "feature_order": [
+        "return_1d",
+        "momentum_5d",
+        "momentum_20d",
+        "momentum_60d",
+        "volatility_20d",
+        "volatility_60d",
+        "downside_dev_20d",
+        "drawdown_from_peak_60d",
+        "price_to_sma20",
+        "price_to_sma50",
+        "volume_ratio_20d",
+        "spy_momentum_20d",
+        "excess_momentum_20d",
+        "market_beta_60d",
+        "return_5d_peer_rank",
+        "momentum_20d_peer_rank",
+        "momentum_60d_peer_rank"
+      ],
+      "class_order": ["Lower", "Middle", "Higher"],
+      "ranking_score": "P(Higher) - P(Lower)",
+      "ranking_tie_break": "ticker_ascending",
+      "expected_percentage_return_supported": false
+    },
+    "risk": {
+      "internal_model_version": "phase9_risk_v1",
+      "product_alias": "risk-predictor-v1",
+      "directory": "reports/model_evaluation/phase9_risk_package_v1",
+      "manifest": {
+        "path": "reports/model_evaluation/phase9_risk_package_v1/manifest.json",
+        "sha256": "61fd008dd378f410d81f9083ef60d9633e63b99577fe447f23afbebe5b3b268d"
+      },
+      "artifact": {
+        "path": "reports/model_evaluation/phase9_risk_package_v1/risk_model.joblib",
+        "sha256": "5e05f753e21fbbe3c528f5e6d25707ee9080cb61a91afcbd3826ec7258465fae"
+      },
+      "model_kind": "HistGradientBoostingClassifier",
+      "feature_order": [
+        "volatility_20d",
+        "volatility_60d",
+        "return_1d",
+        "downside_dev_20d",
+        "drawdown_from_peak_60d",
+        "price_to_sma20",
+        "price_to_sma50"
+      ],
+      "class_order": ["Low", "Medium", "High"],
+      "target": "annualized realized volatility of future sessions t+1 through t+20",
+      "training_outcome_boundaries": [
+        0.18147671306250138,
+        0.27948690312156266
+      ],
+      "boundary_rule": "Low <= first; Medium <= second; otherwise High",
+      "boundary_source": "final-fit training rows only"
+    }
+  },
+  "runtime": {
+    "prediction_entry_point": "src.model_training.phase9_prediction.predict_phase9",
+    "load_policy": "Load only trusted local package artifacts, verify package manifests and SHA-256 identities before serving predictions, and do not fit models at runtime.",
+    "failure_policy": "Fail closed. Do not return fallback predictions when a package is missing, modified, incompatible, or cannot be loaded.",
+    "required_dependencies": {
+      "python": "3.12.10",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0"
+    },
+    "training_dataset_not_required_for_inference": true,
+    "artifact_distribution": {
+      "status": "deployment_channel_not_yet_selected",
+      "requirement": "The two package directories and their manifests must be delivered through a controlled deployment artifact or image and verified by SHA-256."
+    }
+  },
+  "http": {
+    "method": "POST",
+    "path": "/internal/v1/market-predictions",
+    "request_contract_version": "market-prediction-v1",
+    "response_contract_version": "market-prediction-v1",
+    "request_top_level_fields": [
+      "contract_version",
+      "as_of_session",
+      "universe",
+      "bars",
+      "benchmark",
+      "provenance"
+    ],
+    "response_top_level_fields": [
+      "contract_version",
+      "request_id",
+      "generated_at",
+      "as_of_session",
+      "data_cutoff",
+      "horizon_trading_sessions",
+      "model_validation_status",
+      "models",
+      "universe",
+      "predictions"
+    ],
+    "model_validation_status": "development",
+    "internal_authentication": {
+      "required": true,
+      "method": "pending_explicit_selection",
+      "credentials_location": "environment_configuration",
+      "credentials_in_request_body": false
+    }
+  },
+  "inference_input": {
+    "type": "complete_daily_panel",
+    "required_bar_fields": ["ticker", "session_date", "adjusted_close", "volume"],
+    "benchmark_ticker": "SPY",
+    "required_benchmark_fields": ["session_date", "return"],
+    "minimum_consecutive_exchange_sessions_including_decision_date": 61,
+    "minimum_active_peers_on_decision_date": 45,
+    "maximum_active_peers_on_decision_date": 50,
+    "required_price_basis": "all_adjusted_close",
+    "ordering": "One unique ticker/session_date; shared XNYS sessions in ascending date order; prediction date is the final supplied session.",
+    "missing_policy": "Reject missing, nonfinite, duplicate, unknown-ticker, incomplete-history, missing-SPY, or missing-peer-group inputs; no imputation.",
+    "availability": "Completed daily bars and SPY returns must be available after the close of as_of_session; intraday bars are unsupported.",
+    "provenance": {
+      "required_fields": [
+        "provider",
+        "feed",
+        "adjustment",
+        "price_basis",
+        "dataset_version",
+        "available_at"
+      ],
+      "supported_provider_feed_adjustment_allowlist": {
+        "status": "pending_explicit_selection",
+        "note": "Do not claim SIP, IEX, or adjustment settings unless stored serving-data evidence establishes them."
+      }
+    }
+  },
+  "response_semantics": {
+    "data_cutoff": "after_close",
+    "probabilities": "Uncalibrated class probabilities; finite, in [0,1], and summing to one per task.",
+    "return_rank": "Unique integers from 1 through peer_count, sorted by descending return rank score with ticker-ascending exact-score ties.",
+    "unsupported_outputs": [
+      "expected_percentage_return",
+      "Shariah_compliance",
+      "portfolio_weights",
+      "user_risk_preference_result"
+    ]
+  },
+  "errors": {
+    "validation_status": 422,
+    "input_unavailable_status": 503,
+    "model_unavailable_status": 503,
+    "required_codes": [
+      "PREDICTION_INPUT_INVALID",
+      "INPUT_UNAVAILABLE",
+      "MODEL_UNAVAILABLE"
+    ],
+    "error_body_schema": "pending_exact_freeze_before_backend_client_finalization"
+  },
+  "verification": {
+    "prediction_validation_report": {
+      "path": "reports/model_evaluation/phase9_prediction_validation_v1/report.json",
+      "sha256": "47f77196cc6af37fbe8bdd67b1655adcb4c39bcba781168e03071b962a973a0e"
+    },
+    "meaning": "Historical fixture and package checks establish deterministic reconstruction and serialization, not untouched predictive accuracy or production readiness."
+  },
+  "integration_documents": {
+    "ai_handoff": {
+      "path": "docs/phase9/AI_INTEGRATION_HANDOFF_V1.md",
+      "sha256": "12960f7950f3774eadc41d69305fa4fd36bd641caf4d8db43d5c713048a21725"
+    },
+    "backend_contract": {
+      "path": "docs/phase9/BACKEND_INTEGRATION_CONTRACT_V1.md",
+      "sha256": "abc99a420f9bc8a263748458469573777a466a469fd23a371aabf80e9739bcac"
+    }
+  },
+  "open_integration_decisions": [
+    "Exact internal service-authentication method",
+    "Exact safe error-body schema",
+    "Explicit supported provider/feed/adjustment provenance allowlist",
+    "Deployment channel for Git-ignored model packages",
+    "AI service base URL and environment variable names"
+  ]
+}
