@@ -16,6 +16,13 @@ submissions-list pages, checksums, source URLs, download time, and failures.
 It never overwrites older raw files. The large raw folder remains local and is
 not pushed to GitHub.
 
+### Historical issuer exception: XOM
+
+SEC's current ticker list maps `XOM` to ExxonMobil Holdings Corporation, which
+has only a few recent facts. The study needs historical Exxon Mobil Corporation
+facts, so the versioned configuration uses its documented CIK `0000034088`.
+This is an explicit historical-identity decision, not an automatic guess.
+
 ## Timing rule
 
 A report may describe June, but it cannot be used by the model until the day

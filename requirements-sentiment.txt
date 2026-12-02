@@ -1,0 +1,5 @@
+# Required only for the optional FinBERT news-sentiment pilot.
+# Keep these separate from the core project dependencies because the model download is large.
+torch
+transformers
+safetensors

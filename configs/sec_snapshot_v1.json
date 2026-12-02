@@ -9,6 +9,13 @@
     "BAC", "GS", "MS", "V", "MA", "PG", "KO", "PEP", "LIN", "NEE"
   ],
   "forms": ["10-Q", "10-K"],
+  "issuer_overrides": {
+    "XOM": {
+      "cik": "0000034088",
+      "entity_name": "Exxon Mobil Corporation",
+      "reason": "SEC's current ticker list maps XOM to ExxonMobil Holdings Corporation (CIK 0002115436), which lacks the historical issuer facts needed for this study."
+    }
+  },
   "availability_rule": "A fact first becomes eligible on the next calendar day after its SEC filing date. A trading-session join must select only eligible facts.",
   "approved_candidate_concepts": {
     "assets_usd": "Assets",

@@ -15,10 +15,14 @@ import numpy as np
 import pandas as pd
 
 from src.data_pipeline.audit_market_price_sources import MODEL, ROOT, sha256
+from src.data_pipeline.validate_sec_point_in_time_snapshot import validate_snapshot
 
 
-SEC = ROOT / "data/raw/sec_snapshots/20261009T110657727507Z"
-PRICE = ROOT / "data/raw/alpaca/alpaca_sip_20261009T110617242394Z"
+# Defaults point to the locally preserved inputs currently available in this
+# checkout. Command-line options let a later reviewed snapshot be selected
+# without editing source code.
+SEC = ROOT / "data/raw/sec_snapshots/20261127T212207Z"
+PRICE = ROOT / "data/raw/alpaca/alpaca_sip_20261001T192530002523Z"
 FEATURE_CONCEPTS = {"assets_usd": "Assets", "cash_usd": "CashAndCashEquivalentsAtCarryingValue"}
 REVIEW_CONCEPTS = {
     "debt": ["LongTermDebtCurrent", "LongTermDebtNoncurrent",
@@ -156,17 +160,24 @@ def build_panel(model, facts):
 
 
 def run(model_path=MODEL, sec_dir=SEC, price_dir=PRICE, evidence=None):
+    model_path, sec_dir, price_dir = map(Path, (model_path, sec_dir, price_dir))
+    sec_validation = validate_snapshot(sec_dir)
+    if sec_validation["status"] != "passed":
+        raise ValueError("SEC snapshot did not pass validation; do not build a fundamental panel")
     sec_meta = load_json(sec_dir / "metadata.json")
     price_meta = load_json(price_dir / "metadata.json")
     sec_checks = verify_snapshot(sec_dir, sec_meta, sec_meta["files"])
     price_checks = verify_snapshot(price_dir, price_meta, price_meta["pages"])
-    if sha256(sec_dir / "company_tickers.json") != sec_meta["ticker_mapping_sha256"]:
+    mapping_records = [item for item in sec_meta["files"] if item.get("kind") == "ticker_mapping"]
+    if len(mapping_records) != 1:
+        raise ValueError("SEC manifest must contain exactly one ticker-mapping record")
+    if sha256(sec_dir / "company_tickers.json") != mapping_records[0]["sha256"]:
         raise ValueError("SEC ticker mapping checksum mismatch")
     model_meta = load_json(Path(model_path).with_name("targets_metadata.json"))
     if sha256(model_path) != model_meta["output_sha256"]:
         raise ValueError("Model input checksum mismatch")
     model = pd.read_csv(model_path, usecols=["ticker", "session_date"])
-    bad_sec = set(sec_checks.loc[~sec_checks.matches, "ticker"])
+    bad_sec = set(sec_checks.loc[~sec_checks.matches, "ticker"].dropna())
     files = {item["ticker"]: item for item in sec_meta["files"] if item["kind"] == "companyfacts"}
     forms = {item["ticker"]: item for item in sec_meta["files"] if item["kind"] == "submissions"}
     rows, coverage, fact_rows = [], [], []
@@ -200,7 +211,8 @@ def run(model_path=MODEL, sec_dir=SEC, price_dir=PRICE, evidence=None):
                                              "revenue": "Quarter/YTD/year durations need fiscal reconciliation",
                                              "cash_alternative": "Includes restricted cash; not equivalent to unrestricted cash",
                                              "receivables": "Issuer-specific concept coverage and net/gross meaning need review"}[group]})
-        coverage.append({"ticker": ticker, "source_verified": True, "reason": "verified current SEC snapshot; historical identity still open"})
+        coverage.append({"ticker": ticker, "source_verified": True,
+                         "reason": "validated SEC snapshot; filing-date availability rule applied"})
     raw_facts = pd.DataFrame(rows)
     resolved, quarantine = resolve_fact_versions(raw_facts)
     if evidence is not None:
@@ -215,6 +227,7 @@ def run(model_path=MODEL, sec_dir=SEC, price_dir=PRICE, evidence=None):
     summary = {
         "model_sha256": model_meta["output_sha256"],
         "sec_snapshot": sec_dir.name, "sec_files": len(sec_checks),
+        "sec_snapshot_validation_status": sec_validation["status"],
         "sec_checksum_mismatches": sec_checks.loc[~sec_checks.matches, "file"].tolist(),
         "alpaca_raw_page_checksum_mismatches": price_checks.loc[~price_checks.matches, "file"].tolist(),
         "eligible_sec_tickers": int(pd.DataFrame(coverage).source_verified.sum()),
@@ -225,7 +238,12 @@ def run(model_path=MODEL, sec_dir=SEC, price_dir=PRICE, evidence=None):
         "rows_with_cash": int(panel.cash_usd.notna().sum()),
         "rows_with_same_filing_cash_to_assets": int(panel.cash_to_assets.notna().sum()),
         "ready_for_model_training": False,
-        "reason": "SEC source exclusions and historical identity/vintage checks remain unresolved; inspect checksum lists separately.",
+        "reason": (
+            "Assets and cash have a validated download package and a filing-date-safe research panel, "
+            "but they remain candidates only. The price snapshot is not core-ready and the project has "
+            "not yet approved cross-issuer concept review, historical as-filed verification, or a "
+            "market-plus-fundamentals evaluation."
+        ),
     }
     return summary, sec_checks, price_checks, pd.DataFrame(coverage), pd.DataFrame(fact_rows), quarantine, panel
 
@@ -233,9 +251,14 @@ def run(model_path=MODEL, sec_dir=SEC, price_dir=PRICE, evidence=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--model-path", type=Path, default=MODEL)
+    parser.add_argument("--sec-dir", type=Path, default=SEC)
+    parser.add_argument("--price-dir", type=Path, default=PRICE)
     args = parser.parse_args()
-    summary, sec_checks, price_checks, coverage, concepts, quarantine, panel = run()
-    out = args.output_dir or ROOT / "reports/data_validation/v1/supporting_investigations/point_in_time_fundamentals"
+    summary, sec_checks, price_checks, coverage, concepts, quarantine, panel = run(
+        model_path=args.model_path, sec_dir=args.sec_dir, price_dir=args.price_dir
+    )
+    out = args.output_dir or ROOT / "reports/validation" / f"point_in_time_fundamentals_{args.sec_dir.name}"
     out.mkdir(parents=True, exist_ok=False)
     for name, frame in (("sec_source_checks", sec_checks), ("price_source_checks", price_checks),
                         ("ticker_coverage", coverage), ("concept_review", concepts),
