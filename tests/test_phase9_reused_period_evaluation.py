@@ -52,6 +52,10 @@ def test_notebook_is_unexecuted_portable_and_disclosed():
     source = "\n".join("".join(cell.get("source", [])) for cell in notebook["cells"])
     assert "/content/HalalifyAI" in source and "google.colab" in source
     assert "phase9_reused_period_inputs.zip" in source
+    assert "required_members" in source
+    assert "tar.exe -a -c -f" in source
+    assert "Compress-Archive" in source
+    assert "flattened or incomplete" in source
     assert "preflight" in source and "evaluate_reused_period" in source and "write_evaluation_outputs" in source
     assert DISCLOSURE in source
     assert "deployment readiness" in source
