@@ -56,6 +56,10 @@ def test_notebook_is_unexecuted_portable_and_disclosed():
     assert "tar.exe -a -c -f" in source
     assert "Compress-Archive" in source
     assert "flattened or incomplete" in source
+    assert "io.BytesIO(bundle_bytes)" in source
+    assert "archive.testzip()" in source
+    for setup_cell in ("Cell 1A", "Cell 1B", "Cell 1C", "Cell 1D", "Cell 1E"):
+        assert setup_cell in source
     assert "preflight" in source and "evaluate_reused_period" in source and "write_evaluation_outputs" in source
     assert DISCLOSURE in source
     assert "deployment readiness" in source
