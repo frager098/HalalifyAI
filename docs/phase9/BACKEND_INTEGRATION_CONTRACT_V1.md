@@ -1,142 +1,415 @@
-# Phase 9 backend integration contract, proposed v1
+# Backend developer handoff: AI prediction integration v1
 
-Status: **prepared for review; HTTP route and backend client are not implemented**.
-This contract reflects the AI artifacts reviewed through 9.7 and the current
-`HalalifyAPI` checkout on branch `main`. The backend has an unrelated local
-modification to `src/config/env.js`; this review did not edit that repository
-or read its `.env` file.
+## Audience and status
 
-## Service boundary
+This document is for the **HalalifyAPI Node/Express backend developer**. It
+lists the backend changes required to integrate with the HalalifyAI prediction
+service.
 
-`Frontend → HalalifyAPI (Node/Express) → HalalifyAI (Python/FastAPI)`.
-HalalifyAPI owns authentication, provider retrieval, ticker/stock-ID mapping,
-request orchestration, and its existing `ApiResponse` envelope. HalalifyAI
-owns historical feature reconstruction and the two fitted model predictions.
-The FastAPI route should be internal to the backend, with no direct public
-frontend dependency. The final route name and service authentication policy
-must be agreed when 9.8 is implemented; the working path below is a proposal.
+Status: **contract prepared; integration is not implemented**. The AI team owns
+the Python inference code, saved models, feature reconstruction, and internal
+FastAPI prediction route. The backend developer owns market-data preparation,
+the Node-to-AI client, public backend routes, response mapping, persistence or
+caching, errors, Swagger documentation, and backend tests.
 
-## Proposed internal request
+The target flow is:
 
-`POST /internal/v1/market-predictions`, JSON body:
+`Frontend → HalalifyAPI → HalalifyAI → HalalifyAPI → Frontend`
+
+The frontend must never send the 61-session model input panel. It requests a
+prediction from HalalifyAPI. HalalifyAPI builds the internal AI request from
+trusted backend data.
+
+## What the AI team will provide
+
+Before live Node-to-AI integration can be completed, the AI team must provide:
+
+1. an internal `POST /internal/v1/market-predictions` FastAPI route;
+2. the accepted request and response schema defined below;
+3. a verified historical fixture containing a valid 61-session panel;
+4. stable validation and service error codes;
+5. the API-facing model aliases `return-predictor-v1` and
+   `risk-predictor-v1`; and
+6. the AI service base URL and internal service-authentication method.
+
+The backend developer does not train models, calculate the 17/7 model features,
+load Python model packages, or reproduce model logic in JavaScript.
+
+## Current backend blockers
+
+The current HalalifyAPI checkout cannot yet construct a valid AI request:
+
+| Required input | Current backend state | Required backend fix |
+| --- | --- | --- |
+| 61 consecutive XNYS sessions for 45–50 stocks | `market_data` stores rows per stock, while the existing refresh service fetches only latest bars | Add historical ingestion/backfill and a full-universe panel query. |
+| Verified adjusted close | `market_data.close` does not record whether it is all-adjusted | Store an explicit adjusted-close value or prove and persist the adjustment basis. Never rename an unverified `close`. |
+| SPY history | No SPY benchmark series exists in the inspected ingestion flow | Ingest SPY on the same provider/feed/adjustment basis and derive one daily SPY return per session. |
+| Dated universe | `stocks.is_active` represents current database state | Store or load the approved universe version and exact ticker list. Do not build the list from whichever provider responses succeeded. |
+| Serving-data provenance | Rows do not persist provider, feed, adjustment, price basis, or dataset version | Persist these values per ingestion batch or another traceable source. |
+| AI service client | No AI client exists under `src/services` | Add a bounded-timeout HTTP client and internal authentication when supplied by the AI team. |
+| Public prediction route | No prediction route/controller/service exists | Add a protected backend route, response mapping, errors, Swagger schema, and tests. |
+
+The selected training snapshot uses Alpaca SIP data. The current backend latest
+bar request does not explicitly record a feed or adjustment setting. The backend
+must report the source it actually uses; it must not claim `sip` or `all` unless
+the request and stored metadata establish those values. The AI team must assess
+any training-versus-serving source difference before live predictions are
+enabled.
+
+## Required backend implementation
+
+### 1. Store compatible historical market data
+
+Add a backend ingestion path that can supply at least the latest 61 consecutive
+XNYS sessions for every supported ticker. The query used for inference must
+return:
+
+- `ticker`;
+- `session_date`;
+- verified `adjusted_close`; and
+- `volume`.
+
+For 50 stocks and 61 sessions, the normal request contains about 3,050 stock
+rows. Open, high, low, and unadjusted close are not model inputs and should not
+be sent to the AI service.
+
+The backend must reject the prediction operation if an expected active ticker
+is missing any required session. It must not silently remove that ticker to make
+the request pass.
+
+### 2. Ingest and derive the SPY benchmark
+
+Store SPY adjusted closes using the same provider, feed, adjustment setting,
+and exchange-session calendar used for the stock panel. Calculate the decimal
+daily return:
+
+`spy_return[t] = adjusted_close[t] / adjusted_close[t-1] - 1`
+
+Send SPY once per date in `benchmark.returns`. Do not repeat the same SPY return
+inside every stock row. The first supplied session may have `null` return when
+the prior SPY close is unavailable; every later supplied session requires a
+finite return greater than `-1`.
+
+### 3. Maintain the prediction universe
+
+The backend needs a versioned source for the approved 45–50 ticker universe.
+For the first live version, it may load the frozen universe supplied by the AI
+team as `research-universe-v1`. The backend must keep:
+
+- the universe version;
+- its exact ticker symbols; and
+- the date or effective period for which it is valid.
+
+`stocks.is_active` alone is insufficient because it can change independently
+of the model universe. Provider availability is also insufficient: a failed
+download does not remove a stock from the expected universe.
+
+### 4. Record input provenance
+
+The backend must be able to populate these values from stored evidence:
+
+- provider, such as `alpaca`;
+- feed, such as `sip` or `iex`;
+- adjustment setting, such as `all`;
+- price basis, which must be `all_adjusted_close` for this model;
+- a dataset or ingestion-batch version; and
+- `available_at`, the timestamp when the backend had verified the complete
+  after-close input panel.
+
+`available_at` must not be copied from the session date or invented for a
+historical row. For a live run, it should be based on the completed provider
+response and backend verification after the session close.
+
+### 5. Determine the latest eligible prediction session
+
+When a user requests the latest prediction, the backend must select the latest
+completed XNYS trading session for which all required stock and SPY data has
+been verified. During an open trading session, this will normally be the
+previous completed session. That date becomes `as_of_session`.
+
+The backend must not use an incomplete intraday bar as the current session's
+daily close.
+
+### 6. Add the Node-to-AI client
+
+Add a service such as `src/services/aiPrediction.service.js` that:
+
+1. reads the AI base URL from validated environment configuration;
+2. assembles the exact internal request below;
+3. applies the agreed internal authentication;
+4. uses a bounded timeout;
+5. verifies the AI response contract version;
+6. maps AI errors into stable backend errors; and
+7. never invents predictions or substitutes a simple fallback.
+
+Do not log model request bodies in production because they are large. Log the
+request ID, contract version, as-of session, universe version, peer count,
+latency, and error code.
+
+## Node-to-AI request contract
+
+The backend sends:
+
+`POST /internal/v1/market-predictions`
 
 ```json
 {
-  "contract_version": "phase9-market-prediction-v1",
-  "session_date": "2024-05-30",
-  "expected_tickers": ["AAPL", "MSFT"],
+  "contract_version": "market-prediction-v1",
+  "as_of_session": "2024-05-30",
+  "universe": {
+    "version": "research-universe-v1",
+    "tickers": ["AAPL", "MSFT"]
+  },
   "bars": [
-    {"ticker": "AAPL", "session_date": "2024-03-01", "adjusted_close": 0.0, "volume": 0, "spy_return": 0.0}
+    {
+      "ticker": "AAPL",
+      "session_date": "2024-03-01",
+      "adjusted_close": 179.66,
+      "volume": 73574400
+    }
   ],
-  "input_provenance": {
+  "benchmark": {
+    "ticker": "SPY",
+    "returns": [
+      {
+        "session_date": "2024-03-01",
+        "return": 0.0095
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "alpaca",
+    "feed": "sip",
+    "adjustment": "all",
     "price_basis": "all_adjusted_close",
-    "source_version": "versioned-source-identifier",
-    "roster_version": "dated-roster-identifier",
-    "availability": "after_close_verified"
+    "dataset_version": "alpaca-sip-adjusted-2024-05-30-v1",
+    "available_at": "2024-05-30T20:15:00Z"
   }
 }
 ```
 
-The JSON is a **shape illustration only**: the placeholder price and two-name
-roster are invalid and must not be sent as a real prediction request. A valid
-request supplies one row for each expected stock and exchange session across
-at least 61 consecutive XNYS sessions ending at `session_date`, with 45–50
-active peers on the decision date. `expected_tickers` is the verified
-**point-in-time** roster for that date, not today's active-stock list. All
-rows are ordered by session, then ticker. Prices are positive finite
-all-adjusted closes, volumes are finite and nonnegative, and each same-date
-SPY return agrees across rows. The first session of a historical series may
-have a null SPY return if no earlier SPY close exists; later missing returns
-are rejected. Bars must be known after the decision session closes. The
-backend must not claim an availability timestamp it does not possess.
+This JSON shows the shape only. Its prices and timestamps are illustrative, and
+the two-ticker universe is invalid for real inference. A valid request has:
 
-The AI route should validate `input_provenance`, but the current Python
-`predict_phase9` function accepts only the bars, date, and roster. The route
-must reject unsupported/missing provenance before calling it. No user ID,
-risk preference, screening mode, SEC field, or current Finnhub fundamental is
-part of the model request.
+- contract version exactly `market-prediction-v1`;
+- 45–50 approved tickers;
+- at least 61 consecutive XNYS sessions ending on `as_of_session`;
+- one unique bar for every ticker/session pair;
+- one SPY return entry for every supplied session;
+- positive finite adjusted closes;
+- finite, nonnegative volumes; and
+- truthful provenance matching the submitted data.
 
-## Proposed internal response
+No user ID, risk preference, screening mode, SEC field, Finnhub fundamental,
+Shariah result, or portfolio weight belongs in this internal request.
 
-Use the exact fields currently produced by `src/model_training/phase9_prediction.py`:
+## AI-to-Node response contract
+
+The AI service returns:
 
 ```json
 {
-  "session_date": "2024-05-30",
-  "decision_time": "after_close",
+  "contract_version": "market-prediction-v1",
+  "request_id": "3ec63c74-fba2-4ba4-9748-c9df51067778",
+  "generated_at": "2024-05-30T20:15:02Z",
+  "as_of_session": "2024-05-30",
+  "data_cutoff": "after_close",
   "horizon_trading_sessions": 20,
-  "evidence_status": "development_only",
-  "return_model_version": "phase9_return_v1",
-  "risk_model_version": "phase9_risk_v1",
+  "model_validation_status": "development",
+  "models": {
+    "return": "return-predictor-v1",
+    "risk": "risk-predictor-v1"
+  },
+  "universe": {
+    "version": "research-universe-v1",
+    "peer_count": 50
+  },
   "predictions": [
     {
       "ticker": "AAPL",
       "return_class": "Middle",
-      "return_probabilities": {"Lower": 0.31622179352795793, "Middle": 0.3631592128539408, "Higher": 0.3206189936181012},
+      "return_probabilities": {
+        "Lower": 0.31622179352795793,
+        "Middle": 0.3631592128539408,
+        "Higher": 0.3206189936181012
+      },
       "return_rank_score": 0.004397200090143272,
+      "return_rank": 36,
       "risk_class": "Low",
-      "risk_probabilities": {"Low": 0.4478840178147259, "Medium": 0.4014692467767355, "High": 0.15064673540853857},
-      "return_rank": 36
+      "risk_probabilities": {
+        "Low": 0.4478840178147259,
+        "Medium": 0.4014692467767355,
+        "High": 0.15064673540853857
+      }
     }
   ]
 }
 ```
 
-The AAPL prediction is the saved, measured **2024-05-30 historical fixture**;
-the full response contains 50 predictions, of which one is shown. It is a
-reproducibility fixture, not a new accuracy result. In every response each
-probability is finite and in `[0, 1]`, and each three-class
-group sums to one. The ranked list is sorted by `return_rank_score` descending
-and ticker ascending on ties. The score is `P(Higher)-P(Lower)`, not expected
-percentage gain. Risk probabilities represent Low/Medium/High future
-20-session realized-volatility classes; the stored training cutoffs define
-historical target labels, not Shariah limits. Probabilities are uncalibrated.
-The backend may wrap the response inside its existing
-`{success,statusCode,message,data}` format, but should not rename classes,
-recompute ranks, or present research predictions as verified advice.
+The backend must validate at least:
 
-## Error and availability behavior
+- response `contract_version` matches the request;
+- `as_of_session` matches the submitted date;
+- `universe.version` matches the submitted universe;
+- `peer_count` equals the number of predictions;
+- every requested ticker appears exactly once;
+- ranks are unique and cover `1..peer_count`;
+- every probability is finite, in `[0,1]`, and each class group sums to one;
+- return classes are `Lower`, `Middle`, or `Higher`; and
+- risk classes are `Low`, `Medium`, or `High`.
 
-| Condition | AI route | Backend-facing behavior |
+The backend must preserve the AI classes, scores, and ranks. It must not
+recalculate rankings or treat `return_rank_score` as an expected percentage
+return.
+
+`model_validation_status: development` tells the application that the models
+have development evidence but no untouched evaluation of the final fitted
+artifacts. The model does not use this field. The backend should map it to
+clear product wording rather than presenting the raw enum as financial
+confidence.
+
+The probabilities are uncalibrated. Keep them available internally, but do not
+label them as verified confidence percentages in the public API or frontend.
+
+## Public backend endpoint
+
+Add a protected public route such as:
+
+`GET /api/v1/predictions/latest`
+
+The route should:
+
+1. resolve the latest eligible completed session;
+2. load the approved universe, stock bars, and SPY returns;
+3. assemble and send the internal request;
+4. validate the AI response;
+5. map each ticker to the backend stock UUID, name, sector, and other frontend
+   metadata already owned by HalalifyAPI;
+6. return the existing `ApiResponse` envelope; and
+7. return an unavailable response when data or the AI service is unavailable.
+
+Example public response shape:
+
+```json
+{
+  "success": true,
+  "statusCode": 200,
+  "message": "Market predictions retrieved successfully",
+  "data": {
+    "as_of_session": "2024-05-30",
+    "data_cutoff": "after_close",
+    "horizon_trading_sessions": 20,
+    "validation_label": "Experimental model",
+    "models": {
+      "return": "return-predictor-v1",
+      "risk": "risk-predictor-v1"
+    },
+    "predictions": [
+      {
+        "stock_id": "backend-stock-uuid",
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "return_class": "Middle",
+        "return_rank": 36,
+        "risk_class": "Low"
+      }
+    ]
+  }
+}
+```
+
+The public shape may include `return_rank_score` or raw probabilities later if
+the frontend has a reviewed use for them. They are not required for the first
+user-facing integration.
+
+Shariah compliance remains a separate backend result. Do not add a compliance
+field to the AI request or infer compliance from return/risk predictions. User
+`risk_preference` affects later portfolio construction rather than these model
+class definitions.
+
+## Error mapping
+
+| Situation | AI/backend handling | Public backend result |
 | --- | --- | --- |
-| Malformed dates, duplicate keys, unknown ticker, missing/nonfinite bar, missing SPY, incomplete history/roster | 422 with stable error code and safe detail | 400/422 validation response; no prediction payload |
-| Adjusted-price basis, dated roster, or after-close availability cannot be established | 422 or 503 `INPUT_UNAVAILABLE` | Show prediction unavailable; do not substitute raw `close` or guessed roster |
-| Model artifact absent/hash mismatch or incompatible version | 503 `MODEL_UNAVAILABLE` | 503; no momentum or trailing-volatility fallback |
-| AI service unreachable/times out | N/A | 502/503 from Node, with a bounded timeout and no invented result |
+| Unsupported request/response contract | Reject; do not retry with another shape | 502 `AI_CONTRACT_MISMATCH` |
+| Missing, duplicate, nonfinite, stale, or misaligned market input | Do not call AI, or map AI 422 | 422 `PREDICTION_INPUT_INVALID` |
+| Adjusted price basis, universe, or after-close availability cannot be verified | Do not call AI | 503 `PREDICTION_INPUT_UNAVAILABLE` |
+| AI returns 422 | Preserve safe validation detail for logs | 422 `PREDICTION_INPUT_INVALID` |
+| Model artifact unavailable or hash/version check fails | No fallback prediction | 503 `MODEL_UNAVAILABLE` |
+| AI timeout or connection failure | Bounded retry only if the operation is configured as safe; never invent output | 502/503 `AI_SERVICE_UNAVAILABLE` |
+| AI response fails backend validation | Reject the whole response | 502 `AI_RESPONSE_INVALID` |
 
-The AI route should not include Shariah compliance or portfolio weights. The
-backend's compliance result remains a **separate** system, and any later
-portfolio recommendation requires an approved Shariah methodology. User
-`risk_preference` should affect later portfolio construction, not the model's
-Low/Medium/High definitions.
+Do not return a partial ranked list because ranking depends on the complete
+same-date peer group.
 
-## Current backend gap review
+## Suggested backend file changes
 
-| Needed for AI request | Current HalalifyAPI checkout | Required preparation |
-| --- | --- | --- |
-| 61-session, 45–50-stock adjusted-close panel | `market_data` stores per-stock OHLCV and a `close` field; `/stocks/:id/market-data` reads one stock, defaulting to 90 calendar days | Add a versioned, documented all-adjusted price source and full-panel query. Do not equate stored `close` with training `adjusted_close` without proof. |
-| Same-date SPY returns | No SPY benchmark row/return in the inspected `market_data` model and ingestion flow | Ingest/derive SPY on the same price basis and session calendar. |
-| Historical ticker roster | `stocks.is_active` describes current DB status | Supply a dated roster; current active stocks cannot reconstruct historical membership. |
-| Provider compatibility | Historical backfill requests `adjustment=all`, `feed=iex`; selected training snapshot uses Alpaca SIP | Record feed/adjustment/version and assess training-serving shift before using live backend bars. |
-| AI client and route | No AI client or prediction route found in `src/routes`/`src/services` | Add bounded-timeout client, validation, errors, and Swagger contract after the input adapter is defined. |
-| Model features | Backend `features` table holds current fundamental/technical JSON fields | Do not map those fields into the 17/7 market feature orders; AI reconstructs features from bars. |
-| Shariah screening | Backend currently has separate hard-coded compliance configuration | Do not merge its output with prediction response or treat those thresholds as an approved AI methodology. Review separately before portfolio claims. |
+Exact filenames may follow the repository's conventions, but the backend work
+should include equivalents of:
 
-The backend currently has no automated test gate (`npm test` is a placeholder).
-Its `.env.example` also contains a commented password-like value; the backend
-team should review that template without copying any credential into code or
-the integration contract.
-The present 9.8 scope can implement and test the **internal FastAPI route**
-against a verified historical fixture. A live Node-to-AI path is blocked
-until the backend provides the adjusted panel, SPY series, dated roster, and
-availability evidence. Its public route and authentication choice remain a
-backend-team decision.
+- database migration(s) for verified adjusted-close/source metadata and any
+  universe or ingestion-batch records;
+- `src/services/marketData.service.js`: historical all-adjusted panel and SPY
+  ingestion;
+- `src/services/aiPrediction.service.js`: AI client, request assembly, timeout,
+  authentication, and response validation;
+- `src/services/prediction.service.js`: latest-session selection and stock
+  metadata mapping, if kept separate from the AI client;
+- `src/controllers/prediction.controller.js`;
+- `src/routes/prediction.routes.js`;
+- `src/validations/prediction.validation.js` where applicable;
+- `src/config/env.js`: validated AI base URL, timeout, and service credential;
+- `src/config/swagger.js` and route OpenAPI comments; and
+- focused tests for request assembly, missing data, AI errors, response
+  validation, and the public response envelope.
 
-## Evidence and limitations
+Register the prediction router under `/api/v1/predictions` using the existing
+route structure and `ApiResponse` conventions.
 
-The return and risk packages are `phase9_return_v1` and `phase9_risk_v1`.
-Step 9.7 verified deterministic historical inference on 2016, 2021, and
-2024 fixtures, but did not run an untouched post-fit performance test. The
-current models are market-only, `development_only`, with source-quality and
-historical-universe limits. SEC and sentiment are not model inputs. This
-contract does not promote the models to production investment advice.
+## Recommended operational behavior
+
+The first implementation may call the AI service on demand. To avoid repeating
+the same 3,050-row request for every user, the backend should then cache or
+persist a successful prediction set keyed by:
+
+- `as_of_session`;
+- universe version;
+- return model version;
+- risk model version; and
+- contract version.
+
+Invalidate or create a new result when any key changes. Never mix predictions
+from different runs into one ranked response.
+
+## Backend acceptance checklist
+
+The backend part of integration is complete when all items below pass:
+
+- [ ] Historical adjusted-close and volume data exists for every approved
+      ticker across at least 61 consecutive sessions.
+- [ ] SPY data uses the same source basis and produces one aligned return per
+      session.
+- [ ] The universe version and exact 45–50 symbols are stored or loaded from an
+      approved artifact.
+- [ ] Provider, feed, adjustment, price basis, dataset version, and availability
+      time are traceable.
+- [ ] The latest eligible completed session is selected without using an
+      incomplete intraday bar.
+- [ ] The Node client sends exactly `market-prediction-v1`.
+- [ ] The Node client has a bounded timeout and internal authentication.
+- [ ] The backend validates the AI response before exposing it.
+- [ ] The public endpoint uses the standard `ApiResponse` envelope and maps
+      tickers to backend stock metadata.
+- [ ] No fallback or partial ranking is fabricated when input or AI inference
+      is unavailable.
+- [ ] Swagger documents the public route, fields, enums, and errors.
+- [ ] Focused backend tests cover one verified fixture plus missing-history,
+      source-basis, timeout, contract-mismatch, and malformed-response failures.
+
+## Evidence limits the backend must preserve
+
+The API-facing models are `return-predictor-v1` and `risk-predictor-v1`.
+Internally, the AI packages retain their research artifact identities for hash
+verification. The current models use market data only and have development
+evidence. They do not produce expected percentage returns, Shariah compliance,
+portfolio weights, or guaranteed outcomes.

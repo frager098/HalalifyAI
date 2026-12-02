@@ -680,17 +680,98 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
   records three deterministic historical fixtures, matching package
   probabilities, valid class/rank outputs, five passing tests, and a versioned
   no-fit report. No untouched predictive-performance claim is made.
-- [ ] **9.8 Expose the reviewed inference through FastAPI.** Add a thin route
-  that calls the validated inference function and returns explicit prediction
-  timing, horizon, return rank or class, risk class, model version, and input
-  errors. Keep Shariah screening and portfolio construction outside this
-  prediction route. **Output:** documented endpoint and API tests. **Done
-  when:** one valid historical request and representative invalid requests
-  behave according to the Step 9.2 contract. **Backend review prepared:**
-  [proposed integration contract](phase9/BACKEND_INTEGRATION_CONTRACT_V1.md)
-  maps the current Node routes/data tables to the required AI panel and
-  records the missing adjusted-close, SPY, and dated-roster inputs. The AI
-  route and backend client are still pending.
+- [ ] **9.8 Expose the reviewed inference through FastAPI.** Implement the AI
+  side in the small steps below. The
+  [AI integration handoff](phase9/AI_INTEGRATION_HANDOFF_V1.md) defines the
+  FastAPI work, while the
+  [backend developer handoff](phase9/BACKEND_INTEGRATION_CONTRACT_V1.md)
+  separately defines the Node work. Keep Shariah screening, portfolio
+  construction, provider fetching, and backend persistence outside this route.
+
+  - [ ] **9.8.1 Freeze the HTTP constants and error envelope.** Define the
+    accepted contract version `market-prediction-v1`, API-facing model aliases,
+    validation status, internal path, and stable error-body fields/codes in one
+    reusable API module. Do not rename the internal saved packages. **Output:**
+    version/error constants and a short error-schema note. **Done when:** later
+    route, schema, and tests import the same constants rather than repeating
+    string literals.
+
+  - [ ] **9.8.2 Define strict request and response schemas.** Add Pydantic
+    models for `universe`, stock bars, SPY benchmark returns, provenance,
+    prediction rows, model aliases, and the complete request/response. Reject
+    missing and unexpected fields and validate basic types, ISO dates, and the
+    timezone-aware availability timestamp. **Output:** schema module only; no
+    model call. **Done when:** one minimal shape test parses a structurally
+    valid object and malformed shapes receive a 422-style validation result.
+
+  - [ ] **9.8.3 Validate the universe and stock panel.** Add pure validation for
+    a nonempty universe version, 45–50 unique supported tickers, unique
+    ticker/session keys, finite positive adjusted closes, finite nonnegative
+    volumes, matching decision-date tickers, and complete history. Preserve the
+    existing XNYS and 61-session checks as the final reconstruction guard.
+    **Output:** focused validator and unit tests. **Done when:** valid rows pass
+    without mutation and missing peers, duplicates, gaps, and invalid values
+    fail with stable codes.
+
+  - [ ] **9.8.4 Validate SPY and provenance.** Validate `benchmark.ticker` as
+    SPY, one aligned return per supplied session, the first-session null rule,
+    finite returns greater than -1, an identified dataset version,
+    `all_adjusted_close`, supported provider/feed/adjustment combinations, and
+    after-close availability. **Output:** benchmark/provenance validator and
+    focused tests. **Done when:** misaligned dates and unsupported source bases
+    fail before feature reconstruction.
+
+  - [ ] **9.8.5 Build the compact-request adapter.** Join the separate SPY
+    return series to stock bars by `session_date` and produce exactly the
+    five-column Pandas input expected by `predict_phase9`: `ticker`,
+    `session_date`, `adjusted_close`, `volume`, and `spy_return`. Pass
+    `as_of_session` and the universe ticker set separately. **Output:** pure
+    adapter function and tests. **Done when:** the verified fixture produces
+    the expected sorted panel and unmatched or duplicate SPY dates fail.
+
+  - [ ] **9.8.6 Add the inference-service wrapper.** Call the existing
+    `predict_phase9` function through a small service layer. Preserve package
+    hash checks, class order, probabilities, rank score, ranking order, and
+    ticker tie-break. Explicitly map internal packages to
+    `return-predictor-v1` and `risk-predictor-v1`, checking the expected package
+    identities before exposing those aliases. **Output:** reusable service
+    function independent of FastAPI routing. **Done when:** the saved fixture
+    reproduces the existing deterministic predictions without refitting.
+
+  - [ ] **9.8.7 Map the public internal-AI response.** Build the shared response
+    with contract version, request ID, UTC generation time, as-of session,
+    after-close cutoff, 20-session horizon, development validation status,
+    model aliases, universe version/peer count, and prediction rows. **Output:**
+    response mapper and tests. **Done when:** metadata agrees with the request
+    and packages, ranks cover `1..N`, and all probability groups remain valid.
+
+  - [ ] **9.8.8 Implement the FastAPI route and failure mapping.** Register
+    `POST /internal/v1/market-predictions`, connect schemas, validators,
+    adapter, inference service, and response mapper, and translate failures to
+    stable 422/503 responses with no prediction payload. Never fall back to
+    momentum or trailing volatility. **Output:** thin route in `src/api/`.
+    **Done when:** the route contains orchestration only and one valid request
+    reaches the existing inference function.
+
+  - [ ] **9.8.9 Add internal service protection and safe observability.** Apply
+    the agreed service-to-service authentication, document its environment
+    configuration, and log only safe metadata such as request ID, contract
+    version, session, universe version, peer count, latency, and error code.
+    Ensure FastAPI OpenAPI documents the authenticated endpoint and schemas.
+    **Output:** auth/configuration and API documentation. **Done when:** missing
+    or invalid service credentials are rejected and full market panels are not
+    logged.
+
+  - [ ] **9.8.10 Run the focused integration gate and publish the AI handoff.**
+    Test one verified 61-session historical fixture plus wrong version,
+    malformed dates, incomplete universe/history, missing or duplicate SPY,
+    unsupported provenance, invalid numbers, and missing/changed packages.
+    Provide the Node developer a sample request/response, base-URL setting,
+    authentication instructions, and error schema. **Output:** focused API
+    tests and updated handoff evidence. **Done when:** deterministic valid
+    inference passes, every representative failure returns the documented
+    status/code without fabricated output, and the Node developer has all
+    connection details.
 - [ ] **9.9 Publish the Phase 9 handoff.** Explain which outputs are supported
   by later-period evidence, which are development-only, and which user-facing
   capabilities remain blocked. Record package/code/contract hashes and a
