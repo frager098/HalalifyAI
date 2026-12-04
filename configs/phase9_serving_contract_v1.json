@@ -4,11 +4,11 @@
   "status": "development_package_ready",
   "evidence_status": "development_only",
   "scope": "research_market_only",
-  "purpose": "Runtime and HTTP integration contract for the packaged Phase 9 return and risk predictors.",
+  "purpose": "Serving and HTTP integration contract for the packaged Phase 9 predictors. The legacy-named inference v1 file remains the frozen model feature specification.",
   "supersedes_for_runtime": {
     "path": "configs/phase9_inference_contract_v1.json",
     "sha256": "eed051bcaa3e25b2121d6f62734dfcbb49bad78afa97a19ca61a3d055fbe3258",
-    "note": "Version 1 remains immutable training and package provenance. Version 2 supersedes it only for runtime integration status and package authorization."
+    "note": "The legacy-named inference v1 file remains the immutable model feature specification and training provenance. This serving contract controls integration status and package authorization."
   },
   "decision_time": "after_close_of_session_date",
   "horizon_trading_sessions": 20,
@@ -90,6 +90,7 @@
     "failure_policy": "Fail closed. Do not return fallback predictions when a package is missing, modified, incompatible, or cannot be loaded.",
     "required_dependencies": {
       "python": "3.12.10",
+      "exchange-calendars": "4.13.3",
       "numpy": "2.5.3",
       "pandas": "3.0.6",
       "scipy": "1.18.1",
@@ -97,9 +98,14 @@
       "joblib": "1.6.0"
     },
     "training_dataset_not_required_for_inference": true,
+    "required_metadata": {
+      "path": "data/processed/model_inputs/phase6_expanded_features_v1/dataset_metadata.json",
+      "sha256": "0f1df79371f9fe45f09f7b8ddb576629ac744f01e51e3d2238c79dd7f8563f27",
+      "purpose": "Frozen reference universe used by feature reconstruction; preserve this repository-relative deployment location."
+    },
     "artifact_distribution": {
       "status": "deployment_channel_not_yet_selected",
-      "requirement": "The two package directories and their manifests must be delivered through a controlled deployment artifact or image and verified by SHA-256."
+      "requirement": "Deliver the model package directories and manifests, configs/phase9_inference_contract_v1.json (frozen feature specification), configs/phase9_serving_contract_v1.json, and runtime.required_metadata at their repository-relative locations. Verify package, feature specification, and metadata hashes. The training CSV is not required."
     }
   },
   "http": {
@@ -130,7 +136,8 @@
     "model_validation_status": "development",
     "internal_authentication": {
       "required": true,
-      "method": "pending_explicit_selection",
+      "method": "http_bearer_shared_service_token",
+      "token_environment_variable": "AI_INTERNAL_SERVICE_TOKEN",
       "credentials_location": "environment_configuration",
       "credentials_in_request_body": false
     }
@@ -177,12 +184,22 @@
     "validation_status": 422,
     "input_unavailable_status": 503,
     "model_unavailable_status": 503,
+    "service_unauthorized_status": 401,
+    "service_auth_unavailable_status": 503,
     "required_codes": [
       "PREDICTION_INPUT_INVALID",
       "INPUT_UNAVAILABLE",
-      "MODEL_UNAVAILABLE"
+      "MODEL_UNAVAILABLE",
+      "SERVICE_UNAUTHORIZED",
+      "SERVICE_AUTH_UNAVAILABLE"
     ],
-    "error_body_schema": "pending_exact_freeze_before_backend_client_finalization"
+    "error_body_schema": {
+      "top_level_fields": ["contract_version", "request_id", "error"],
+      "error_fields": ["code", "message"],
+      "request_id": "UUID string when available; otherwise null",
+      "prediction_payload_allowed": false,
+      "unexpected_fields_allowed": false
+    }
   },
   "verification": {
     "prediction_validation_report": {
@@ -202,8 +219,6 @@
     }
   },
   "open_integration_decisions": [
-    "Exact internal service-authentication method",
-    "Exact safe error-body schema",
     "Explicit supported provider/feed/adjustment provenance allowlist",
     "Deployment channel for Git-ignored model packages",
     "AI service base URL and environment variable names"

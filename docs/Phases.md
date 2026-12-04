@@ -680,7 +680,7 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
   records three deterministic historical fixtures, matching package
   probabilities, valid class/rank outputs, five passing tests, and a versioned
   no-fit report. No untouched predictive-performance claim is made.
-- [ ] **9.8 Expose the reviewed inference through FastAPI.** Implement the AI
+- [x] **9.8 Expose the reviewed inference through FastAPI.** Implement the AI
   side in the small steps below. The
   [AI integration handoff](phase9/AI_INTEGRATION_HANDOFF_V1.md) defines the
   FastAPI work, while the
@@ -688,48 +688,78 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
   separately defines the Node work. Keep Shariah screening, portfolio
   construction, provider fetching, and backend persistence outside this route.
 
-  - [ ] **9.8.1 Freeze the HTTP constants and error envelope.** Define the
+  - [x] **9.8.1 Freeze the HTTP constants and error envelope.** Define the
     accepted contract version `market-prediction-v1`, API-facing model aliases,
     validation status, internal path, and stable error-body fields/codes in one
     reusable API module. Do not rename the internal saved packages. **Output:**
     version/error constants and a short error-schema note. **Done when:** later
     route, schema, and tests import the same constants rather than repeating
-    string literals.
+    string literals. **Done:** the
+    [HTTP constants and error-envelope note](phase9/STEP_9_8_1_HTTP_CONSTANTS_V1.md)
+    records the shared constants, exact no-prediction error shape, and stable
+    422/503 code mapping; focused tests keep the module aligned with the serving
+    runtime contract.
 
-  - [ ] **9.8.2 Define strict request and response schemas.** Add Pydantic
+  - [x] **9.8.2 Define strict request and response schemas.** Add Pydantic
     models for `universe`, stock bars, SPY benchmark returns, provenance,
     prediction rows, model aliases, and the complete request/response. Reject
     missing and unexpected fields and validate basic types, ISO dates, and the
     timezone-aware availability timestamp. **Output:** schema module only; no
     model call. **Done when:** one minimal shape test parses a structurally
     valid object and malformed shapes receive a 422-style validation result.
+    **Done:** `src/api/phase9_schemas.py` defines strict nested request,
+    response, and error models using the shared HTTP constants. Focused
+    schema, contract, and health checks pass (20 tests), including a test-only
+    FastAPI route returning 422 for malformed input. Panel eligibility and
+    provenance checks remain Steps 9.8.3 and 9.8.4.
 
-  - [ ] **9.8.3 Validate the universe and stock panel.** Add pure validation for
+  - [x] **9.8.3 Validate the universe and stock panel.** Add pure validation for
     a nonempty universe version, 45–50 unique supported tickers, unique
     ticker/session keys, finite positive adjusted closes, finite nonnegative
     volumes, matching decision-date tickers, and complete history. Preserve the
     existing XNYS and 61-session checks as the final reconstruction guard.
     **Output:** focused validator and unit tests. **Done when:** valid rows pass
     without mutation and missing peers, duplicates, gaps, and invalid values
-    fail with stable codes.
+    fail with stable codes. **Done:**
+    `src/api/phase9_panel_validation.py` validates the supplied approved ticker
+    allowlist, version, roster, chronological unique rows, finite values, and
+    complete latest 61-session XNYS history without mutation. Each declared
+    active peer must have positive decision-date volume so the response roster
+    stays complete. Longer panels may omit a peer's history before that window.
+    Failures carry `PREDICTION_INPUT_INVALID` and HTTP 422. Panel, schema, and
+    contract tests pass (42 tests).
 
-  - [ ] **9.8.4 Validate SPY and provenance.** Validate `benchmark.ticker` as
+  - [x] **9.8.4 Validate SPY and provenance.** Validate `benchmark.ticker` as
     SPY, one aligned return per supplied session, the first-session null rule,
     finite returns greater than -1, an identified dataset version,
     `all_adjusted_close`, supported provider/feed/adjustment combinations, and
     after-close availability. **Output:** benchmark/provenance validator and
     focused tests. **Done when:** misaligned dates and unsupported source bases
-    fail before feature reconstruction.
+    fail before feature reconstruction. **Done:**
+    `src/api/phase9_benchmark_validation.py` checks exact SPY date alignment,
+    unique ordered returns, first-session null handling, finite returns above
+    -1, dataset identity, adjusted-close basis, and availability strictly after
+    the actual XNYS close (including early closes). It requires an explicitly
+    configured source allowlist; an empty policy raises `INPUT_UNAVAILABLE`
+    (503), while invalid declarations raise `PREDICTION_INPUT_INVALID` (422).
+    The serving-source allowlist remains pending approval in the serving contract; test fixtures
+    do not approve a production source. Benchmark, panel, schema, and contract
+    checks pass (66 tests).
 
-  - [ ] **9.8.5 Build the compact-request adapter.** Join the separate SPY
+  - [x] **9.8.5 Build the compact-request adapter.** Join the separate SPY
     return series to stock bars by `session_date` and produce exactly the
     five-column Pandas input expected by `predict_phase9`: `ticker`,
     `session_date`, `adjusted_close`, `volume`, and `spy_return`. Pass
     `as_of_session` and the universe ticker set separately. **Output:** pure
     adapter function and tests. **Done when:** the verified fixture produces
     the expected sorted panel and unmatched or duplicate SPY dates fail.
+    **Done:** `src/api/phase9_adapter.py` builds a fresh five-column panel
+    sorted by session and ticker, with ISO dates, and separately returns the
+    decision date and ticker set. Five focused tests pass, including exact
+    saved 2024-05-30 fixture equivalence (3,050 rows), no request mutation,
+    missing/extra/duplicate SPY rejection, and first-session null preservation.
 
-  - [ ] **9.8.6 Add the inference-service wrapper.** Call the existing
+  - [x] **9.8.6 Add the inference-service wrapper.** Call the existing
     `predict_phase9` function through a small service layer. Preserve package
     hash checks, class order, probabilities, rank score, ranking order, and
     ticker tie-break. Explicitly map internal packages to
@@ -737,32 +767,51 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
     identities before exposing those aliases. **Output:** reusable service
     function independent of FastAPI routing. **Done when:** the saved fixture
     reproduces the existing deterministic predictions without refitting.
+    **Done:** `src/api/phase9_service.py` verifies manifest/model hashes against
+    the serving contract, checks package identities and aliases, and delegates to `predict_phase9`.
+    Two focused tests verify exact deterministic fixture equivalence and
+    rejection of an unexpected alias before inference. Run with
+    `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` for bounded test runtime.
 
-  - [ ] **9.8.7 Map the public internal-AI response.** Build the shared response
+  - [x] **9.8.7 Map the public internal-AI response.** Build the shared response
     with contract version, request ID, UTC generation time, as-of session,
     after-close cutoff, 20-session horizon, development validation status,
     model aliases, universe version/peer count, and prediction rows. **Output:**
     response mapper and tests. **Done when:** metadata agrees with the request
     and packages, ranks cover `1..N`, and all probability groups remain valid.
+    **Done:** `src/api/phase9_response.py` preserves predictions and validates
+    package/request metadata, ticker coverage, ordered ranks, score ties,
+    probability totals, score semantics, and class mapping. It adds a UUID,
+    UTC generation time, and the requested universe version. Focused response
+    and schema tests pass (27 tests).
 
-  - [ ] **9.8.8 Implement the FastAPI route and failure mapping.** Register
+  - [x] **9.8.8 Implement the FastAPI route and failure mapping.** Register
     `POST /internal/v1/market-predictions`, connect schemas, validators,
     adapter, inference service, and response mapper, and translate failures to
     stable 422/503 responses with no prediction payload. Never fall back to
     momentum or trailing volatility. **Output:** thin route in `src/api/`.
     **Done when:** the route contains orchestration only and one valid request
-    reaches the existing inference function.
+    reaches the existing inference function. **Done:**
+    `src/api/phase9_route.py` connects the existing components and maps failures
+    to safe 422/503 envelopes. The historical route test reaches real package
+    inference; focused failure tests cover invalid shapes/panels, unavailable
+    configuration, and package failure. See
+    [route setup and scope](phase9/STEP_9_8_8_ROUTE_V1.md).
 
-  - [ ] **9.8.9 Add internal service protection and safe observability.** Apply
+  - [x] **9.8.9 Add internal service protection and safe observability.** Apply
     the agreed service-to-service authentication, document its environment
     configuration, and log only safe metadata such as request ID, contract
     version, session, universe version, peer count, latency, and error code.
     Ensure FastAPI OpenAPI documents the authenticated endpoint and schemas.
     **Output:** auth/configuration and API documentation. **Done when:** missing
     or invalid service credentials are rejected and full market panels are not
-    logged.
+    logged. **Done:** service Bearer authentication runs before body validation;
+    explicit environment policy fails closed when unavailable. Safe JSON logs
+    use server-generated request IDs shared with responses. OpenAPI documents
+    Bearer security and 401/422/503 responses. See
+    [service operation instructions](phase9/STEP_9_8_9_SERVICE_OPERATION_V1.md).
 
-  - [ ] **9.8.10 Run the focused integration gate and publish the AI handoff.**
+  - [x] **9.8.10 Run the focused integration gate and publish the AI handoff.**
     Test one verified 61-session historical fixture plus wrong version,
     malformed dates, incomplete universe/history, missing or duplicate SPY,
     unsupported provenance, invalid numbers, and missing/changed packages.
@@ -771,7 +820,13 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
     tests and updated handoff evidence. **Done when:** deterministic valid
     inference passes, every representative failure returns the documented
     status/code without fabricated output, and the Node developer has all
-    connection details.
+    connection details. **Done:** the final focused suite passes 130 tests,
+    including 20 final-gate cases, authenticated deterministic fixture replay,
+    saved sample integrity, and missing/changed packages. See the
+    [current AI handoff](phase9/STEP_9_8_10_AI_HANDOFF_V1.md) and complete
+    `backend_contract/phase9_integration_v1/` samples. Historical availability
+    is illustrative; production source approval, deployment address, and Node
+    integration remain outside this local AI implementation gate.
 - [ ] **9.9 Publish the Phase 9 handoff.** Explain which outputs are supported
   by later-period evidence, which are development-only, and which user-facing
   capabilities remain blocked. Record package/code/contract hashes and a

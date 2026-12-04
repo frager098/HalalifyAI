@@ -2,6 +2,10 @@
 
 Start with [the phase tracker](Phases.md) for the current status and next step.
 
+For the implemented prediction API, use the
+[current AI service integration handoff](phase9/STEP_9_8_10_AI_HANDOFF_V1.md),
+including complete historical request/response samples and connection settings.
+
 Before Phase 9, read the [current FYP goal and Phase 9 decision brief](CURRENT_FYP_STATUS_AND_PHASE9_DECISION.md). It explains the difference between the intended trained models and the simple benchmarks retained in Phase 8.
 
 To ask an AI engineer for a practical model recommendation, share the [AI engineer handoff](AI_ENGINEER_HANDOFF.md).
