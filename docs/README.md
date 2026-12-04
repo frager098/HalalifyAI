@@ -2,6 +2,9 @@
 
 Start with [the phase tracker](Phases.md) for the current status and next step.
 
+The [Phase 9 final handoff](phase9/PHASE9_HANDOFF_REPORT_V1.md) summarizes
+model evidence, artifact identities, restart verification, and remaining limits.
+
 For the implemented prediction API, use the
 [current AI service integration handoff](phase9/STEP_9_8_10_AI_HANDOFF_V1.md),
 including complete historical request/response samples and connection settings.

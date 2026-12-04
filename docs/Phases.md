@@ -827,13 +827,18 @@ paths. A changed model does not inherit the Phase 8 reserved evaluation score.
     `backend_contract/phase9_integration_v1/` samples. Historical availability
     is illustrative; production source approval, deployment address, and Node
     integration remain outside this local AI implementation gate.
-- [ ] **9.9 Publish the Phase 9 handoff.** Explain which outputs are supported
+- [x] **9.9 Publish the Phase 9 handoff.** Explain which outputs are supported
   by later-period evidence, which are development-only, and which user-facing
   capabilities remain blocked. Record package/code/contract hashes and a
   restart-and-run verification procedure. **Output:** a concise Phase 9 report.
   **Done when:** another developer can reproduce inference without retraining
   and cannot mistake a research rank for an expected return or a risk class for
-  Shariah compliance.
+  Shariah compliance. **Done:** the
+  [Phase 9 handoff report](phase9/PHASE9_HANDOFF_REPORT_V1.md) summarizes
+  reused later-period model results, engineering verification, supported output
+  meanings, and remaining product limits. The versioned
+  `configs/phase9_handoff_manifest_v1.json` records package/code/contract
+  identities; the report supplies restart and no-retraining verification steps.
 
 For fitting, experimentation, or evaluation added to Phase 9, use a student-run
 notebook as the entry point and keep reusable logic in `src/`. Local and Colab
