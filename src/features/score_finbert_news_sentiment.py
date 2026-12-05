@@ -45,7 +45,7 @@ def prepare_text(headline: object, summary: object) -> str:
     return " ".join(parts)
 
 
-def load_finbert(model_id: str, cache_dir: Path):
+def load_finbert(model_id: str, cache_dir: Path, revision: str | None = None):
     """Load the public model only when scoring is actually requested."""
     try:
         import torch
@@ -57,8 +57,8 @@ def load_finbert(model_id: str, cache_dir: Path):
         ) from exc
 
     cache_dir.mkdir(parents=True, exist_ok=True)
-    tokenizer = AutoTokenizer.from_pretrained(model_id, cache_dir=cache_dir)
-    model = AutoModelForSequenceClassification.from_pretrained(model_id, cache_dir=cache_dir)
+    tokenizer = AutoTokenizer.from_pretrained(model_id, cache_dir=cache_dir, revision=revision)
+    model = AutoModelForSequenceClassification.from_pretrained(model_id, cache_dir=cache_dir, revision=revision)
     model.eval()
     return torch, tokenizer, model
 

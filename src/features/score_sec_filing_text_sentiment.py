@@ -16,7 +16,7 @@ from src.features.score_finbert_news_sentiment import EXPECTED_LABELS, load_conf
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "configs" / "finbert_news_sentiment_pilot_v1.json"
+CONFIG = ROOT / "configs" / "sec_filing_text_finbert_scoring_v1.json"
 
 
 FILING_KEYS = ["ticker", "form", "filing_date", "accession", "source_url", "section"]
@@ -38,23 +38,65 @@ def tokenize_windows(text: str, tokenizer, max_length: int) -> list[list[int]]:
     ]
 
 
-def score_windows(windows: list[list[int]], *, torch, tokenizer, model, batch_size: int) -> list[dict[str, float]]:
+def compile_openvino_model(torch, model, example_inputs, device: str):
+    """Compile the same FinBERT weights and logits for optional GPU inference."""
+    import openvino as ov
+
+    class FinBertLogits(torch.nn.Module):
+        def __init__(self, classifier):
+            super().__init__()
+            self.classifier = classifier
+
+        def forward(self, input_ids, attention_mask):
+            return self.classifier(input_ids=input_ids, attention_mask=attention_mask).logits
+
+    model.set_attn_implementation("eager")
+    core = ov.Core()
+    if device not in core.available_devices:
+        raise RuntimeError(f"OpenVINO device {device} unavailable. Detected: {core.available_devices}")
+    graph = ov.convert_model(
+        FinBertLogits(model).eval(), example_input=example_inputs,
+        input=[tuple(tensor.shape) for tensor in example_inputs],
+    )
+    return core.compile_model(graph, device, {"INFERENCE_PRECISION_HINT": ov.Type.f32, "PERFORMANCE_HINT": "LATENCY"})
+
+
+def score_windows(windows: list[list[int]], *, torch, tokenizer, model, batch_size: int,
+                  max_length: int, openvino_device: str | None = None) -> list[dict[str, float]]:
     id_to_label = {int(key): str(value).lower() for key, value in model.config.id2label.items()}
     if len(id_to_label) != len(EXPECTED_LABELS) or set(id_to_label.values()) != EXPECTED_LABELS:
         raise RuntimeError(f"Unexpected FinBERT labels: {id_to_label}")
 
     scores = []
+    compiled = None
     with torch.no_grad():
         for start in range(0, len(windows), batch_size):
             batch = windows[start:start + batch_size]
-            encoded = tokenizer.pad({"input_ids": batch}, padding=True,
-                                    return_attention_mask=True, return_tensors="pt")
-            probabilities = torch.softmax(model(**encoded).logits, dim=1).cpu().tolist()
+            if openvino_device:
+                # Keep one compiled shape. Repeat an input to fill the last
+                # batch, then discard scores for those repeated rows.
+                padded_batch = batch + [batch[0]] * (batch_size - len(batch))
+                encoded = tokenizer.pad({"input_ids": padded_batch}, padding="max_length",
+                                        max_length=max_length, return_attention_mask=True, return_tensors="pt")
+                inputs = (encoded["input_ids"], encoded["attention_mask"])
+                if compiled is None:
+                    print(f"Compiling FinBERT on OpenVINO {openvino_device}", flush=True)
+                    compiled = compile_openvino_model(torch, model, inputs, openvino_device)
+                logits = torch.from_numpy(compiled([tensor.numpy() for tensor in inputs])[0])[:len(batch)]
+            else:
+                encoded = tokenizer.pad({"input_ids": batch}, padding=True,
+                                        return_attention_mask=True, return_tensors="pt")
+                logits = model(**encoded).logits
+            probabilities = torch.softmax(logits, dim=1).cpu().tolist()
             scores.extend({id_to_label[index]: value for index, value in enumerate(row)} for row in probabilities)
+            completed = start + len(batch)
+            if len(windows) > 500 and (completed == len(windows) or (start // batch_size + 1) % 25 == 0):
+                print(f"Scored {completed:,} of {len(windows):,} FinBERT windows", flush=True)
     return scores
 
 
-def score_sections(input_dir: Path, output_dir: Path | None = None, config_path: Path = CONFIG) -> Path:
+def score_sections(input_dir: Path, output_dir: Path | None = None, config_path: Path = CONFIG,
+                   *, openvino_device: str | None = None) -> Path:
     input_dir = Path(input_dir)
     output_dir = Path(output_dir or input_dir / "finbert_sentiment")
     if output_dir.exists():
@@ -80,7 +122,8 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
     pd.to_datetime(sections["filing_date"], format="%Y-%m-%d", errors="raise")
 
     config = load_config(config_path)
-    torch, tokenizer, model = load_finbert(config["model_id"], ROOT / "artifacts" / "huggingface")
+    revision = config.get("model_revision")
+    torch, tokenizer, model = load_finbert(config["model_id"], ROOT / "artifacts" / "huggingface", revision)
     max_length = config["max_length"]
     if max_length > min(tokenizer.model_max_length, model.config.max_position_embeddings):
         raise ValueError("Configured input length exceeds the FinBERT context window")
@@ -94,7 +137,8 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
             chunks.append({**{key: row[key] for key in FILING_KEYS}, "chunk_number": number})
             windows.append(window)
     probabilities = score_windows(windows, torch=torch, tokenizer=tokenizer, model=model,
-                                  batch_size=config["batch_size"])
+                                  batch_size=config["batch_size"], max_length=max_length,
+                                  openvino_device=openvino_device)
     for row, values in zip(chunks, probabilities, strict=True):
         for label in EXPECTED_LABELS:
             row[f"{label}_probability"] = values[label]
@@ -111,6 +155,8 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
     filing_frame.to_csv(output_dir / "filing_text_sentiment.csv", index=False)
     (output_dir / "metadata.json").write_text(json.dumps({
         "schema_version": 2, "status": "complete_not_approved_as_model_feature", "model_id": config["model_id"],
+        "model_revision": revision or getattr(model.config, "_commit_hash", None),
+        "inference_backend": f"OpenVINO {openvino_device} f32" if openvino_device else "PyTorch",
         "source_sections": str(input_dir), "source_sections_sha256": sha256(table_path),
         "filing_rows": len(filing_frame), "text_chunks_scored": len(chunk_frame),
         "scoring_text_column": text_column, "max_input_tokens": max_length,
@@ -125,8 +171,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input_dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--openvino-device", choices=["GPU"], help="Optional local Intel GPU acceleration")
     args = parser.parse_args()
-    output = score_sections(args.input_dir, args.output_dir)
+    output = score_sections(args.input_dir, args.output_dir, openvino_device=args.openvino_device)
     print(f"SEC filing-text FinBERT results created: {output}")
     print("These are research scores only; no prediction model was trained or changed.")
 

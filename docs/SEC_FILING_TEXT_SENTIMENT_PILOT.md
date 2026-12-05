@@ -118,6 +118,10 @@ to successful downloads and validation.
 This can take time because it downloads many official filing pages politely,
 with a delay between SEC requests. It writes a new immutable raw folder and
 will never overwrite the Apple pilot or an earlier universe collection.
+If a connection drops, find the timestamp of the hidden `.staging`
+directory in `data/raw/sec_filing_text/` and rerun the same collection
+command with `--resume YYYYMMDDTHHMMSSZ`. The collector checks each saved
+HTML page before reusing it and downloads the missing pages.
 
 After collection, copy the printed timestamp into `STAMP` and run:
 
@@ -132,9 +136,11 @@ The validator checks the saved HTML against its checksums and writes
 validation passes. The extracted table keeps both `section_text`
 (original MD&A) and `scoring_text` (the copy with only repeated legal/website
 boilerplate removed). Expect one extracted row per filing in
-`data/interim/sec_filing_text/$STAMP`. Review sections across issuers and
-filing forms before scoring. If extraction stops on a heading, record the
-filing and correct the extraction before scoring the universe.
+`data/interim/sec_filing_text/$STAMP`. The extractor handles words split
+by HTML formatting and uses verified chapter boundaries in reports whose
+numbered SEC items point to another part of the document. Review sections
+across issuers and filing forms before scoring. If any filing has an
+unrecognized boundary, the extractor reports the file names.
 
 ```bash
 .venv/Scripts/python.exe -m src.features.score_sec_filing_text_sentiment "data/interim/sec_filing_text/$STAMP"
@@ -144,4 +150,12 @@ The scorer writes `finbert_sentiment/filing_text_sentiment.csv` alongside
 the window scores and metadata. Expect one score per extracted filing with
 the next-calendar-day eligibility date. The Phase 9 predictors exclude SEC
 sentiment. Using it in a predictor requires a separate chronological
-experiment.
+experiment. For each stock and prediction session, select only the latest
+filing whose `eligible_from_date` is on or before that session. Leave
+earlier dates with no eligible filing missing.
+
+The command uses PyTorch by default. If OpenVINO is installed in the active
+environment and reports a supported Intel GPU, add `--openvino-device GPU`
+to score with the same FinBERT checkpoint and window settings. The
+accelerated Apple run matched all 30 PyTorch window rows within 0.000003
+in each class probability. The output metadata identifies the backend.

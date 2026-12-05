@@ -12,9 +12,12 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import time
 from typing import Any
+from urllib.error import HTTPError, URLError
 
 from src.data_pipeline.collect_sec_point_in_time_snapshot import fetch_bytes, require_user_agent
+from src.data_pipeline.validate_sec_filing_text_snapshot import is_sec_html_or_inline_xbrl
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,8 +25,18 @@ CONFIG = ROOT / "configs" / "sec_filing_text_sentiment_pilot_v1.json"
 RAW_ROOT = ROOT / "data" / "raw" / "sec_filing_text"
 
 
-def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def fetch_filing(url: str, user_agent: str, delay_seconds: float) -> bytes:
+    for delay in (5, 15, None):
+        try:
+            return fetch_bytes(url, user_agent, delay_seconds)
+        except (OSError, RuntimeError) as exc:
+            cause = exc.__cause__ or exc
+            retryable = (cause.code == 429 or 500 <= cause.code <= 599) if isinstance(cause, HTTPError) else isinstance(cause, (URLError, OSError))
+            if delay is None or not retryable:
+                raise
+            print(f"Temporary SEC connection failure. Retrying in {delay} seconds: {url}", flush=True)
+            time.sleep(delay)
+    raise RuntimeError("SEC request ended without a response")
 
 
 def load_config(path: Path = CONFIG) -> dict[str, Any]:
@@ -95,27 +108,44 @@ def build_filing_plan(sec_snapshot_dir: Path, config: dict[str, Any]) -> list[di
     return plan
 
 
-def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, config_path: Path = CONFIG, user_agent: str | None = None) -> Path:
+def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, config_path: Path = CONFIG,
+                     user_agent: str | None = None, *, resume: str | None = None) -> Path:
     config = load_config(config_path)
     sec_snapshot_dir = Path(sec_snapshot_dir)
     user_agent = user_agent or require_user_agent()
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if resume is not None and not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", resume):
+        raise ValueError("Resume timestamp must use YYYYMMDDTHHMMSSZ")
+    stamp = resume or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output_root = Path(output_root or RAW_ROOT)
     final, staging = output_root / stamp, output_root / f".{stamp}.staging"
-    if final.exists() or staging.exists():
+    if final.exists() or (resume is None and staging.exists()):
         raise FileExistsError(f"Output already exists: {final}")
     plan = build_filing_plan(sec_snapshot_dir, config)
-    staging.mkdir(parents=True)
+    if resume:
+        if not staging.is_dir() or (staging / "metadata.json").exists():
+            raise ValueError(f"Expected an unfinished staging snapshot without a final manifest: {staging}")
+    else:
+        staging.mkdir(parents=True)
     manifest = []
-    for filing in plan:
+    for number, filing in enumerate(plan, start=1):
         cik = int(filing["cik"])
         accession_digits = filing["accession"].replace("-", "")
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession_digits}/{filing['primary_document']}"
-        content = fetch_bytes(url, user_agent, float(config["request_delay_seconds"]))
         filename = f"{filing['ticker']}_{filing['filing_date']}_{filing['form']}_{accession_digits}.html"
         path = staging / filename
-        path.write_bytes(content)
-        manifest.append({**filing, "file": filename, "url": url, "sha256": sha256(path), "bytes": path.stat().st_size})
+        if path.is_file():
+            content = path.read_bytes()
+            if not is_sec_html_or_inline_xbrl(content) or not re.search(rb"</html\s*>", content[-8192:], re.I):
+                raise ValueError(f"A staged file needs review before resuming: {path}")
+        else:
+            content = fetch_filing(url, user_agent, float(config["request_delay_seconds"]))
+            partial = path.with_suffix(".html.part")
+            partial.write_bytes(content)
+            partial.rename(path)
+        manifest.append({**filing, "file": filename, "url": url,
+                         "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)})
+        if len(plan) > 100 and (number % 100 == 0 or number == len(plan)):
+            print(f"Saved {number:,} of {len(plan):,} SEC filing pages", flush=True)
     metadata = {
         "schema_version": 1, "status": "complete", "provider": "SEC EDGAR",
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "source_sec_snapshot": sec_snapshot_dir.name,
@@ -131,8 +161,9 @@ def main() -> None:
     parser.add_argument("sec_snapshot_dir", type=Path)
     parser.add_argument("--output-root", type=Path, default=RAW_ROOT)
     parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--resume", help="Timestamp of a staged run interrupted before finalization")
     args = parser.parse_args()
-    output = collect_snapshot(args.sec_snapshot_dir, args.output_root, args.config)
+    output = collect_snapshot(args.sec_snapshot_dir, args.output_root, args.config, resume=args.resume)
     print(f"SEC filing-text snapshot complete: {output}")
     print("Next: validate this snapshot before extracting text.")
 

@@ -1,9 +1,14 @@
 import json
 from types import SimpleNamespace
 
+from src.data_pipeline import collect_sec_filing_text_snapshot as sec_collection
 from src.data_pipeline.collect_sec_filing_text_snapshot import build_filing_plan, select_filings
 from src.data_pipeline.validate_sec_filing_text_snapshot import is_sec_html_or_inline_xbrl
-from src.features.extract_sec_filing_management_discussion import extract_management_discussion, remove_scoring_boilerplate
+from src.features.extract_sec_filing_management_discussion import (
+    extract_filing_section,
+    extract_management_discussion,
+    remove_scoring_boilerplate,
+)
 from src.features import score_sec_filing_text_sentiment as sec_sentiment
 
 
@@ -47,20 +52,102 @@ def test_filing_plan_reads_overlapping_saved_archive_and_deduplicates(tmp_path):
     ]
 
 
+def test_resume_downloads_only_missing_filing(tmp_path, monkeypatch):
+    stamp = "20261205T182109Z"
+    staging = tmp_path / f".{stamp}.staging"
+    staging.mkdir()
+    html = b"<!doctype html><html>SEC filing</html>"
+    (staging / "AAPL_2024-02-02_10-Q_000032019324000006.html").write_bytes(html)
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"ticker": "AAPL", "forms": ["10-Q", "10-K"], "request_delay_seconds": 0.25}))
+    plan = [
+        {"ticker": "AAPL", "cik": "0000320193", "form": "10-Q", "filing_date": "2024-02-02",
+         "accession": "0000320193-24-000006", "primary_document": "first.htm"},
+        {"ticker": "AAPL", "cik": "0000320193", "form": "10-K", "filing_date": "2024-11-01",
+         "accession": "0000320193-24-000123", "primary_document": "second.htm"},
+    ]
+    monkeypatch.setattr(sec_collection, "build_filing_plan", lambda *args: plan)
+    fetched = []
+
+    def fetch(url, *args):
+        fetched.append(url)
+        return html
+
+    monkeypatch.setattr(sec_collection, "fetch_filing", fetch)
+    output = sec_collection.collect_snapshot(tmp_path, tmp_path, config, "test@example.com", resume=stamp)
+    assert len(fetched) == 1 and fetched[0].endswith("/second.htm")
+    assert len(json.loads((output / "metadata.json").read_text())["filings"]) == 2
+
+
 def test_extract_10q_item_2_body_not_table_of_contents():
-    text = "ITEM 2. MANAGEMENT DISCUSSION AND ANALYSIS contents ITEM 3. " + "x" * 600 + " ITEM 2. MANAGEMENT DISCUSSION AND ANALYSIS " + "body " * 150 + " ITEM 3. QUANTITATIVE DISCLOSURES"
+    boundary = " ITEM 3. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK "
+    text = ("ITEM 2. MANAGEMENT DISCUSSION AND ANALYSIS contents" + boundary
+            + "x" * 600 + " ITEM 2. MANAGEMENT DISCUSSION AND ANALYSIS " + "body " * 150
+            + "See Item 3 of this Form 10-Q. Important later text." + boundary)
     extracted, section = extract_management_discussion(text, "10-Q")
     assert section == "Item 2 MD&A"
-    assert extracted.startswith("ITEM 2") and "body" in extracted
+    assert extracted.startswith("ITEM 2") and "Important later text" in extracted
+
+
+def test_extract_quarter_with_split_item_heading_and_no_item_3():
+    text = ("I TEM 2 . - MANAGEMENT'S DISCUSSION AND ANALYSIS "
+            + "Management describes operations. " * 30 + " ITEM 4. Controls and Procedures")
+    extracted, label = extract_management_discussion(text, "10-Q")
+    assert label == "Item 2 MD&A"
+    assert extracted.endswith("Management describes operations.")
 
 
 def test_extract_10k_item_7_body():
     text = ("ITEM 7. MANAGEMENT DISCUSSION AND ANALYSIS " + "body " * 100
-            + " Item 8 of this Form 10-K is mentioned here. " + "body " * 100
-            + " ITEM 7A. QUANTITATIVE AND QUALITATIVE DISCLOSURES ABOUT MARKET RISK")
+            + ' See “Part II, Item 8: Financial Statements and Supplementary Data.” '
+            + "Continued management discussion. " + "body " * 100
+            + " ITEM 7A. QUANTITATIVE AND QUALITAT IVE DISCLOSURE ABOUT MARKET RISK")
     extracted, section = extract_management_discussion(text, "10-K")
     assert section == "Item 7 MD&A"
-    assert "body" in extracted
+    assert "Continued management discussion" in extracted
+
+
+def test_intel_extracts_actual_chapter_before_item_cross_reference():
+    raw = (
+        '<span style="color:#0068b5">Management\'s Discussion and Analysis</span>'
+        '<span style="color:#ffffff">Management\'s Discussion and Analysis</span>'
+        '<p>' + "Management discusses operations. " * 25 + '</p>'
+        '<span style="color:#ffffff">Risk Factors and Other Key Information</span>'
+        '<p>Item 7. Management\'s Discussion and Analysis. Index only.</p>'
+    ).encode()
+    extracted, label = extract_filing_section(raw, "10-K", "INTC")
+    assert label == "Intel MD&A chapter"
+    assert "Management discusses operations" in extracted
+    assert "Risk Factors" not in extracted
+
+
+def test_honeywell_keeps_both_management_discussion_parts():
+    raw = (
+        "MANAGEMENT'S DISCUSSION AND ANALYSIS OF FINANCIAL CONDITION AND RESULTS OF OPERATIONS (Dollars) "
+        + "Business results and operating performance. " * 20
+        + "RISK FACTORS Our business has risks. The separate risk chapter ends here. "
+        + "LIQUIDITY AND CAPITAL RESOURCES (Dollars) " + "Funding and capital plans. " * 20
+        + "INFORMATION ABOUT OUR EXECUTIVE OFFICERS The executive officers are listed below."
+    ).encode()
+    extracted, label = extract_filing_section(raw, "10-K", "HON")
+    assert label == "HON MD&A chapters"
+    assert "Business results" in extracted and "Funding and capital plans" in extracted
+    assert "separate risk chapter" not in extracted
+
+
+def test_mastercard_keeps_discussion_before_repeated_page_heading():
+    title = "Item 2. Management’s Discussion and Analysis of Financial Condition and Results of Operations"
+    raw = (
+        f"{title} 20 Item 3. Quantitative and Qualitative Disclosures About Market Risk 40 "
+        f"{title} The following discussion starts the body. "
+        + "Early discussion of operating results. " * 20
+        + f"{title} Later discussion of debt. " + "Details. " * 100
+        + "Item 3. Quantitative and Qualitative Disclosures About Market Risk Market risk is a separate topic."
+    ).encode()
+    extracted, label = extract_filing_section(raw, "10-Q", "MA")
+    assert label == "MA MD&A chapter"
+    assert "Early discussion" in extracted and "Later discussion" in extracted
+    assert "separate topic" not in extracted
 
 
 class FakeTokenizer:
