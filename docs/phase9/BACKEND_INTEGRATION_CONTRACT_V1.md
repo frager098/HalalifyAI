@@ -20,6 +20,72 @@ The frontend must never send the 61-session model input panel. It requests a
 prediction from HalalifyAPI. HalalifyAPI builds the internal AI request from
 trusted backend data.
 
+## Model purpose and prediction time
+
+This is a daily, market-data-only research service for a fixed reference
+universe of 50 U.S. stocks. For each eligible stock, it predicts two separate
+outcomes over the **next 20 trading sessions** after `as_of_session`:
+
+- **Return selection:** `Lower`, `Middle`, or `Higher` means predicted
+  performance relative to the same-date peer group. The service calculates
+  `return_rank_score = P(Higher) - P(Lower)` and sorts it descending, with ticker
+  ascending on exact ties, to assign unique `return_rank` values. Rank 1 is the
+  highest-ranked candidate. The score is not an expected percentage return.
+- **Risk classification:** `Low`, `Medium`, or `High` means a predicted future
+  realized-volatility class based on the saved model's training-derived
+  boundaries. It is separate from return ranking and user risk preference.
+
+The decision point is **after the close of a completed XNYS trading session**,
+once complete adjusted stock bars and aligned SPY data have arrived and been
+verified. Historical data through that session predicts the *future* 20-session
+outcome; future bars are not inputs. During today's trading session, the latest
+usable daily data is normally from the **previous completed trading session**
+(often called "yesterday," except around weekends and market holidays). After
+today's complete daily bars are verified, today may be `as_of_session`. Never
+use an incomplete intraday bar as a completed daily close.
+
+The 50 stocks are a research reference universe, not a Shariah-approved list.
+Compliance screening and portfolio construction are separate. These outputs
+have development evidence only and are not calibrated confidence percentages
+or verified investment forecasts.
+
+## AI service deployment and artifact handoff
+
+The AWS deployer needs the `HalalifyAI` repository for FastAPI code, feature
+code, `requirements.txt`, and tracked contracts. A Git clone alone does **not**
+include these Git-ignored runtime artifacts. Deliver them separately and place
+them at these exact paths relative to the `HalalifyAI` repository root:
+
+| Separate delivery | Required repository-relative path |
+| --- | --- |
+| Complete return package, including manifest and model | `reports/model_evaluation/phase9_return_package_v1/` |
+| Complete risk package, including manifest and model | `reports/model_evaluation/phase9_risk_package_v1/` |
+| Frozen reference-universe metadata | `data/processed/model_inputs/phase6_expanded_features_v1/dataset_metadata.json` |
+
+The model files are `return_model.joblib` and `risk_model.joblib` inside those
+package directories. Preserve both accompanying `manifest.json` files. The
+tracked `configs/phase9_serving_contract_v1.json` records their paths and
+SHA-256 identities; the tracked `configs/phase9_inference_contract_v1.json` is
+also required. The service verifies packages, specification, and metadata
+before inference. Do not rename, regenerate, or retrain missing artifacts.
+The training CSV and evaluation reports are not needed for normal serving.
+Use Python 3.12 and the pinned `requirements.txt` dependencies.
+
+Configure the AI service privately with:
+
+| Setting | Meaning |
+| --- | --- |
+| `AI_INTERNAL_SERVICE_TOKEN` | Same private bearer token in the AI service and Node client; at least 32 characters without whitespace. |
+| `AI_PREDICTION_TICKERS` | Comma-separated approved ticker symbols; use the 50-symbol research roster below for the first full-universe integration. |
+| `AI_PREDICTION_APPROVED_SOURCES` | JSON list of approved `[provider, feed, adjustment]` triples matching actual backend data; `[]` disables prediction. |
+
+The backend also needs the actual deployed HTTPS base URL and a bounded
+timeout. The AI service does not fetch provider data or need Alpaca credentials.
+The saved fixture's `[["alpaca","sip","all"]]` source is suitable for its
+isolated replay only; verify the backend's live feed before approving it.
+See [service operation](STEP_9_8_9_SERVICE_OPERATION_V1.md) for authentication
+and configuration details.
+
 ## What the AI team will provide
 
 Before live Node-to-AI integration can be completed, the AI team must provide:
@@ -99,6 +165,23 @@ team as `research-universe-v1`. The backend must keep:
 - the universe version;
 - its exact ticker symbols; and
 - the date or effective period for which it is valid.
+
+The frozen `research-universe-v1` reference roster is, in metadata order:
+
+```text
+AAPL, MSFT, NVDA, AMD, AVGO, ORCL, ADBE, CRM, CSCO, INTC,
+GOOGL, META, NFLX, AMZN, TSLA, HD, LOW, NKE, SBUX, MCD,
+COST, WMT, JNJ, LLY, ABBV, MRK, TMO, ABT, DHR, CAT,
+DE, HON, UPS, UNP, GE, XOM, CVX, COP, SLB, JPM,
+BAC, GS, MS, V, MA, PG, KO, PEP, LIN, NEE
+```
+
+This is the `reference_universe` in the separately delivered
+`data/processed/model_inputs/phase6_expanded_features_v1/dataset_metadata.json`.
+The serving contract permits 45-50 active peers on a dated decision, but the
+backend needs an explicit, evidenced dated membership rule before sending fewer
+than 50. A missing bar or failed provider fetch does not make a stock inactive.
+For the first full-universe integration, send all 50.
 
 `stocks.is_active` alone is insufficient because it can change independently
 of the model universe. Provider availability is also insufficient: a failed
