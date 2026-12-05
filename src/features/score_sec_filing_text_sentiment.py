@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import pandas as pd
 
@@ -61,16 +62,33 @@ def compile_openvino_model(torch, model, example_inputs, device: str):
     return core.compile_model(graph, device, {"INFERENCE_PRECISION_HINT": ov.Type.f32, "PERFORMANCE_HINT": "LATENCY"})
 
 
+def write_checkpoint(path: Path, identity: dict, scores: list[dict[str, float]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temporary:
+        json.dump({"identity": identity, "scores": scores}, temporary, allow_nan=False)
+    Path(temporary.name).replace(path)
+
+
 def score_windows(windows: list[list[int]], *, torch, tokenizer, model, batch_size: int,
-                  max_length: int, openvino_device: str | None = None) -> list[dict[str, float]]:
+                  max_length: int, openvino_device: str | None = None,
+                  checkpoint_path: Path | None = None, run_identity: dict | None = None) -> list[dict[str, float]]:
     id_to_label = {int(key): str(value).lower() for key, value in model.config.id2label.items()}
     if len(id_to_label) != len(EXPECTED_LABELS) or set(id_to_label.values()) != EXPECTED_LABELS:
         raise RuntimeError(f"Unexpected FinBERT labels: {id_to_label}")
 
     scores = []
+    identity = {**(run_identity or {}), "window_count": len(windows)}
+    if checkpoint_path and checkpoint_path.exists():
+        checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+        if checkpoint["identity"] != identity:
+            raise ValueError(f"Scoring checkpoint has different inputs or settings: {checkpoint_path}")
+        scores = checkpoint["scores"]
+        if len(scores) > len(windows) or (len(scores) != len(windows) and len(scores) % batch_size):
+            raise ValueError(f"Invalid score count in checkpoint: {checkpoint_path}")
+        print(f"Resuming from {len(scores):,} of {len(windows):,} saved windows", flush=True)
     compiled = None
     with torch.no_grad():
-        for start in range(0, len(windows), batch_size):
+        for start in range(len(scores), len(windows), batch_size):
             batch = windows[start:start + batch_size]
             if openvino_device:
                 # Keep one compiled shape. Repeat an input to fill the last
@@ -90,13 +108,16 @@ def score_windows(windows: list[list[int]], *, torch, tokenizer, model, batch_si
             probabilities = torch.softmax(logits, dim=1).cpu().tolist()
             scores.extend({id_to_label[index]: value for index, value in enumerate(row)} for row in probabilities)
             completed = start + len(batch)
-            if len(windows) > 500 and (completed == len(windows) or (start // batch_size + 1) % 25 == 0):
-                print(f"Scored {completed:,} of {len(windows):,} FinBERT windows", flush=True)
+            if completed == len(windows) or (start // batch_size + 1) % 25 == 0:
+                if checkpoint_path:
+                    write_checkpoint(checkpoint_path, identity, scores)
+                if len(windows) > 500:
+                    print(f"Scored {completed:,} of {len(windows):,} FinBERT windows", flush=True)
     return scores
 
 
 def score_sections(input_dir: Path, output_dir: Path | None = None, config_path: Path = CONFIG,
-                   *, openvino_device: str | None = None) -> Path:
+                   *, openvino_device: str | None = None, checkpoint_path: Path | None = None) -> Path:
     input_dir = Path(input_dir)
     output_dir = Path(output_dir or input_dir / "finbert_sentiment")
     if output_dir.exists():
@@ -123,6 +144,10 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
 
     config = load_config(config_path)
     revision = config.get("model_revision")
+    if checkpoint_path and not revision:
+        raise ValueError("Checkpointing requires a pinned FinBERT model revision")
+    source_hash = sha256(table_path)
+    inference_backend = f"OpenVINO {openvino_device} f32" if openvino_device else "PyTorch"
     torch, tokenizer, model = load_finbert(config["model_id"], ROOT / "artifacts" / "huggingface", revision)
     max_length = config["max_length"]
     if max_length > min(tokenizer.model_max_length, model.config.max_position_embeddings):
@@ -138,7 +163,9 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
             windows.append(window)
     probabilities = score_windows(windows, torch=torch, tokenizer=tokenizer, model=model,
                                   batch_size=config["batch_size"], max_length=max_length,
-                                  openvino_device=openvino_device)
+                                  openvino_device=openvino_device, checkpoint_path=checkpoint_path,
+                                  run_identity={"sections_sha256": source_hash, "config_sha256": sha256(config_path),
+                                                "backend": inference_backend, "windowing_version": 1})
     for row, values in zip(chunks, probabilities, strict=True):
         for label in EXPECTED_LABELS:
             row[f"{label}_probability"] = values[label]
@@ -156,8 +183,8 @@ def score_sections(input_dir: Path, output_dir: Path | None = None, config_path:
     (output_dir / "metadata.json").write_text(json.dumps({
         "schema_version": 2, "status": "complete_not_approved_as_model_feature", "model_id": config["model_id"],
         "model_revision": revision or getattr(model.config, "_commit_hash", None),
-        "inference_backend": f"OpenVINO {openvino_device} f32" if openvino_device else "PyTorch",
-        "source_sections": str(input_dir), "source_sections_sha256": sha256(table_path),
+        "inference_backend": inference_backend,
+        "source_sections": str(input_dir), "source_sections_sha256": source_hash,
         "filing_rows": len(filing_frame), "text_chunks_scored": len(chunk_frame),
         "scoring_text_column": text_column, "max_input_tokens": max_length,
         "scoring_method": "Non-overlapping tokenizer windows with no truncation; equal-weight mean of window probabilities.",
@@ -172,8 +199,10 @@ def main() -> None:
     parser.add_argument("input_dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--openvino-device", choices=["GPU"], help="Optional local Intel GPU acceleration")
+    parser.add_argument("--checkpoint", type=Path, help="Save progress here and resume with the same command")
     args = parser.parse_args()
-    output = score_sections(args.input_dir, args.output_dir, openvino_device=args.openvino_device)
+    output = score_sections(args.input_dir, args.output_dir, openvino_device=args.openvino_device,
+                            checkpoint_path=args.checkpoint)
     print(f"SEC filing-text FinBERT results created: {output}")
     print("These are research scores only; no prediction model was trained or changed.")
 

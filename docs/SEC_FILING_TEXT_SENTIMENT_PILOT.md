@@ -159,3 +159,7 @@ environment and reports a supported Intel GPU, add `--openvino-device GPU`
 to score with the same FinBERT checkpoint and window settings. The
 accelerated Apple run matched all 30 PyTorch window rows within 0.000003
 in each class probability. The output metadata identifies the backend.
+For a full universe run, add
+`--checkpoint "data/interim/sec_filing_text/$STAMP/finbert_checkpoint.json"`.
+If scoring is interrupted, repeat the same command to reuse saved scores.
+The checkpoint must match the text, scoring configuration, and backend.

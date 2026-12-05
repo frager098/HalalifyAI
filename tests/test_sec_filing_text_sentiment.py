@@ -1,5 +1,8 @@
 import json
+from contextlib import nullcontext
 from types import SimpleNamespace
+
+import pytest
 
 from src.data_pipeline import collect_sec_filing_text_snapshot as sec_collection
 from src.data_pipeline.collect_sec_filing_text_snapshot import build_filing_plan, select_filings
@@ -164,6 +167,20 @@ def test_token_windows_preserve_all_tokens_and_fit_model_limit():
     assert sec_sentiment.tokenize_windows("1 2 3 4 5 6 7", FakeTokenizer(), 5) == [
         [101, 1, 2, 3, 102], [101, 4, 5, 6, 102], [101, 7, 102],
     ]
+
+
+def test_completed_checkpoint_reuses_scores_only_when_identity_matches(tmp_path):
+    checkpoint = tmp_path / "checkpoint.json"
+    scores = [{"positive": 0.5, "negative": 0.25, "neutral": 0.25}]
+    sec_sentiment.write_checkpoint(checkpoint, {"input": "original", "window_count": 1}, scores)
+    model = SimpleNamespace(config=SimpleNamespace(id2label={0: "positive", 1: "negative", 2: "neutral"}))
+    args = {
+        "torch": SimpleNamespace(no_grad=nullcontext), "tokenizer": None, "model": model,
+        "batch_size": 2, "max_length": 5, "checkpoint_path": checkpoint,
+    }
+    assert sec_sentiment.score_windows([[101, 1, 102]], run_identity={"input": "original"}, **args) == scores
+    with pytest.raises(ValueError, match="different inputs or settings"):
+        sec_sentiment.score_windows([[101, 1, 102]], run_identity={"input": "changed"}, **args)
 
 
 def test_score_sections_accepts_original_apple_export_schema(tmp_path, monkeypatch):
