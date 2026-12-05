@@ -16,7 +16,32 @@ Each report has an SEC filing date. Its text becomes eligible only from the
 next calendar day after that date. We never use a report merely because its
 financial quarter ended earlier.
 
-## Run order
+## Resume the Apple pilot
+
+The saved Apple snapshot `20261201T172709Z` contains three 2024 10-Qs and
+one 10-K. The corrected validation report passed for all four files. The
+extracted sections have the expected Item 2 or Item 7 headings and end
+within the management discussion.
+
+The first scoring run saved four filing scores from eight chunks. It used
+1,600-word chunks and FinBERT processed only the first 512 tokens of each.
+Keep those files as pilot history. To score the full original extraction
+with the corrected scorer, run this from the repository root in Git Bash:
+
+```bash
+.venv/Scripts/python.exe -m src.features.score_sec_filing_text_sentiment data/interim/sec_filing_text/20261201T172709Z --output-dir data/interim/sec_filing_text/20261201T172709Z/finbert_sentiment_v2
+```
+
+This reads the existing section CSV and metadata and writes two score CSVs
+and metadata to the new directory. Expect four filing rows, multiple token
+windows per filing, and an eligible date one calendar day after each filing.
+The original extraction uses `section_text`. Newer extractions also provide
+a `scoring_text` column, which the scorer prefers when present. Each window
+fits within FinBERT's context limit, including its special tokens. The filing
+score averages the window probabilities and subtracts mean negative from
+mean positive.
+
+## Start a fresh Apple pilot
 
 Set the SEC identifier in Git Bash for this terminal only:
 

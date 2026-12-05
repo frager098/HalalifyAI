@@ -1,9 +1,10 @@
 import json
+from types import SimpleNamespace
 
 from src.data_pipeline.collect_sec_filing_text_snapshot import select_filings
 from src.data_pipeline.validate_sec_filing_text_snapshot import is_sec_html_or_inline_xbrl
 from src.features.extract_sec_filing_management_discussion import extract_management_discussion, remove_scoring_boilerplate
-from src.features.score_sec_filing_text_sentiment import chunk_text
+from src.features import score_sec_filing_text_sentiment as sec_sentiment
 
 
 def test_select_filings_uses_filing_date_and_forms():
@@ -31,9 +32,45 @@ def test_extract_10k_item_7_body():
     assert "body" in extracted
 
 
-def test_chunk_text_preserves_all_words_in_order():
-    chunks = chunk_text("one two three four five", size=2)
-    assert chunks == ["one two", "three four", "five"]
+class FakeTokenizer:
+    model_max_length = 5
+    cls_token_id = 101
+    sep_token_id = 102
+
+    def __call__(self, text, *, add_special_tokens, truncation, verbose):
+        assert not add_special_tokens and not truncation
+        return {"input_ids": [int(token) for token in text.split()]}
+
+
+def test_token_windows_preserve_all_tokens_and_fit_model_limit():
+    assert sec_sentiment.tokenize_windows("1 2 3 4 5 6 7", FakeTokenizer(), 5) == [
+        [101, 1, 2, 3, 102], [101, 4, 5, 6, 102], [101, 7, 102],
+    ]
+
+
+def test_score_sections_accepts_original_apple_export_schema(tmp_path, monkeypatch):
+    (tmp_path / "metadata.json").write_text(json.dumps({
+        "status": "complete_not_approved_as_model_feature", "source_validation": "passed", "filing_rows": 1,
+    }))
+    (tmp_path / "management_discussion_sections.csv").write_text(
+        "ticker,form,filing_date,accession,source_url,section,section_text\n"
+        "AAPL,10-Q,2024-02-02,0000320193-24-000006,https://example.com/filing,Item 2 MD&A,1 2 3 4\n"
+    )
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"model_id": "fixture", "max_length": 5, "batch_size": 2}))
+    model = SimpleNamespace(config=SimpleNamespace(max_position_embeddings=5))
+    monkeypatch.setattr(sec_sentiment, "load_finbert", lambda *args: (None, FakeTokenizer(), model))
+
+    def fake_scores(windows, **kwargs):
+        assert windows == [[101, 1, 2, 3, 102], [101, 4, 102]]
+        return [{"positive": 0.5, "negative": 0.25, "neutral": 0.25}] * 2
+
+    monkeypatch.setattr(sec_sentiment, "score_windows", fake_scores)
+    output = sec_sentiment.score_sections(tmp_path, config_path=config)
+    summary = (output / "filing_text_sentiment.csv").read_text()
+    assert "Item 2 MD&A,2,0.5,0.25,0.25,0.25,2024-02-03" in summary
+    metadata = json.loads((output / "metadata.json").read_text())
+    assert metadata["scoring_text_column"] == "section_text"
 
 
 def test_boilerplate_removal_preserves_business_text():
