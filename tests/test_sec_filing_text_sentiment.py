@@ -1,7 +1,7 @@
 import json
 from types import SimpleNamespace
 
-from src.data_pipeline.collect_sec_filing_text_snapshot import select_filings
+from src.data_pipeline.collect_sec_filing_text_snapshot import build_filing_plan, select_filings
 from src.data_pipeline.validate_sec_filing_text_snapshot import is_sec_html_or_inline_xbrl
 from src.features.extract_sec_filing_management_discussion import extract_management_discussion, remove_scoring_boilerplate
 from src.features import score_sec_filing_text_sentiment as sec_sentiment
@@ -10,10 +10,41 @@ from src.features import score_sec_filing_text_sentiment as sec_sentiment
 def test_select_filings_uses_filing_date_and_forms():
     submissions = {"filings": {"recent": {
         "form": ["10-Q", "8-K", "10-K"], "filingDate": ["2024-02-02", "2024-03-01", "2024-11-01"],
-        "accessionNumber": ["a", "b", "c"], "primaryDocument": ["q.htm", "eight.htm", "k.htm"],
+        "accessionNumber": ["0000320193-24-000006", "0000320193-24-000041", "0000320193-24-000123"],
+        "primaryDocument": ["q.htm", "eight.htm", "k.htm"],
     }}}
     config = {"forms": ["10-Q", "10-K"], "filing_start": "2024-01-01", "filing_end": "2024-12-31"}
     assert [row["form"] for row in select_filings(submissions, config)] == ["10-Q", "10-K"]
+
+
+def test_filing_plan_reads_overlapping_saved_archive_and_deduplicates(tmp_path):
+    archive_name = "CIK0000320193-submissions-001.json"
+    recent = {
+        "form": ["10-K"], "filingDate": ["2024-11-01"],
+        "accessionNumber": ["0000320193-24-000123"], "primaryDocument": ["k.htm"],
+    }
+    archived = {**recent,
+        "form": ["10-Q", "10-K"], "filingDate": ["2024-02-02", "2024-11-01"],
+        "accessionNumber": ["0000320193-24-000006", "0000320193-24-000123"],
+        "primaryDocument": ["q.htm", "k.htm"],
+    }
+    (tmp_path / "AAPL_submissions.json").write_text(json.dumps({
+        "cik": 320193, "filings": {"recent": recent, "files": [
+            {"name": archive_name, "filingFrom": "2023-01-01", "filingTo": "2024-11-01"},
+            {"name": "unused.json", "filingFrom": "2010-01-01", "filingTo": "2023-12-31"},
+        ]},
+    }))
+    history = tmp_path / "submissions_history"
+    history.mkdir()
+    (history / f"AAPL_{archive_name}").write_text(json.dumps(archived))
+
+    config = {"tickers": ["AAPL"], "forms": ["10-Q", "10-K"],
+              "filing_start": "2024-01-01", "filing_end": "2024-12-31"}
+    filings = build_filing_plan(tmp_path, config)
+    assert [row["form"] for row in filings] == ["10-Q", "10-K"]
+    assert [row["source_index"] for row in filings] == [
+        f"submissions_history/AAPL_{archive_name}", "AAPL_submissions.json",
+    ]
 
 
 def test_extract_10q_item_2_body_not_table_of_contents():

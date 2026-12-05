@@ -103,7 +103,13 @@ The separate `sec_filing_text_sentiment_universe_v1.json` configuration
 requests the project’s 50 tickers, only 10-Q/10-K filings dated from 2020-01-01
 through 2025-12-31. It deliberately excludes the reserved 2026 period.
 
-Run this only after the Apple pilot is reviewed:
+Run this after reviewing the refreshed Apple pilot. The saved snapshot
+contains recent and older submissions indexes. The collector reads both,
+checks all 50 tickers before downloading, and records each filing's source
+index in the new manifest. A read-only inventory of snapshot
+`20261128T170255Z` found 1,201 matching ticker/filing records across 50
+tickers (24–25 per ticker). This is the expected collection count, subject
+to successful downloads and validation.
 
 ```bash
 .venv/Scripts/python.exe -m src.data_pipeline.collect_sec_filing_text_snapshot data/raw/sec_snapshots/20261128T170255Z --config configs/sec_filing_text_sentiment_universe_v1.json
@@ -113,9 +119,29 @@ This can take time because it downloads many official filing pages politely,
 with a delay between SEC requests. It writes a new immutable raw folder and
 will never overwrite the Apple pilot or an earlier universe collection.
 
-After collection, use the exact same validate and extraction commands with the
-new timestamped raw folder. The extracted table keeps both `section_text`
+After collection, copy the printed timestamp into `STAMP` and run:
+
+```bash
+STAMP=REPLACE_WITH_PRINTED_TIMESTAMP
+.venv/Scripts/python.exe -m src.data_pipeline.validate_sec_filing_text_snapshot "data/raw/sec_filing_text/$STAMP"
+.venv/Scripts/python.exe -m src.features.extract_sec_filing_management_discussion "data/raw/sec_filing_text/$STAMP"
+```
+
+The validator checks the saved HTML against its checksums and writes
+`validation_report.json` in the raw snapshot. Run extraction only when
+validation passes. The extracted table keeps both `section_text`
 (original MD&A) and `scoring_text` (the copy with only repeated legal/website
-boilerplate removed). The current Phase 9 prediction contract still excludes
-SEC features; a separate chronological experiment is required before any
-model can use these scores.
+boilerplate removed). Expect one extracted row per filing in
+`data/interim/sec_filing_text/$STAMP`. Review sections across issuers and
+filing forms before scoring. If extraction stops on a heading, record the
+filing and correct the extraction before scoring the universe.
+
+```bash
+.venv/Scripts/python.exe -m src.features.score_sec_filing_text_sentiment "data/interim/sec_filing_text/$STAMP"
+```
+
+The scorer writes `finbert_sentiment/filing_text_sentiment.csv` alongside
+the window scores and metadata. Expect one score per extracted filing with
+the next-calendar-day eligibility date. The Phase 9 predictors exclude SEC
+sentiment. Using it in a predictor requires a separate chronological
+experiment.
