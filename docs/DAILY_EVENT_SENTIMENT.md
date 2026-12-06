@@ -68,9 +68,73 @@ news scores can represent the full training period.
 The minute list is saved for reproducibility. The [GDELT Project](https://www.gdeltproject.org/)
 provides the news metadata. The public archive requires no API key.
 A full 2020–2025 direct-archive sweep would probe over three million
-minute URLs. GDELT also lists a BigQuery table, but any bulk replacement
-needs to preserve a verified historical observation timestamp and
-requires separate access and coverage checks.
+minute URLs. The historical bulk path below uses GDELT's partitioned
+Global Knowledge Graph (GKG) in BigQuery.
+
+## Backfill headlines for all 50 stocks
+
+The bulk input identifies the company from the English web headline
+preserved in each GKG record. It uses the UTC archive batch timestamp
+encoded in the record ID. For news sentiment, the bulk run uses GDELT's
+whole-article tone (`V2Tone`) divided by 100 and averages the scores on
+the first eligible market session. Keep this feature version identified
+as GKG tone when comparing it with the earlier FinBERT news sample.
+[GDELT GKG record format](https://data.gdeltproject.org/documentation/GDELT-Global_Knowledge_Graph_Codebook-V2.1.pdf)
+[GDELT's headline field](https://blog.gdeltproject.org/unescaping-article-titles-in-the-gkg-2-0/)
+
+The validated backfill checked 2,192 calendar dates and processed
+4,688,781 candidate headlines. News scores were available for 70,852
+of 75,400 stock sessions, with all 50 stocks represented in each year.
+The 16 New York dates from June 15 through June 30, 2025 had no GKG
+batches during a documented GDELT outage. The daily table preserves
+missing news values and keeps the earlier SEC FinBERT scores.
+[Verified run and per-stock coverage](../data/samples/sentiment/gdelt_backfill_run_v1.json)
+[Published account of the 2025 outage](https://arxiv.org/abs/2611.11316)
+
+Use a billing-disabled BigQuery sandbox project. Run the following from
+the repository root with Python 3.12 and Google Cloud CLI installed. Replace
+`PROJECT_ID` with the sandbox project ID. Authenticate directly with Google.
+[BigQuery sandbox setup](https://cloud.google.com/bigquery/docs/sandbox)
+
+```powershell
+gcloud auth login
+$project = 'PROJECT_ID'
+$raw = 'data/raw/gdelt_gkg/backfill_2020_2025_v1'
+New-Item -ItemType Directory -Path $raw -Force | Out-Null
+foreach ($year in 2020..2025) {
+    $sql = (python -m src.data_pipeline.read_gdelt_gkg "$year-01-01" "$year-12-31") -join "`n"
+    $sql | Set-Content "$raw/$year.sql" -Encoding utf8NoBOM
+    $sql | bq --project_id=$project --location=US query --use_legacy_sql=false --dry_run
+    if ($LASTEXITCODE -ne 0) { throw "BigQuery dry run failed for $year" }
+}
+```
+
+The six dry runs print the bytes BigQuery would process. Check their total
+against the sandbox quota before running the exports. Replace
+`YEAR_BYTE_LIMIT` with a cap that covers the largest validated estimate.
+The downloader saves each query job ID locally and writes one CSV per year.
+Repeat it with a fresh login token to finish an interrupted download.
+
+```powershell
+$billing = gcloud billing projects describe $project --format='value(billingEnabled)'
+if ($LASTEXITCODE -ne 0 -or $billing -ne 'False') { throw 'Use a billing-disabled sandbox project' }
+$env:HALALIFY_BQ_READ_TOKEN = gcloud auth print-access-token
+try {
+    python -m src.data_pipeline.download_gdelt_gkg_results $raw --project $project --max-bytes-per-year YEAR_BYTE_LIMIT
+} finally {
+    Remove-Item Env:HALALIFY_BQ_READ_TOKEN
+}
+```
+
+Use the validated SEC scores and the matching market input from the earlier
+run. The backfill checks every calendar day and the expected headline counts
+before using each year's data. It writes the daily features, input hashes,
+and per-stock coverage. News scores stay blank where the archive produced
+no usable tone for the corresponding stock and session.
+
+```powershell
+python -m src.features.build_gkg_sentiment_backfill $raw --prior-run data/processed/event_sentiment/v1_screened --market data/processed/model_inputs/phase6_expanded_features_v1/market_features_and_labels.csv --out data/processed/event_sentiment/gkg_backfill_v1
+```
 
 ## Reproduce the run
 

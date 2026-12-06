@@ -121,21 +121,27 @@ def build_daily(market: pd.DataFrame, records: list[dict], batch_status_by_date:
             return sessions[sessions.searchsorted(eligible)]
         return None
 
-    mapped = defaultdict(list)
+    mapped = defaultdict(lambda: defaultdict(lambda: [0.0, 0]))
+    eligibility = {}
     for row in records:
         if row.get("news_exclusion_reason"):
             continue
-        session = next_session(pd.Timestamp(row["eligible_from_date"]))
+        eligible = row["eligible_from_date"]
+        if eligible not in eligibility:
+            eligibility[eligible] = next_session(pd.Timestamp(eligible))
+        session = eligibility[eligible]
         if session is not None:
-            mapped[row["source"]].append({
-                "ticker": row["ticker"], "session_date": session, "value": row["sentiment_score"],
-            })
+            totals = mapped[row["source"]][row["ticker"], session]
+            totals[0] += row["sentiment_score"]
+            totals[1] += 1
     for source in SOURCES:
         mean, count = f"{source}_sentiment", f"{source}_document_count"
         if mapped[source]:
-            summary = pd.DataFrame(mapped[source]).groupby(keys)["value"].agg(["mean", "size"]).reset_index()
-            result = result.merge(summary.rename(columns={"mean": mean, "size": count}),
-                                  how="left", on=keys, validate="one_to_one")
+            summary = pd.DataFrame(
+                ((ticker, session, total / size, size) for (ticker, session), (total, size) in mapped[source].items()),
+                columns=[*keys, mean, count],
+            )
+            result = result.merge(summary, how="left", on=keys, validate="one_to_one")
         else:
             result[mean], result[count] = float("nan"), 0
         result[count] = result[count].fillna(0).astype(int)

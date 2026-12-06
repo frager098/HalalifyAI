@@ -147,6 +147,19 @@ def read_archive(archive: Path, config: dict) -> tuple[list[dict], dict]:
                     }
     if not statuses[200]:
         raise ValueError("No GDELT batches were successfully downloaded")
+    rows, counts = summarize_candidates(articles, config)
+    coverage = {
+        "scope": archive.name,
+        "batch_status_counts": dict(sorted(statuses.items())),
+        "batch_status_by_new_york_date": dict(sorted(dates.items())),
+        "records_scanned": scanned,
+        "invalid_matched_records": dict(invalid_records),
+        **counts,
+    }
+    return rows, coverage
+
+
+def summarize_candidates(articles: dict, config: dict) -> tuple[list[dict], dict]:
     # Keep one exact normalized headline per ticker and date across publishers.
     unique = {}
     for row in sorted(articles.values(), key=lambda row: row["batch_at_utc"]):
@@ -161,12 +174,7 @@ def read_archive(archive: Path, config: dict) -> tuple[list[dict], dict]:
         if not row["news_exclusion_reason"]:
             usable[row["ticker"]] += 1
     coverage = {
-        "scope": archive.name,
-        "batch_status_counts": dict(sorted(statuses.items())),
-        "batch_status_by_new_york_date": dict(sorted(dates.items())),
-        "records_scanned": scanned,
         "timestamp_flags": sum(row["reported_after_batch"] for row in rows),
-        "invalid_matched_records": dict(invalid_records),
         "daily_score_exclusions": dict(Counter(
             row["news_exclusion_reason"] for row in rows if row["news_exclusion_reason"]
         )),
