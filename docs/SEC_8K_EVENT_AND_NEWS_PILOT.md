@@ -65,5 +65,5 @@ event. Record unavailable archive batches separately from batches with
 zero relevant results.
 
 The pilot supplies reviewed event evidence and a verified news source.
-Measuring news coverage and generating daily sentiment features are
-separate steps before evaluating either source in the prediction models.
+The [daily sentiment runbook](DAILY_EVENT_SENTIMENT.md) documents the
+50-stock coverage check and the two source-specific daily features.

@@ -15,7 +15,10 @@ def digest(path: Path) -> str:
 def is_sec_html_or_inline_xbrl(content: bytes) -> bool:
     """Accept SEC HTML that begins with XML/comments before the html element."""
     prefix = content[:8192].lower()
-    return b"<html" in prefix and (b"inlineXBRL".lower() in prefix or b"<!doctype html" in prefix or b"<?xml" in prefix)
+    sec_wrapper = prefix.lstrip().startswith(b"<document>") and b"<type>" in prefix and b"<text>" in prefix
+    return b"<html" in prefix and (
+        b"inlinexbrl" in prefix or b"<!doctype html" in prefix or b"<?xml" in prefix or sec_wrapper
+    )
 
 
 def validate_snapshot(snapshot_dir: Path) -> dict:

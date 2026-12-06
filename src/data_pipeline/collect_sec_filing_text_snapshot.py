@@ -7,6 +7,7 @@ uses a current Company Facts value as historical text evidence.
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -42,15 +43,24 @@ def fetch_filing(url: str, user_agent: str, delay_seconds: float) -> bytes:
 def load_config(path: Path = CONFIG) -> dict[str, Any]:
     config = json.loads(Path(path).read_text(encoding="utf-8"))
     tickers = config.get("tickers") or ([config["ticker"]] if config.get("ticker") else [])
-    if not tickers or len(tickers) != len(set(tickers)) or set(config.get("forms", [])) != {"10-Q", "10-K"}:
-        raise ValueError("Configuration must have unique tickers and 10-Q/10-K forms")
+    forms = set(config.get("forms", []))
+    if not tickers or len(tickers) != len(set(tickers)) or forms not in ({"10-Q", "10-K"}, {"8-K", "8-K/A"}):
+        raise ValueError("Use unique tickers with either periodic forms (10-Q/10-K) or event forms (8-K/8-K/A)")
+    if forms == {"8-K", "8-K/A"} and set(config.get("items", [])) != {"1.05", "5.02"}:
+        raise ValueError("Event collection requires SEC Items 1.05 and 5.02")
+    workers = config.get("download_workers", 1)
+    if workers not in (1, 2, 3) or (workers > 1 and float(config["request_delay_seconds"]) < 0.4):
+        raise ValueError("Parallel SEC downloads require at most three workers and a delay of at least 0.4 seconds")
     config["tickers"] = [str(ticker).upper() for ticker in tickers]
     return config
 
 
 def select_filings(submissions: dict[str, Any], config: dict[str, Any]) -> list[dict[str, str]]:
     columns = submissions["filings"]["recent"] if "filings" in submissions else submissions
-    fields = ("form", "filingDate", "accessionNumber", "primaryDocument")
+    fields = ["form", "filingDate", "accessionNumber", "primaryDocument"]
+    event_items = set(config.get("items", []))
+    if event_items:
+        fields.extend(["items", "acceptanceDateTime"])
     if any(not isinstance(columns.get(field), list) for field in fields):
         raise ValueError("SEC submissions index is missing filing columns")
     if len({len(columns[field]) for field in fields}) != 1:
@@ -60,11 +70,21 @@ def select_filings(submissions: dict[str, Any], config: dict[str, Any]) -> list[
         filing_date = str(columns["filingDate"][index])
         if form not in config["forms"] or not (config["filing_start"] <= filing_date <= config["filing_end"]):
             continue
+        event = {}
+        if event_items:
+            matched = sorted(event_items.intersection(str(columns["items"][index]).replace(" ", "").split(",")))
+            if not matched:
+                continue
+            accepted_at = datetime.fromisoformat(columns["acceptanceDateTime"][index].replace("Z", "+00:00"))
+            if accepted_at.tzinfo is None:
+                raise ValueError("SEC acceptance timestamp must include its UTC offset")
+            event = {"items": ",".join(matched), "accepted_at_utc": accepted_at.astimezone(timezone.utc).isoformat()}
         accession = str(columns["accessionNumber"][index])
         primary = str(columns["primaryDocument"][index])
         if not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession) or not re.fullmatch(r"[\w.-]+\.html?", primary, re.I):
             raise ValueError("SEC filing has an unsafe or missing primary-document name")
-        selected.append({"form": str(form), "filing_date": filing_date, "accession": accession, "primary_document": primary})
+        selected.append({"form": str(form), "filing_date": filing_date, "accession": accession,
+                         "primary_document": primary, **event})
     return sorted(selected, key=lambda row: row["filing_date"])
 
 
@@ -102,7 +122,7 @@ def build_filing_plan(sec_snapshot_dir: Path, config: dict[str, Any]) -> list[di
                     **filing, "ticker": ticker, "cik": cik,
                     "source_index": path.relative_to(sec_snapshot_dir).as_posix(),
                 }
-        if not by_accession:
+        if not by_accession and not config.get("items"):
             raise ValueError(f"{ticker}: no matching filings were found in the supplied SEC snapshot")
         plan.extend(sorted(by_accession.values(), key=lambda filing: (filing["filing_date"], filing["accession"])))
     return plan
@@ -121,17 +141,19 @@ def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, co
     if final.exists() or (resume is None and staging.exists()):
         raise FileExistsError(f"Output already exists: {final}")
     plan = build_filing_plan(sec_snapshot_dir, config)
+    if not plan:
+        raise ValueError("No matching filings were found in the SEC snapshot")
     if resume:
         if not staging.is_dir() or (staging / "metadata.json").exists():
             raise ValueError(f"Expected an unfinished staging snapshot without a final manifest: {staging}")
     else:
         staging.mkdir(parents=True)
-    manifest = []
-    for number, filing in enumerate(plan, start=1):
+    def save_filing(filing: dict[str, str]) -> dict:
         cik = int(filing["cik"])
         accession_digits = filing["accession"].replace("-", "")
         url = f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession_digits}/{filing['primary_document']}"
-        filename = f"{filing['ticker']}_{filing['filing_date']}_{filing['form']}_{accession_digits}.html"
+        filename_form = filing["form"].replace("/", "-")
+        filename = f"{filing['ticker']}_{filing['filing_date']}_{filename_form}_{accession_digits}.html"
         path = staging / filename
         if path.is_file():
             content = path.read_bytes()
@@ -142,10 +164,20 @@ def collect_snapshot(sec_snapshot_dir: Path, output_root: Path | None = None, co
             partial = path.with_suffix(".html.part")
             partial.write_bytes(content)
             partial.rename(path)
-        manifest.append({**filing, "file": filename, "url": url,
-                         "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)})
-        if len(plan) > 100 and (number % 100 == 0 or number == len(plan)):
-            print(f"Saved {number:,} of {len(plan):,} SEC filing pages", flush=True)
+        return {**filing, "file": filename, "url": url,
+                "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content)}
+
+    manifest = []
+    with ThreadPoolExecutor(max_workers=config.get("download_workers", 1)) as executor:
+        futures = [executor.submit(save_filing, filing) for filing in plan]
+        try:
+            for number, future in enumerate(futures, start=1):
+                manifest.append(future.result())
+                if len(plan) > 100 and (number % 100 == 0 or number == len(plan)):
+                    print(f"Saved {number:,} of {len(plan):,} SEC filing pages", flush=True)
+        finally:
+            for future in futures:
+                future.cancel()
     metadata = {
         "schema_version": 1, "status": "complete", "provider": "SEC EDGAR",
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "source_sec_snapshot": sec_snapshot_dir.name,

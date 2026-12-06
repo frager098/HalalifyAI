@@ -1,0 +1,97 @@
+{
+  "sec_snapshot": "20261206T194017Z",
+  "gdelt_snapshot": "coverage_and_nee_sample_v1",
+  "output": "data/processed/event_sentiment/v1_screened/daily_event_sentiment.csv",
+  "metadata": {
+    "model": "ProsusAI/finbert",
+    "model_revision": "0bc2ac10dda6929bcb1f77ccc43c7ec5c424f031",
+    "backend": "OpenVINO GPU f32",
+    "market_sha256": "99957129c288d90f63539577f707f0e04d9ad1be3a847e929b9e54e51e2ba9b0",
+    "sec_manifest_sha256": "6e8abd1ad80f486e65d080a53c20bfdfd07079207180e80f941d0902bc871278",
+    "gdelt_inventory_sha256": "e05b941b81c5169736a88d1be77da470200cced1d12464c51788d76e18bfdbef",
+    "aliases_sha256": "26e913a5cda0252a845d51dd76b9067e191321591c983b031582a4fb461c773c",
+    "daily_rows": 75400,
+    "sec_records": 824,
+    "news_records": 1646,
+    "news_excluded_from_daily_scores": 133,
+    "tickers": 50,
+    "sec_scored_sessions": 814,
+    "gdelt_scored_sessions": 356,
+    "sec_extraction_exceptions": 0,
+    "source_scope": "local archive inventory only",
+    "status": "research_candidate_requires_coverage_review_and_chronological_evaluation"
+  },
+  "validation": {
+    "status": "passed",
+    "market_rows": 75400,
+    "tickers": 50,
+    "sources": {
+      "sec_8k": {
+        "documents_scored": 824,
+        "excluded_from_daily_scores": 0,
+        "documents_used_in_daily_scores": 824,
+        "ticker_sessions_with_scores": 814,
+        "session_dates_with_scores": 618,
+        "tickers_with_scores": 50
+      },
+      "gdelt": {
+        "documents_scored": 1646,
+        "excluded_from_daily_scores": 133,
+        "documents_used_in_daily_scores": 1513,
+        "ticker_sessions_with_scores": 356,
+        "session_dates_with_scores": 15,
+        "tickers_with_scores": 50
+      }
+    },
+    "checks": [
+      "market keys and dates",
+      "probability bounds and totals",
+      "eligible dates",
+      "exclusion rules",
+      "independent session aggregation",
+      "missing scores preserved"
+    ],
+    "cpu_comparison": {
+      "documents": 10,
+      "maximum_absolute_score_difference": 2.60770320892334E-06
+    }
+  },
+  "example_rows": [
+    {
+      "ticker": "MSFT",
+      "session_date": "2024-01-22",
+      "sec_8k_sentiment": -0.052573582157,
+      "sec_8k_document_count": 1,
+      "gdelt_sentiment": null,
+      "gdelt_document_count": 0,
+      "gdelt_archive_batches": 0
+    },
+    {
+      "ticker": "SBUX",
+      "session_date": "2024-08-14",
+      "sec_8k_sentiment": null,
+      "sec_8k_document_count": 0,
+      "gdelt_sentiment": -0.544397094636,
+      "gdelt_document_count": 8,
+      "gdelt_archive_batches": 2
+    },
+    {
+      "ticker": "SBUX",
+      "session_date": "2024-08-15",
+      "sec_8k_sentiment": -0.009128580491,
+      "sec_8k_document_count": 1,
+      "gdelt_sentiment": null,
+      "gdelt_document_count": 0,
+      "gdelt_archive_batches": 0
+    },
+    {
+      "ticker": "NEE",
+      "session_date": "2025-01-27",
+      "sec_8k_sentiment": null,
+      "sec_8k_document_count": 0,
+      "gdelt_sentiment": -0.116173402232,
+      "gdelt_document_count": 8,
+      "gdelt_archive_batches": 24
+    }
+  ]
+}
