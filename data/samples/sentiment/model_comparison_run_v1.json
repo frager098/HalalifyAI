@@ -1,0 +1,549 @@
+{
+  "evidence": "reused chronological development folds",
+  "inputs_sha256": {
+    "data/processed/model_inputs/phase6_expanded_features_v1/market_features_and_labels.csv": "99957129c288d90f63539577f707f0e04d9ad1be3a847e929b9e54e51e2ba9b0",
+    "reports/model_evaluation/phase6_market_feature_expansion_v1/chronological_evaluation_protocol.json": "cc949ed87cda07a22693e4f1844475d2588078895cef6cd79f8dbaf103995060",
+    "data/processed/event_sentiment/gkg_backfill_v1/daily_event_sentiment.csv": "f68e088a2c66c3b147d82b172d6fa94d8324a1355c5d6dbf306dabf0f292d276",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/experiment_contract.json": "d817a11916228a2af9709daf78dbfca0ecc150f5ab3d45155fed84fd2c42d8fa",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/return/logistic_regression/candidate_report.json": "2517e4b4e489edfda96534fcc2e9877fb6c10ce2ca28ee27b5cac28f82f44d4e",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/risk/hist_gradient_boosting/candidate_report.json": "903de0f71b9c80009b4cfb4874bd5ce4f8f6343ae1c36a51fea0051391056919"
+  },
+  "versions": {
+    "market": [],
+    "market_sec": [
+      "sec_8k"
+    ],
+    "market_sec_gdelt": [
+      "sec_8k",
+      "gdelt"
+    ]
+  },
+  "dependencies": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit_learn": "1.9.1"
+  },
+  "summary": {
+    "return": {
+      "primary_metric": "mean_daily_spearman",
+      "averages": {
+        "market": {
+          "macro_f1": 0.33625885426493884,
+          "log_loss": 1.1043729082380012,
+          "multiclass_brier": 0.6701904940257934,
+          "mean_daily_spearman": -0.002013758477705619
+        },
+        "market_sec": {
+          "macro_f1": 0.3356706251049412,
+          "log_loss": 1.1045312188575322,
+          "multiclass_brier": 0.6702930616719807,
+          "mean_daily_spearman": -0.0024442918612583055
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.3341016657521258,
+          "log_loss": 1.1056505924216848,
+          "multiclass_brier": 0.6709417764646469,
+          "mean_daily_spearman": -0.004975394533470928
+        }
+      },
+      "comparisons": {
+        "add_sec": {
+          "fold_deltas": [
+            -0.0007873622529560569,
+            -0.0007244802682977725,
+            -0.0001680672268907571,
+            -4.2223786066150626e-05
+          ],
+          "mean_delta": -0.0004305333835526843,
+          "folds_improved": 0,
+          "meets_development_rule": false
+        },
+        "add_gdelt": {
+          "fold_deltas": [
+            0.0019365941727006297,
+            -0.01615960669982279,
+            -0.001026620664522554,
+            0.005125222502794222
+          ],
+          "mean_delta": -0.002531102672212623,
+          "folds_improved": 2,
+          "meets_development_rule": false
+        },
+        "add_both": {
+          "fold_deltas": [
+            0.0011492319197445727,
+            -0.016884086968120562,
+            -0.001194687891413311,
+            0.005082998716728071
+          ],
+          "mean_delta": -0.0029616360557653074,
+          "folds_improved": 2,
+          "meets_development_rule": false
+        }
+      }
+    },
+    "risk": {
+      "primary_metric": "macro_f1",
+      "averages": {
+        "market": {
+          "macro_f1": 0.4940947261505269,
+          "log_loss": 1.2300163946133553,
+          "multiclass_brier": 0.6259160362120196,
+          "high_recall": 0.5214332688058968,
+          "high_to_low": 1038
+        },
+        "market_sec": {
+          "macro_f1": 0.492047127359256,
+          "log_loss": 1.2394809121895143,
+          "multiclass_brier": 0.6283834288945237,
+          "high_recall": 0.5173283439959868,
+          "high_to_low": 1010
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.4947772597286637,
+          "log_loss": 1.2266419893486993,
+          "multiclass_brier": 0.6232698817885882,
+          "high_recall": 0.5257731484090103,
+          "high_to_low": 1058
+        }
+      },
+      "comparisons": {
+        "add_sec": {
+          "fold_deltas": [
+            -0.005464334833586992,
+            0.003097855866559085,
+            -0.00246730388193539,
+            -0.0033566123161206107
+          ],
+          "mean_delta": -0.002047598791270977,
+          "folds_improved": 1,
+          "meets_development_rule": false
+        },
+        "add_gdelt": {
+          "fold_deltas": [
+            0.010702994754035189,
+            -0.008383010354948262,
+            0.006092795303621501,
+            0.0025077497749225186
+          ],
+          "mean_delta": 0.0027301323694077367,
+          "folds_improved": 3,
+          "meets_development_rule": false
+        },
+        "add_both": {
+          "fold_deltas": [
+            0.0052386599204481965,
+            -0.0052851544883891766,
+            0.003625491421686111,
+            -0.0008488625411980921
+          ],
+          "mean_delta": 0.0006825335781367597,
+          "folds_improved": 2,
+          "meets_development_rule": false
+        }
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "task": "return",
+      "parameters": {
+        "C": 0.1
+      },
+      "risk_boundaries": null,
+      "training_dates": [
+        "2020-01-02",
+        "2020-05-28"
+      ],
+      "evaluation_dates": [
+        "2020-06-26",
+        "2021-06-25"
+      ],
+      "training_max_target_end": "2020-06-25",
+      "training_rows": 5100,
+      "evaluation_rows": 12600,
+      "training_keys_sha256": "9286dedbadff9a0317cb0ad41871bcd20b1b82701e5aea391c941dd9abf1afa8",
+      "evaluation_keys_sha256": "67c71308e381ae91b3c11584a8657209b256cc4f98db1a05cca1a5a597e91947",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 142,
+        "gdelt": 11557
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.3502438422317389,
+          "log_loss": 1.1200988402767011,
+          "multiclass_brier": 0.6799785440848912,
+          "mean_daily_spearman": -0.007717177444181876
+        },
+        "market_sec": {
+          "macro_f1": 0.34809918351086083,
+          "log_loss": 1.1205932790925768,
+          "multiclass_brier": 0.6803013011314408,
+          "mean_daily_spearman": -0.008504539697137933
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.3447317645277603,
+          "log_loss": 1.1226325987094117,
+          "multiclass_brier": 0.6814970863591492,
+          "mean_daily_spearman": -0.006567945524437303
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "task": "risk",
+      "parameters": {
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 42,
+        "max_leaf_nodes": 63
+      },
+      "risk_boundaries": [
+        0.33510905213988124,
+        0.6054869021324291
+      ],
+      "training_dates": [
+        "2020-01-02",
+        "2020-05-28"
+      ],
+      "evaluation_dates": [
+        "2020-06-26",
+        "2021-06-25"
+      ],
+      "training_max_target_end": "2020-06-25",
+      "training_rows": 5100,
+      "evaluation_rows": 12600,
+      "training_keys_sha256": "9286dedbadff9a0317cb0ad41871bcd20b1b82701e5aea391c941dd9abf1afa8",
+      "evaluation_keys_sha256": "67c71308e381ae91b3c11584a8657209b256cc4f98db1a05cca1a5a597e91947",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 142,
+        "gdelt": 11557
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.3167387984853817,
+          "log_loss": 2.253197162228614,
+          "multiclass_brier": 0.9206462587797049,
+          "high_recall": 0.5158227848101266,
+          "high_to_low": 43
+        },
+        "market_sec": {
+          "macro_f1": 0.31127446365179473,
+          "log_loss": 2.2968434129281277,
+          "multiclass_brier": 0.9336150000832315,
+          "high_recall": 0.5,
+          "high_to_low": 45
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.3219774584058299,
+          "log_loss": 2.24519849945344,
+          "multiclass_brier": 0.9132222430959155,
+          "high_recall": 0.5189873417721519,
+          "high_to_low": 44
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "task": "return",
+      "parameters": {
+        "C": 10.0
+      },
+      "risk_boundaries": null,
+      "training_dates": [
+        "2020-01-02",
+        "2021-05-27"
+      ],
+      "evaluation_dates": [
+        "2021-06-28",
+        "2022-06-27"
+      ],
+      "training_max_target_end": "2021-06-25",
+      "training_rows": 17700,
+      "evaluation_rows": 12600,
+      "training_keys_sha256": "c87a1690f28e14de4089b6dfb0b60a3c323a76b79eb4aeff3dcfe94c644b0972",
+      "evaluation_keys_sha256": "550fec8901884dbb749fdb0ff91f05ba464a43a64c19f4b1b111e92c24fce5f3",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 153,
+        "gdelt": 11485
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.3213420918778008,
+          "log_loss": 1.0989825695660407,
+          "multiclass_brier": 0.6673362777759175,
+          "mean_daily_spearman": 0.07171249452161815
+        },
+        "market_sec": {
+          "macro_f1": 0.3219750839646409,
+          "log_loss": 1.099068171045568,
+          "multiclass_brier": 0.6673937639954389,
+          "mean_daily_spearman": 0.07098801425332038
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.3266529771834297,
+          "log_loss": 1.10093172304405,
+          "multiclass_brier": 0.668543521815773,
+          "mean_daily_spearman": 0.05482840755349759
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "task": "risk",
+      "parameters": {
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 42,
+        "max_leaf_nodes": 15
+      },
+      "risk_boundaries": [
+        0.23532673812407479,
+        0.364964589813649
+      ],
+      "training_dates": [
+        "2020-01-02",
+        "2021-05-27"
+      ],
+      "evaluation_dates": [
+        "2021-06-28",
+        "2022-06-27"
+      ],
+      "training_max_target_end": "2021-06-25",
+      "training_rows": 17700,
+      "evaluation_rows": 12600,
+      "training_keys_sha256": "c87a1690f28e14de4089b6dfb0b60a3c323a76b79eb4aeff3dcfe94c644b0972",
+      "evaluation_keys_sha256": "550fec8901884dbb749fdb0ff91f05ba464a43a64c19f4b1b111e92c24fce5f3",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 153,
+        "gdelt": 11485
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.51511687662934,
+          "log_loss": 0.9734231127049362,
+          "multiclass_brier": 0.5843522928322451,
+          "high_recall": 0.5425774877650897,
+          "high_to_low": 483
+        },
+        "market_sec": {
+          "macro_f1": 0.5182147324958991,
+          "log_loss": 0.9654433237097396,
+          "multiclass_brier": 0.5797896752968351,
+          "high_recall": 0.5464926590538336,
+          "high_to_low": 466
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.5098317221409508,
+          "log_loss": 0.9699146638303012,
+          "multiclass_brier": 0.5829114085860129,
+          "high_recall": 0.530505709624796,
+          "high_to_low": 540
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "task": "return",
+      "parameters": {
+        "C": 10.0
+      },
+      "risk_boundaries": null,
+      "training_dates": [
+        "2020-01-02",
+        "2022-05-26"
+      ],
+      "evaluation_dates": [
+        "2022-06-28",
+        "2023-06-28"
+      ],
+      "training_max_target_end": "2022-06-27",
+      "training_rows": 30300,
+      "evaluation_rows": 11600,
+      "training_keys_sha256": "847e00b581f822de4c53563ae16caf09a815f4bf40c6a8b9918ea927cb2d75e8",
+      "evaluation_keys_sha256": "7613ee294d7ad9abd57e882aab770500af50b0a8ee4a1acf2a4b0a4092d21be2",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 122,
+        "gdelt": 10631
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.3636931897959322,
+          "log_loss": 1.0917273664809608,
+          "multiclass_brier": 0.6617398585160614,
+          "mean_daily_spearman": 0.022975521429673927
+        },
+        "market_sec": {
+          "macro_f1": 0.36362043909116926,
+          "log_loss": 1.0917368799232807,
+          "multiclass_brier": 0.6617427460974162,
+          "mean_daily_spearman": 0.02280745420278317
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.36244164921337174,
+          "log_loss": 1.0922487756843415,
+          "multiclass_brier": 0.6620058647833432,
+          "mean_daily_spearman": 0.021780833538260616
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "task": "risk",
+      "parameters": {
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 42,
+        "max_leaf_nodes": 15
+      },
+      "risk_boundaries": [
+        0.2257485220156712,
+        0.3394317591671308
+      ],
+      "training_dates": [
+        "2020-01-02",
+        "2022-05-26"
+      ],
+      "evaluation_dates": [
+        "2022-06-28",
+        "2023-06-28"
+      ],
+      "training_max_target_end": "2022-06-27",
+      "training_rows": 30300,
+      "evaluation_rows": 11600,
+      "training_keys_sha256": "847e00b581f822de4c53563ae16caf09a815f4bf40c6a8b9918ea927cb2d75e8",
+      "evaluation_keys_sha256": "7613ee294d7ad9abd57e882aab770500af50b0a8ee4a1acf2a4b0a4092d21be2",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 122,
+        "gdelt": 10631
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.5874294636829726,
+          "log_loss": 0.8794113416027443,
+          "multiclass_brier": 0.5234925747468377,
+          "high_recall": 0.6043010752688172,
+          "high_to_low": 199
+        },
+        "market_sec": {
+          "macro_f1": 0.5849621598010372,
+          "log_loss": 0.8811427356347332,
+          "multiclass_brier": 0.524291740058258,
+          "high_recall": 0.6086021505376344,
+          "high_to_low": 197
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.5910549551046587,
+          "log_loss": 0.8744290572301151,
+          "multiclass_brier": 0.5210868858936986,
+          "high_recall": 0.6070660522273426,
+          "high_to_low": 183
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "task": "return",
+      "parameters": {
+        "C": 0.1
+      },
+      "risk_boundaries": null,
+      "training_dates": [
+        "2020-01-02",
+        "2023-05-30"
+      ],
+      "evaluation_dates": [
+        "2023-06-29",
+        "2024-05-30"
+      ],
+      "training_max_target_end": "2023-06-28",
+      "training_rows": 41900,
+      "evaluation_rows": 11600,
+      "training_keys_sha256": "78465ab5cef42f35c4156f2532aca2e113393b7d6336559101930e4b332d5ff6",
+      "evaluation_keys_sha256": "3288b80d6d803899e86efb4a28305a78057b792e3927a683b75711c10d33738e",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 111,
+        "gdelt": 11507
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.3097562931542836,
+          "log_loss": 1.1066828566283016,
+          "multiclass_brier": 0.6717072957263036,
+          "mean_daily_spearman": -0.09502587241793269
+        },
+        "market_sec": {
+          "macro_f1": 0.3089877938530938,
+          "log_loss": 1.1067265453687032,
+          "multiclass_brier": 0.6717344354636269,
+          "mean_daily_spearman": -0.09506809620399884
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.30258027208394145,
+          "log_loss": 1.1067892722489368,
+          "multiclass_brier": 0.6717206329003221,
+          "mean_daily_spearman": -0.08994287370120461
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "task": "risk",
+      "parameters": {
+        "max_iter": 100,
+        "learning_rate": 0.1,
+        "early_stopping": false,
+        "random_state": 42,
+        "max_leaf_nodes": 31
+      },
+      "risk_boundaries": [
+        0.22570860230820136,
+        0.33697944310452027
+      ],
+      "training_dates": [
+        "2020-01-02",
+        "2023-05-30"
+      ],
+      "evaluation_dates": [
+        "2023-06-29",
+        "2024-05-30"
+      ],
+      "training_max_target_end": "2023-06-28",
+      "training_rows": 41900,
+      "evaluation_rows": 11600,
+      "training_keys_sha256": "78465ab5cef42f35c4156f2532aca2e113393b7d6336559101930e4b332d5ff6",
+      "evaluation_keys_sha256": "3288b80d6d803899e86efb4a28305a78057b792e3927a683b75711c10d33738e",
+      "evaluation_rows_with_sentiment": {
+        "sec_8k": 111,
+        "gdelt": 11507
+      },
+      "versions": {
+        "market": {
+          "macro_f1": 0.5570937658044135,
+          "log_loss": 0.8140339619171271,
+          "multiclass_brier": 0.475173018489291,
+          "high_recall": 0.42303172737955347,
+          "high_to_low": 313
+        },
+        "market_sec": {
+          "macro_f1": 0.5537371534882929,
+          "log_loss": 0.8144941764854565,
+          "multiclass_brier": 0.47583730013977027,
+          "high_recall": 0.41421856639247945,
+          "high_to_low": 302
+        },
+        "market_sec_gdelt": {
+          "macro_f1": 0.5562449032632154,
+          "log_loss": 0.8170257368809404,
+          "multiclass_brier": 0.47585898957872624,
+          "high_recall": 0.44653349001175086,
+          "high_to_low": 291
+        }
+      }
+    }
+  ]
+}

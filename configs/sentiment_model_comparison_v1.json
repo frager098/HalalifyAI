@@ -1,0 +1,13 @@
+{
+  "phase9_protocol": "configs/phase9_experiment_protocol_v1.json",
+  "inputs": {
+    "data/processed/model_inputs/phase6_expanded_features_v1/market_features_and_labels.csv": "99957129c288d90f63539577f707f0e04d9ad1be3a847e929b9e54e51e2ba9b0",
+    "reports/model_evaluation/phase6_market_feature_expansion_v1/chronological_evaluation_protocol.json": "cc949ed87cda07a22693e4f1844475d2588078895cef6cd79f8dbaf103995060",
+    "data/processed/event_sentiment/gkg_backfill_v1/daily_event_sentiment.csv": "f68e088a2c66c3b147d82b172d6fa94d8324a1355c5d6dbf306dabf0f292d276",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/experiment_contract.json": "d817a11916228a2af9709daf78dbfca0ecc150f5ab3d45155fed84fd2c42d8fa",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/return/logistic_regression/candidate_report.json": "2517e4b4e489edfda96534fcc2e9877fb6c10ce2ca28ee27b5cac28f82f44d4e",
+    "reports/model_evaluation/phase7_candidate_tuning_v1/risk/hist_gradient_boosting/candidate_report.json": "903de0f71b9c80009b4cfb4874bd5ce4f8f6343ae1c36a51fea0051391056919"
+  },
+  "training_start": "2020-01-02",
+  "output": "reports/model_evaluation/sentiment_comparison_v1"
+}

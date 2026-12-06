@@ -74,6 +74,7 @@ reports/model_evaluation/
 /tmp/phase9_final_fit_inputs.zip
 /tmp/phase9_pytest/
 /tmp/phase9_final_fit_executed.ipynb
+/tmp/sentiment_comparison_inputs.zip
 # Planning and research documents
 plan.md
 docs/plan.md
