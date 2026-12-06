@@ -2,13 +2,45 @@
 
 ## What this is
 
-This is a free replacement for unavailable historical newspaper-news data.
-It collects Apple’s official 2024 SEC 10-Q and 10-K filing pages, then extracts
-the Management Discussion and Analysis (MD&A) section. FinBERT can later score
-the financial language in that text.
+This is the official-disclosure source for the sentiment module. It began
+with Apple’s 2024 SEC 10-Q and 10-K filings and now covers the 50-stock
+research universe for 2020–2025. It extracts Management Discussion and
+Analysis (MD&A) and uses FinBERT to score the tone of management’s language.
+The saved run `20261205T182109Z` passed validation with scores for 1,201
+filings across 50 stocks. The current prediction models use market data only.
 
-It is **not news sentiment**. It is **management disclosure sentiment**. It
-does not decide Shariah compliance and is not yet part of the prediction model.
+## How the module can expand
+
+- **Shared SEC evidence.** Reuse issuer CIKs, accession numbers, original
+  filings, source links, and dates when verified inputs overlap. Screening
+  needs its own reviewed financial facts and business activity evidence.
+  Filing tone and news scores stay outside the Shariah rules.
+- **Official events.** Start with a sample of Form 8-K Item 5.02 (certain
+  leadership changes and compensation) and Item 1.05 (material cybersecurity
+  incidents). A read-only inventory of our saved 2020–2025 indexes found
+  785 ticker/filing records tagged 5.02 across 50 stocks and one tagged 1.05.
+  These are candidate disclosures. Read the actual item before labelling a
+  resignation, breach, or other event. The [reviewed 8-K pilot](SEC_8K_EVENT_AND_NEWS_PILOT.md)
+  retains SEC acceptance timestamps and uses the next calendar day after
+  the official filing date as its conservative eligibility date.
+  [SEC guidance on Form 8-K](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations-cfis/exchange-act-form-8-k)
+- **External news.** Pilot dated headlines and summaries across a few
+  stocks before scaling to 50. Check coverage and manually review positive
+  and negative stories, leadership changes, stakeholder disputes, regulatory
+  issues, data breaches, product failures, and outages. The local Alpaca
+  2024 snapshot had zero articles for the three pilot stocks. The Finnhub
+  2024 Apple probe also returned zero articles on 2026-12-07. Finnhub's free
+  tier documents one year of company news history. The
+  [GDELT archive check](SEC_8K_EVENT_AND_NEWS_PILOT.md#free-historical-news)
+  recovered 2024 coverage for a pilot event.
+  [Finnhub Company News documentation](https://finnhub.io/docs/api#company-news)
+
+Keep source type, ticker, source record ID or URL, public availability time,
+and event category with each score. Keep event category separate from tone,
+deduplicate repeated coverage, and record missing source coverage. Compare
+market-only, market plus filing tone, and then market plus verified event
+or news features on the same chronological evaluation rows. Add sources
+only after their historical coverage and publication times can be checked.
 
 ## Why it is historically safe
 

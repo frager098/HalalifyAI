@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "source_snapshot": "20261128T170255Z",
+  "review_type": "purposive_manual_evidence_review",
+  "availability_rule": "Conservative pilot date: use the SEC record only from the next New York calendar date after the SEC filing date. Map to the next eligible market session before use.",
+  "records": [
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "accession": "0001193125-24-011295",
+      "form": "8-K",
+      "item": "1.05",
+      "filing_date": "2024-01-19",
+      "sec_accepted_at_utc": "2024-01-19T21:39:35Z",
+      "eligible_from_date": "2024-01-20",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524011295/d708866d8k.htm",
+      "event_id": "msft-employee-email-2024",
+      "record_role": "initial",
+      "event_types": [
+        "unauthorized_data_access"
+      ],
+      "summary": "Microsoft disclosed unauthorized access to and extraction of information from some employee email accounts. The company reported no material operational impact at filing time."
+    },
+    {
+      "ticker": "INTC",
+      "cik": "0000050863",
+      "accession": "0000050863-24-000033",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2024-02-16",
+      "sec_accepted_at_utc": "2024-02-16T22:07:50Z",
+      "eligible_from_date": "2024-02-17",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000033/intc-20240215.htm",
+      "event_id": null,
+      "record_role": "control",
+      "event_types": [
+        "compensation_policy"
+      ],
+      "summary": "Intel disclosed an executive severance policy requiring shareholder ratification for arrangements above its stated limit. The item describes a policy rather than a personnel change."
+    },
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "accession": "0001193125-24-062997",
+      "form": "8-K/A",
+      "item": "1.05",
+      "filing_date": "2024-03-08",
+      "sec_accepted_at_utc": "2024-03-08T13:58:04Z",
+      "eligible_from_date": "2024-03-09",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524062997/d808756d8ka.htm",
+      "event_id": "msft-employee-email-2024",
+      "record_role": "follow_up",
+      "event_types": [
+        "breach_update"
+      ],
+      "summary": "Microsoft amended the January disclosure and reported further unauthorized access and attempts involving internal systems. Assess this update using its own date."
+    },
+    {
+      "ticker": "SBUX",
+      "cik": "0000829224",
+      "accession": "0001193125-24-200724",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2024-08-14",
+      "sec_accepted_at_utc": "2024-08-14T21:10:59Z",
+      "eligible_from_date": "2024-08-15",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000119312524200724/d848513d8k.htm",
+      "event_id": "sbux-ceo-transition-2024",
+      "record_role": "initial",
+      "event_types": [
+        "executive_departure",
+        "interim_appointment",
+        "executive_appointment"
+      ],
+      "summary": "Starbucks disclosed Laxman Narasimhan’s departure, Rachel Ruggeri’s interim role and Brian Niccol’s appointment. The filing identifies an earlier company announcement on August 13."
+    },
+    {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "accession": "0001140361-24-038601",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2024-08-26",
+      "sec_accepted_at_utc": "2024-08-26T21:20:33Z",
+      "eligible_from_date": "2024-08-27",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124038601/ny20033611x3_8k.htm",
+      "event_id": "aapl-cfo-succession-2024",
+      "record_role": "initial",
+      "event_types": [
+        "planned_executive_transition"
+      ],
+      "summary": "Apple announced a planned CFO succession effective January 1, 2025. Luca Maestri was expected to remain at Apple in another leadership role."
+    },
+    {
+      "ticker": "NKE",
+      "cik": "0000320187",
+      "accession": "0000320187-24-000053",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2024-09-19",
+      "sec_accepted_at_utc": "2024-09-19T20:16:42Z",
+      "eligible_from_date": "2024-09-20",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018724000053/nke-20240919.htm",
+      "event_id": "nke-ceo-transition-2024",
+      "record_role": "initial",
+      "event_types": [
+        "executive_departure",
+        "executive_appointment"
+      ],
+      "summary": "Nike announced Elliott Hill’s appointment and John Donahoe’s transition out of the CEO role, effective October 14, 2024."
+    },
+    {
+      "ticker": "INTC",
+      "cik": "0000050863",
+      "accession": "0000050863-24-000173",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2024-12-03",
+      "sec_accepted_at_utc": "2024-12-03T00:28:44Z",
+      "eligible_from_date": "2024-12-04",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000173/intc-20241201.htm",
+      "event_id": "intc-ceo-resignation-2024",
+      "record_role": "initial",
+      "event_types": [
+        "executive_resignation"
+      ],
+      "summary": "Intel disclosed that Patrick Gelsinger resigned as CEO and director effective December 1, 2024."
+    },
+    {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "accession": "0001140361-25-000228",
+      "form": "8-K",
+      "item": "5.02",
+      "filing_date": "2025-01-03",
+      "sec_accepted_at_utc": "2025-01-03T21:30:56Z",
+      "eligible_from_date": "2025-01-04",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036125000228/ef20040370_8k.htm",
+      "event_id": "aapl-cfo-succession-2024",
+      "record_role": "follow_up",
+      "event_types": [
+        "executive_appointment_confirmation"
+      ],
+      "summary": "Apple confirmed Kevan Parekh’s appointment under the previously announced CFO transition plan."
+    }
+  ]
+}
