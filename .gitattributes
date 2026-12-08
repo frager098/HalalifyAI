@@ -2,6 +2,9 @@
 *.md text eol=lf
 *.ipynb text eol=lf
 *.txt text eol=lf
+configs/*.json text eol=lf
+# This frozen Phase 7 artifact records the Windows CRLF byte hash.
+configs/phase7_model_freeze_v1.json text eol=crlf
 .gitattributes text eol=lf
 .gitignore text eol=lf
 # Preserve downloaded evidence and generated data byte-for-byte.
