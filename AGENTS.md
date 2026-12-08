@@ -928,37 +928,77 @@ Whenever starting a new task in this repository:
 This file reflects the current project understanding and should be
 updated when the team/supervisor makes a new authoritative decision.
 
-# Current screening execution override — 2026-10-20
+------------------------------------------------------------------------
 
-Read docs/screening_methodology.md and docs/screening_results_20261020.md before relying on older status statements. The user authorizes the FTSE Yasaar public-rule research implementation and direct push to existing develop without another branch for this task. This does not imply supervisor/domain or peer approval, and does not change the normal workflow for unrelated tasks.
+# 38. Student-Run Workflow and File Organization
 
-Public source verified online: FTSE Yasaar v4.6 February 2026, rules 4.3.1–4.3.2. Screening uses the registered 50 company tickers (not SPY) and exact retained SEC archive/business/numeric hashes. Cutoff is 2025-12-31, not October 2026. Current results: 0 fully evidenced research passes, 16 initial-filter failures, 34 needs_review. Every portfolio_eligible flag is false. Minimum ratios below thresholds are not passes; missing income is not zero. Read the per-company remaining-review file rather than claiming all data is complete.
+When creating new executable work for this project:
 
-Code: src/screening; source utilities: src/data; profiles: configs; selected evidence/reports: reports/screening/ftse_yasaar_2025; raw archive and intermediate inventories: ignored data/raw and data/interim. Do not publish large archives or raw candidate datasets. Preserve teammate modeling work and existing snapshots. No model retraining, backtest, dashboard integration or official Yasaar certification is implied by screening results. FTSE proprietary screens, index membership, continuing-member monitoring and purification are not replicated.
+1.  Do not run newly created data-processing, experimentation, training,
+    evaluation, or other project scripts/notebooks on the student's behalf.
+    Leave execution to the student so they can observe and understand each
+    stage. Reading files and using non-project inspection commands is still
+    allowed.
+2.  At handoff, list the exact commands or notebook cells the student should
+    run, in order. For every step, explain in simple language:
+    - what it does
+    - what inputs it reads
+    - what outputs it creates or changes
+    - what successful output should look like
+3.  Use Jupyter notebooks (`.ipynb`) as the user-facing entry point for model
+    experimentation, training, and evaluation instead of standalone training
+    scripts. Keep reusable, testable ML logic in focused modules under `src/`,
+    and let notebooks import and call that logic.
+4.  Preserve the repository's current top-level structure and established
+    raw/interim/processed data flow. Extend existing task-appropriate
+    directories before adding new top-level directories.
+5.  If a new directory is genuinely needed, give it a concise, meaningful
+    task-based name. Do not use vague names such as `misc`, `new`, `temp2`, or
+    `stuff`.
+6.  Keep changes small and organized. Avoid duplicate implementations,
+    unnecessary nesting, one-off folders, and scattered outputs that make the
+    existing structure harder to understand.
+7.  Update `.gitignore` whenever work introduces disposable or local-only
+    artifacts such as generated outputs, caches, temporary files, notebook
+    checkpoints, logs, or large reproducible results. Do not ignore source
+    code, configuration templates, documentation, tests, or small required
+    reproducibility metadata merely because they are newly created.
 
+------------------------------------------------------------------------
 
-# Current V4 field-recovery override — 2026-10-20
+# 39. Local and Google Colab Notebook Portability
 
-The follow-up user request authorized further field/API exploration, rerunning screening and a direct develop push, with no new branch. Read docs/screening_field_recovery_20261020.md: this supersedes the earlier V3 16/34 result. All 50 live SEC CompanyFacts requests succeeded; exact original filing matches, not current provider values, determine historical decisions. Full original annual/latest-financial notes were inventoried with custom/dimensional candidates retained. The same 2025-12-31 cutoff and FTSE v4.6 public limits remain.
+Every new or modified user-facing notebook must run in both the student's local
+Python environment and Google Colab without manual path rewriting.
 
-Actual V4 result: 0 complete evidenced passes, 19 initial-filter failures, 31 reviews. Newly evidenced failures: AAPL and NVDA cash/interest-bearing items, LOW debt. No claim that all fields have been fetched or resolved: borrowing amount coverage49, receivables47, annual revenue48, gross-interest candidates33; complete prohibited-income0. Combined/net amounts never become zero or pure interest. Business/product revenue completeness still requires source-specific review. All eligibility flags remain false.
-
-56 software tests passed in the isolated Python3.12 environment; pip check passed. Reports/validation/screening_field_recovery_20261020 holds new source/API checks, before/after findings and verification. Raw API files and note inventories remain ignored and are supplied separately in Halalify-screening-recovery-evidence-20261020.zip; use its exact retained files for V4 hash-bound reproduction. Collector reuse must preserve completed metadata. No new model training or price data alteration.
-
-
-# Latest V5 data completion override — 2026-10-20
-
-Read docs/data_completion_20261020.md. This supersedes earlier V4 current-state counts: 0 fully evidenced passes,20 initial-filter failures,30 reviews;37 annual gross-interest candidates. Added source-bound AMD/CSCO/ABBV/LOW table rows and UNP USD108m finance-lease exclusion from USD31807m mixed carrying debt. No full prohibited-income category inferred. All eligibility flags false.
-
-Actual external search downloaded Figurewell Kaggle SEC ZIP and checked all50 CIKs, plus HalalWallet current AAOIFI data49tickers and public Kaggle catalogs. Values with mismatching dates/methods/incomplete categories are not joined. Raw candidates ignored. Source metadata and review reports committed; no assertion every public source exhausted.
-
-Training: teammate124987row table has all action/identity/core flags false. Colab fallback incorrectly equated no big jump/nonzero volume with verified actions/share basis, imported missing modules and checked out old integrate-data-processing. Restored source-check modules/16feature functions, routed notebook to develop, requires exact audited CSV and separate SPY, removed unsupported fallback/reconstruction. Original teammate CSV, metadata and cleaning notebook retained. New data/processed/price_repair_20261020 has118643eligible rows,58157train/24150validation/36336retrospective test. Source audit against retained raw/actions rerun, CSVhash3eff4484f22a4e9b5c921541adbadfe3b37022a0d11c52c4742af3fbd7767df1 reproduced. Three targets independently checked for every retained row, gaps excluded. Same previously audited source snapshot, not proof of improved accuracy. Fixed-year proposed-v1.1 splits differ from teammate70/15/15, explicitly documented. Raw/interim/processed data ignored; no fake identity/action certification. All70tests passed; full Colab/model tuning/ONNX not executed. User authorizes direct develop push with no new branch for this continuation.
-
-# Latest V6 screening gap override — 2026-10-20
-
-Read docs/screening_gap_resolution_20261020.md. Current count supersedes V5:0completepasses/21initialfilterfailures/29reviews,allportfolioflagsfalse. Safe original same-period declared-precision maximum proofs clear52individualfinancialtests (2debt/16cashitems/34ARcash), not52stocks. Recognized carrying-amount scope only; no face-value/undisclosed commitment bound, missing precision not exact. Lower diagnostic remains unchanged. Explicit GE original annual insurance classification and USD3581m/USD38702m reported revenue establish a conservative business-share failure above5%; no complete percentage/domainapproval invented. All81softwaretests pass; all50result/sourceavailability/arithmetic/proofchecks pass. Originaldataunchanged; no newmodeltraining.
-
-29business/incomecasesremainunresolved, not allgapsclosed. ExactdatarequestCSVunderreports/screening/ftse_yasaar_2025. Officialproviderresearch: Yasaar contact/academic historicalquote request prepared but notsent; coverage/price/license unknown. Zoya sandbox randomized; live documentedmethodenumAAOIFI/reportlatest/nohistoricalcutoffargument does not verify projecthistoricalYasaar. Do not buy USD139personalAPIplan on assumedFTSE/historycoverage, usecurrentlabelsashistorical, or treatpaidaccessasguaranteedbinaryanswers. No account/APIkey/contact/purchaseperformed. Humanpermissionandreplyidentity requiredbeforeexternalcontact; pricedpurchaseapprovalseparate. User retains directdevelop/no-newbranch authorization for thiscontinuation.
-
-## 21 October 2026 contact/reproduction update
-User explicitly authorized sending the enquiry to Yasaar and supplied a private reply email. Official form displayed404 at forms/contact.php; deliveryUNCONFIRMED. No provider response/data/quote/purchase. Gmail integration suggested after discovery, notconnected. Do not re-ask permission for the same Yasaar enquiry, but verify sender/account before any email. Do not publish the private address/screenshot. Provider_access.json records public safe status. All81tests and all50decisions/lowerandupperproofs/businessrows reproduced from a fresh exported checkout; this is not peer/domainapproval. Currentcanonicalreportscome from that reproduced run, executed20Octoberbeforelocalmidnight. User request21October continues same objective, not a new screening cutoff.
+1.  Never hard-code machine-specific paths such as `D:\...`, a Windows user
+    directory, `/content/...` outside the setup cell, or another developer's
+    absolute path. After setup, use repository-relative `pathlib.Path` paths.
+2.  Put environment setup at the beginning of the notebook. It must:
+    - detect whether it is running locally or in Colab;
+    - locate and change to the repository root locally using repository markers
+      such as `AGENTS.md`, `src/`, and `configs/`;
+    - in Colab, use `/content/HalalifyAI` as the standard clone location, clone
+      the repository there when absent, and then change to that repository root;
+    - install only the requirements needed by that notebook when running in
+      Colab; and
+    - print the selected environment and repository root.
+3.  Prefer the following fast Colab workflow: clone the repository for code,
+    then upload one phase-specific ZIP containing only required Git-ignored
+    inputs in their repository-relative directory structure. Extract it into
+    the cloned repository root. Do not require uploading the whole repository
+    or large unrelated datasets.
+4.  Add a preflight cell immediately after setup. It must list every required
+    input path, verify that each file exists, and stop with a simple message
+    showing the exact local or Colab destination for anything missing. It must
+    validate important hashes before expensive work begins.
+5.  Write outputs only to the same repository-relative, versioned locations in
+    both environments. Create missing output parent directories safely, never
+    overwrite frozen evidence, and print the created paths.
+6.  Avoid Windows-only shell commands and path separators inside Python cells.
+    When a shell command genuinely differs by environment, keep the difference
+    inside the setup cell and explain both paths briefly.
+7.  At handoff, provide the exact local run order and the exact Colab run order,
+    including which small input bundle must be uploaded and where it will be
+    extracted. The notebook should otherwise use identical cells and logic in
+    both environments.

@@ -1,0 +1,13 @@
+{
+  "scope": "historical_interface_fixture_only",
+  "session": "2024-05-30",
+  "sessions": 61,
+  "tickers": 50,
+  "stock_rows": 3050,
+  "availability_timestamp": "illustrative, not original provider arrival evidence",
+  "dataset_sha256": "99957129c288d90f63539577f707f0e04d9ad1be3a847e929b9e54e51e2ba9b0",
+  "files": {
+    "request.json": "2cd214efe9e367d20700b41d282e696db282d803a80f8cef5c72a7c4f28e150c",
+    "response.json": "52a9be016f9868061805daa0897c5118ef57207b9b5910945d9f32532a8ace25"
+  }
+}

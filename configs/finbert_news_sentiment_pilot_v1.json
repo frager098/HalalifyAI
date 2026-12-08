@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "stage": "research_sentiment_scoring_pilot",
+  "status": "approved_for_scoring_not_approved_as_model_feature",
+  "purpose": "Score the validated three-stock Alpaca News pilot with a financial-language sentiment model before considering a full-universe experiment.",
+  "model_id": "ProsusAI/finbert",
+  "tickers": ["AAPL", "MSFT", "NVDA"],
+  "max_length": 512,
+  "batch_size": 16,
+  "availability_rule": "A score is available only after the article's published_at_utc timestamp. A future feature join must use only scores published before its prediction time.",
+  "excluded_from_current_model": true,
+  "limitations": [
+    "This pilot covers only three stocks and is not sufficient to add sentiment to the current 50-stock prediction experiment.",
+    "FinBERT estimates language sentiment; it does not prove that a price will rise or fall.",
+    "Article coverage is provider-specific and is not a complete record of public information."
+  ]
+}
