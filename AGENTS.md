@@ -37,7 +37,7 @@ does not execute real trades.
 # 2. Main Goal
 
 HalalifyAI should help a user evaluate U.S. stocks and construct a
-Shariah-compliant portfolio.
+portfolio under the user's selected Shariah screening mode.
 
 The intended high-level pipeline is:
 
@@ -49,7 +49,9 @@ The intended high-level pipeline is:
 6.  Train ML models.
 7.  Predict expected return class and risk class.
 8.  Apply rule-based Shariah screening separately.
-9.  Build a portfolio using only compliant stocks.
+9.  Build a portfolio under the user's selected screening mode. The
+    Shariah-compliant mode includes only stocks that pass the approved screen.
+    The unrestricted mode may include compliant and non-compliant stocks.
 10. Adjust portfolio construction according to user risk preference.
 11. Backtest the historical strategy.
 12. Provide understandable explanations through APIs/UI.
@@ -522,8 +524,11 @@ The ML model may learn from stocks that are later rejected by Shariah
 screening, unless the final approved methodology explicitly changes
 this.
 
-However: **the final recommended/optimized portfolio must contain only
-stocks that pass the selected Shariah methodology.**
+**Decision recorded 2026-12-06:** The user chooses a screening mode. A
+Shariah-compliant portfolio contains only stocks that pass the approved
+methodology. An unrestricted portfolio may contain both compliant and
+non-compliant stocks. Label the selected mode and each stock's screening
+status clearly. Do not describe an unrestricted portfolio as Shariah-compliant.
 
 A recognized methodology/standard such as AAOIFI has been discussed, but
 the exact standard, version, formulas, thresholds, and treatment rules
@@ -542,7 +547,9 @@ where practical.
 
 User risk preference is intended to affect portfolio construction.
 
-Possible preferences: - conservative - moderate - aggressive
+User-selected preferences: cautious, balanced, growth. Cautious gives
+predicted High-risk stocks the least portfolio weight, balanced allows some,
+and growth allows more. Exact weights and limits remain to be decided.
 
 Important design concern:
 
@@ -566,7 +573,11 @@ explicit review/approval.
 
 # 21. Portfolio Optimization
 
-Portfolio input should include only Shariah-compliant candidates.
+Portfolio input follows the user's selected screening mode. A compliant-mode
+portfolio includes only stocks that pass the approved screen. An unrestricted
+portfolio can include both compliant and non-compliant stocks. The user chooses
+the mode freely. Show each stock's screening status as pass, fail, or unknown
+in either mode; unknown stocks remain ineligible for compliant mode.
 
 Initial constraints: - weights \>= 0 - weights sum to 1 - maximum
 position-size constraint - diversification constraints
@@ -587,13 +598,14 @@ Backtesting must recreate what would have been historically knowable.
 At each historical rebalance date: 1. use only market data available by
 that date 2. use only SEC filings available by that date 3. generate
 features 4. generate model predictions 5. apply the historical Shariah
-screen 6. construct the portfolio 7. hold/rebalance according to the
+screen and selected mode 6. construct the portfolio 7. hold/rebalance according to the
 strategy 8. measure subsequent performance
 
 Planned outputs: - total return - annualized return - volatility -
 Sharpe ratio - maximum drawdown - turnover - holdings
 
-Baseline: Compare against an equal-weight compliant portfolio.
+Baseline: Compare against an equal-weight portfolio using the same
+screening mode and eligible stocks.
 
 Avoid future leakage in every stage.
 
@@ -886,8 +898,9 @@ If only a few rules are retained, retain these:
 **Rule 2:** Return/risk ML prediction and Shariah screening are
 separate.
 
-**Rule 3:** Final portfolio holdings must pass the approved Shariah
-screen.
+**Rule 3:** Holdings in Shariah-compliant mode must pass the approved
+Shariah screen. Unrestricted-mode holdings may include non-compliant stocks;
+the mode and stock statuses must be disclosed.
 
 **Rule 4:** Never use information before it was historically available.
 

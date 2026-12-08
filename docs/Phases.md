@@ -1,6 +1,6 @@
 # HalalifyAI model development phases
 
-This roadmap covers the research prototype for U.S. equities. Its goal is to find risk and return models that work reliably on later data and support an explainable, Shariah-compliant portfolio. No accuracy, return, or compliance result is guaranteed by this plan.
+This roadmap covers the research prototype for U.S. equities. Its goal is to find risk and return models that work reliably on later data and support an explainable portfolio under the user's selected Shariah screening mode. No accuracy, return, or compliance result is guaranteed by this plan.
 
 The current [model evaluation](MODEL_EVALUATION.md) provides a promising Ridge risk benchmark. Learned return models have not consistently beaten 20-day momentum. The saved 2024–2025 test labels were viewed in earlier notebooks, so that period cannot serve as a fresh blind test. The current [data review](DATA_REVIEW.md) records source-integrity, corporate-action, and historical-identity issues.
 
@@ -852,11 +852,73 @@ account of remaining model-quality and product limitations.
 
 ## Phase 10 — Evaluate the complete portfolio system
 
-- First document and approve the exact Shariah methodology, historical eligibility rules, portfolio objective, constraints, rebalance schedule, and transaction-cost assumptions. Keep screening separate from ML.
-- At each historical rebalance, use only market data and SEC filings available then. Admit only stocks that pass the historical screen. Apply the chosen risk preference through portfolio constraints or weights.
-- Use the next tradable session for execution assumptions and compute realized returns from actual entry and exit prices. Account for costs and turnover.
-- Compare with an equal-weight compliant portfolio on the same dates and eligible stocks. Report return, volatility, Sharpe ratio, maximum drawdown, turnover, concentration, and holdings.
-- Document survivorship bias and other source limitations. Integrate reviewed outputs with the application backend and frontend after the AI service contract is stable.
+Complete each step as a separately reviewable deliverable. The user chooses
+Shariah-compliant or unrestricted screening mode. A blocked data or
+methodology gate stops dependent compliant-mode backtesting; record the blocker instead of
+substituting present-day eligibility or assumed prices. Keep Shariah screening
+separate from ML and retain Phase 9 predictions as development evidence.
+
+- [ ] **10.1 Freeze the evaluation protocol.** Record the historical universe,
+  period, rebalance dates, prediction cutoff, portfolio objective, risk-profile
+  mapping, position and sector limits, cash treatment, execution timing,
+  transaction costs, benchmark, metrics, and acceptance criteria. Obtain team
+  and supervisor approval for choices that are still open. **Done when:** a
+  versioned protocol identifies every rule before backtest results are viewed.
+  **Draft prepared:** [evaluation protocol v1](phase10/EVALUATION_PROTOCOL_V1.md)
+  lists the existing constraints, proposed rules, and decisions requiring
+  approval. The protocol is not frozen until those decisions are recorded.
+- [ ] **10.2 Approve the Shariah methodology.** Name the standard and version,
+  business-activity exclusions, financial ratios and thresholds, data fields,
+  missing-data policy, and effective-date rules. Document how special cases
+  are reviewed. **Done when:** an approved, versioned specification can assign
+  pass, fail, or unknown without using model predictions.
+- [ ] **10.3 Audit historical inputs.** Inventory market prices, corporate
+  actions, security identities, SEC facts and filing availability, market-cap
+  inputs, and their coverage on proposed rebalance dates. Record source hashes,
+  gaps, delistings, and survivorship limits. **Done when:** an input report
+  identifies which dates and stocks are supportable and which requirements
+  block a valid screen or return calculation.
+- [ ] **10.4 Build the point-in-time eligibility panel.** For each rebalance,
+  apply the approved screen using only information available by its cutoff;
+  save each stock's status, source dates, values, and compliant-mode exclusion reason. **Done
+  when:** a reviewable panel and checks show that no later filing or current
+  compliance status determines a historical holding.
+- [ ] **10.5 Freeze the portfolio input contract.** Align eligible stocks with
+  Phase 9 return ranks and risk classes at each cutoff. Define missing or stale
+  prediction handling and verify model/package identities; never interpret a
+  rank score as a percentage return. **Done when:** each proposed holding has
+  traceable mode eligibility, screening status, and prediction provenance, or a recorded exclusion.
+- [ ] **10.6 Implement portfolio construction.** Apply the approved objective,
+  constraints, risk preference, screening mode, and cash rule to mode-eligible stocks. Save
+  target weights and a plain-language reason for each selection or exclusion.
+  **Done when:** weight, screening-mode, concentration, and risk-profile checks
+  pass on representative rebalance dates.
+- [ ] **10.7 Implement execution and accounting.** Convert target weights to
+  trades at the next tradable session under the frozen price and cost rules;
+  track positions, cash, turnover, fees, and realized portfolio value. **Done
+  when:** an auditable trade ledger reconciles to holdings and period returns,
+  with no same-close execution from after-close signals.
+- [ ] **10.8 Build matched benchmarks.** For each screening mode, form an equal-weight
+  portfolio from the same mode-eligible stocks and rebalance dates, using the same
+  execution, missing-data, and cost rules. **Done when:** benchmark holdings
+  and trades can be reconciled independently of the AI portfolio.
+- [ ] **10.9 Run and review the backtest.** Using the frozen protocol, report
+  return, volatility, Sharpe ratio, maximum drawdown, turnover, concentration,
+  holdings, and differences from the matched benchmark. Inspect date-level
+  failures and sensitivity to the approved cost assumptions. **Done when:** a
+  student-run notebook and versioned outputs reproduce the results; reused
+  periods are identified as development evidence, not untouched tests.
+- [ ] **10.10 Publish the limitations and decision.** Explain survivorship,
+  selected-universe, corporate-action, filing-timing, missing-data, model,
+  and execution limitations. State whether the evidence supports a research
+  prototype, which claims remain unsupported, and any specific model or data
+  improvement justified by the results. **Done when:** a reviewer can trace
+  the conclusion to the protocol, inputs, ledger, and benchmark.
+- [ ] **10.11 Integrate reviewed outputs.** After the AI service contract and
+  research results are accepted, agree on backend/frontend response fields,
+  explanations, status labels, and failure behavior; implement and verify the
+  application flow. **Done when:** the UI presents screened holdings and
+  research limitations consistently with the reviewed API contract.
 
 **Exit evidence:** An explainable research prototype and a reproducible, historically constrained backtest. Model accuracy alone does not establish portfolio usefulness.
 
