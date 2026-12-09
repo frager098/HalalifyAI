@@ -95,3 +95,22 @@ def test_saved_proof_rejects_wrong_period_or_overlapping_alternatives():
     group['facts'].append(deepcopy(group['facts'][0]))
     with pytest.raises(ValueError,match='class'):
         validate_upper_proof(duplicate,'.33333')
+
+
+def test_reviewed_non_debt_rows_tighten_only_the_debt_ceiling():
+    tag = 'ContractWithCustomerLiabilityCurrent'
+    facts = [fact('Assets', 100), fact('Liabilities', 50), fact('LongTermDebt', 12), fact(tag, 20)]
+    original = balance_checks(facts, END, CONFIG)
+    assert apply_accounting_bounds(original, facts, END, CONFIG)['debt']['status'] != 'passes_filter'
+    check = apply_accounting_bounds(original, facts, END, CONFIG, {tag: '20'})['debt']
+    assert check['status'] == 'passes_filter'
+    assert check['minimum_amount'] == '12'
+    assert check['maximum_amount'] == '30'
+    assert validate_upper_proof(check, CONFIG['debt_assets_limit'], END)
+    with pytest.raises(ValueError, match='amount differs'):
+        liability_envelope(facts, END, {tag: '22'})
+    with pytest.raises(ValueError, match='Unknown reviewed'):
+        liability_envelope(facts, END, {'LongTermDebt': '12'})
+    check['upper_bound_proof']['excluded_non_debt'] *= 2
+    with pytest.raises(ValueError, match='overlapping'):
+        validate_upper_proof(check, CONFIG['debt_assets_limit'], END)

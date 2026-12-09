@@ -194,7 +194,13 @@ def main():
             checks['income']=select_annual_revenue(checks['income'],packet['annual'])
             checks['income']=recover_income_check(checks['income'],packet['annual'],recovery_mappings['manual_annual_disclosures'])
         if config.get('accounting_bounds_enabled') is True:
-            checks=apply_accounting_bounds(checks,all_facts,r['report_date'],config)
+            debt_review = recovery_mappings.get('reviewed_non_debt_liabilities', {}).get(t)
+            if debt_review and any(debt_review[key] != r[source_key] for key, source_key in (
+                    ('cik', 'cik'), ('accession_number', 'accession_number'),
+                    ('source_sha256', 'sha256'), ('report_date', 'report_date'))):
+                raise ValueError('Reviewed non-debt liabilities do not match the selected filing')
+            amounts = debt_review['facts'] if debt_review else None
+            checks=apply_accounting_bounds(checks,all_facts,r['report_date'],config,amounts)
         b=business_review(business.get(t,dict(ticker=t,text='')),assessments)
         if t in numeric_assessments:
             annual_prefix,annual_record=annual[t]

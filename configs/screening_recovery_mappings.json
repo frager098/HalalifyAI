@@ -329,5 +329,44 @@
       ],
       "interpretation": "Original balance-sheet short-term borrowing component of Financial Products; carrying amount and not a finance-lease tag. A borrowing floor only, never the complete consolidated debt total."
     }
-  ]
+  ],
+  "reviewed_non_debt_liabilities": {
+    "MSFT": {
+      "cik": "0000789019",
+      "accession_number": "0001193125-25-256321",
+      "source_sha256": "8dd467e890827a316780bade815abbea97fc2eab750e006341eee69e5847ea3e",
+      "report_date": "2025-09-30",
+      "facts": {
+        "ContractWithCustomerLiabilityCurrent": "58987000000",
+        "ContractWithCustomerLiabilityNoncurrent": "2546000000"
+      }
+    },
+    "CRM": {
+      "cik": "0001108524",
+      "accession_number": "0001108524-25-000238",
+      "source_sha256": "2d7e4100f1e145bf2bcc1b53ebeb4d722c60b9dc780039caa9874fc7e0471c7f",
+      "report_date": "2025-10-31",
+      "facts": {
+        "ContractWithCustomerLiabilityCurrent": "14996000000"
+      }
+    },
+    "XOM": {
+      "cik": "0000034088",
+      "accession_number": "0000034088-25-000061",
+      "source_sha256": "291ba20884cf3b070189fca6bdafe4988889d7096d267ee707cf598b971aaad8",
+      "report_date": "2025-09-30",
+      "facts": {
+        "DeferredIncomeTaxLiabilitiesNet": "39942000000"
+      }
+    },
+    "CVX": {
+      "cik": "0000093410",
+      "accession_number": "0000093410-25-000108",
+      "source_sha256": "a398698177d00288aa747bb2601acb6b33f6b33ac0d844d79f296cb7e5dce7c7",
+      "report_date": "2025-09-30",
+      "facts": {
+        "DeferredIncomeTaxLiabilitiesNet": "29796000000"
+      }
+    }
+  }
 }

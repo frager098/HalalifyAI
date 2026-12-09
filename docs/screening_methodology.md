@@ -1,6 +1,7 @@
 # Halalify screening methodology
 
-Latest evidence update: [V8 screening data refresh](screening_data_refresh_20261209.md).
+Latest evidence update: [V9 review of 28 filing-note sets](screening_notes_review_20261209.md).
+The [V8 screening data refresh](screening_data_refresh_20261209.md) is retained for comparison.
 The [V7 free-source repair](screening_source_repair_20261024.md) describes the prior implementation.
 V7 retains the rules and historical cutoff below, adds a guarded completed-review
 path, corrects WMT's provisional total revenue and records the user-authorized

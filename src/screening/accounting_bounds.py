@@ -8,6 +8,13 @@ from decimal import Decimal
 from .field_recovery import reconcile_amount
 
 
+NON_DEBT_LIABILITY_TAGS = {
+    "ContractWithCustomerLiabilityCurrent",
+    "ContractWithCustomerLiabilityNoncurrent",
+    "DeferredIncomeTaxLiabilitiesNet",
+}
+
+
 def standard(facts):
     return [f for f in facts if f.get('unit')=='USD' and (f.get('namespace')=='us-gaap'
             or 'fasb.org/us-gaap/' in f.get('namespace',''))]
@@ -64,7 +71,7 @@ def financial_asset_envelope(facts, end):
         scope='Recognized carrying amounts; nonfinancial classes are disjoint. No complete interest-income or business determination.')
 
 
-def liability_envelope(facts,end):
+def liability_envelope(facts,end,reviewed_amounts=None):
     """Recognized interest debt cannot exceed total recognized liabilities.
 
     Do not infer total liabilities from parent equity alone: noncontrolling
@@ -75,6 +82,23 @@ def liability_envelope(facts,end):
     assets=bounded_amount(facts,'Assets',end)
     liabilities=bounded_amount(facts,'Liabilities',end)
     if not assets or not liabilities or Decimal(assets['lower_bound'])<=0:return None
+    if reviewed_amounts:
+        if not reviewed_amounts.keys() <= NON_DEBT_LIABILITY_TAGS:
+            raise ValueError('Unknown reviewed non-debt liability category')
+        excluded = []
+        for concept, expected in reviewed_amounts.items():
+            item = bounded_amount(facts, concept, end)
+            if not item or Decimal(item['value']) != Decimal(expected):
+                raise ValueError(f'Reviewed non-debt liability amount differs: {concept}')
+            excluded.append(item)
+        removed = sum(Decimal(item['lower_bound']) for item in excluded)
+        upper = Decimal(liabilities['upper_bound']) - removed
+        if upper < 0:
+            raise ValueError('Reviewed exclusions exceed liabilities')
+        return dict(kind='remaining_recognized_liabilities', status='source_bound',
+            numerator_upper=str(upper), denominator_lower=assets['lower_bound'],
+            assets=assets, liabilities=liabilities, excluded_non_debt=excluded,
+            scope='Recognized carrying amounts after deducting disjoint customer contract liabilities or deferred income taxes.')
     return dict(kind='all_recognized_liabilities',status='source_bound',
         numerator_upper=liabilities['upper_bound'],denominator_lower=assets['lower_bound'],
         assets=assets,liabilities=liabilities,
@@ -100,10 +124,10 @@ def apply_upper_proof(check, proof, limit):
     return check
 
 
-def apply_accounting_bounds(checks, facts, end, config):
+def apply_accounting_bounds(checks, facts, end, config, reviewed_amounts=None):
     checks=deepcopy(checks)
     financial=financial_asset_envelope(facts,end)
-    debt=liability_envelope(facts,end)
+    debt=liability_envelope(facts,end,reviewed_amounts)
     checks['debt']=apply_upper_proof(checks['debt'],debt,config['debt_assets_limit'])
     checks['cash_and_interest_items']=apply_upper_proof(checks['cash_and_interest_items'],financial,config['cash_items_assets_limit'])
     checks['receivables_and_cash']=apply_upper_proof(checks['receivables_and_cash'],financial,config['receivables_cash_assets_limit'])
@@ -124,10 +148,18 @@ def validate_upper_proof(check,limit,end=None):
     validate_fact(assets)
     denominator=Decimal(assets['lower_bound'])
     if denominator<=0 or Decimal(proof['denominator_lower'])!=denominator:raise ValueError('Invalid proof denominator')
-    if proof['kind']=='all_recognized_liabilities':
+    if proof['kind'] in {'all_recognized_liabilities', 'remaining_recognized_liabilities'}:
         validate_fact(proof['liabilities'])
         if proof['liabilities']['concept']!='Liabilities':raise ValueError('Proof uses a partial liability')
         upper=Decimal(proof['liabilities']['upper_bound'])
+        if proof['kind']=='remaining_recognized_liabilities':
+            excluded = proof['excluded_non_debt']
+            tags = [item['concept'] for item in excluded]
+            if not tags or len(tags) != len(set(tags)) or not set(tags) <= NON_DEBT_LIABILITY_TAGS:
+                raise ValueError('Invalid or overlapping non-debt liability categories')
+            for item in excluded:
+                validate_fact(item)
+            upper -= sum(Decimal(item['lower_bound']) for item in excluded)
     elif proof['kind']=='remaining_recognized_assets':
         categories=[g['category'] for g in proof['nonfinancial_groups']]
         if len(categories)!=len(set(categories)):raise ValueError('Overlapping proof categories')

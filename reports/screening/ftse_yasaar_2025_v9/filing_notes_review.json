@@ -1,0 +1,4638 @@
+{
+  "evidence_cutoff": "2025-12-31",
+  "distinct_downloads": 55,
+  "records": {
+    "MSFT": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "accession": "0000950170-25-100235",
+        "period_end": "2025-06-30",
+        "available_from_session": "2025-07-31",
+        "download_sha256": "8babf7758aa5d9c7343f02cc07ca3b8b412600e85f536a6d2324a56293f93807",
+        "interest_observations": [],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Product",
+            "value": "63946000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Service and other",
+            "value": "217778000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "120810000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "msft:ProductivityAndBusinessProcessesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "106265000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "msft:IntelligentCloudMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "54649000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "msft:MorePersonalComputingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Server products and cloud services",
+            "value": "98435000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "msft:ServerProductsAndCloudServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Microsoft 365 Commercial products and cloud services",
+            "value": "87767000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "msft:MicrosoftThreeSixFiveCommercialProductsAndCloudServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Gaming",
+            "value": "23455000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "msft:GamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm",
+        "accession": "0001193125-25-256321",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-30",
+        "download_sha256": "d7108ae8c5556cd22b15e2dae1c9d5be291eab7c1062ddeac43ca9eb4c7154d1",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "43,208",
+            "",
+            "",
+            "",
+            "43,151",
+            ""
+          ]
+        ],
+        "verified_non_debt_liabilities": {
+          "ContractWithCustomerLiabilityCurrent": "58987000000",
+          "ContractWithCustomerLiabilityNoncurrent": "2546000000"
+        }
+      }
+    },
+    "AMD": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+        "accession": "0000002488-25-000012",
+        "period_end": "2024-12-28",
+        "available_from_session": "2025-02-06",
+        "download_sha256": "e186acb78f9388da70c89638ec44cdfe3ffa76648165f5a98e7b37133e2a19b0",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "72000000",
+            "row_label": "Interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2023-12-31"
+          },
+          {
+            "concept": "InterestIncomeExpenseNet",
+            "value": "182000000",
+            "row_label": "Interest income",
+            "classification": "net_interest_not_gross",
+            "period_start": "2023-12-31"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Data Center",
+            "value": "12579000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amd:DatacenterMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Client",
+            "value": "7054000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amd:ClientMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Gaming",
+            "value": "2595000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amd:GamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Embedded",
+            "value": "3557000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amd:EmbeddedMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000166/amd-20250927.htm",
+        "accession": "0000002488-25-000166",
+        "period_end": "2025-09-27",
+        "available_from_session": "2025-11-06",
+        "download_sha256": "9e0395d9688b6a44d95cb31f93d5b332f875b8f4c303d850a1f2bfe4c97f2321",
+        "debt_note_rows": [
+          [
+            "Total debt (principal amount)",
+            "3,250",
+            "",
+            "",
+            "1,750",
+            ""
+          ],
+          [
+            "Total debt (net)",
+            "3,220",
+            "",
+            "",
+            "1,721",
+            ""
+          ]
+        ]
+      }
+    },
+    "ADBE": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+        "accession": "0000796343-25-000004",
+        "period_end": "2024-11-29",
+        "available_from_session": "2025-01-14",
+        "download_sha256": "a931641abc1e3691bdb0b4c4099d6990117e760cc9049ff6154488105f053ce7",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "143000000",
+            "row_label": "Cash paid for interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2023-12-02"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "341000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2023-12-02"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Subscription",
+            "value": "20521000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "adbe:SubscriptionRevenueMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Product",
+            "value": "386000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Services and other",
+            "value": "598000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "15864000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "adbe:DigitalMediaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "5366000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "adbe:DigitalExperienceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "275000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "adbe:PublishingAndAdvertisingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/adbe-20250829.htm",
+        "accession": "0000796343-25-000107",
+        "period_end": "2025-08-29",
+        "available_from_session": "2025-09-25",
+        "download_sha256": "62c5ab03362a55cf7286f3106cb3029f02c5bb2b6a7272715b8ba558e34137e9",
+        "debt_note_rows": [
+          [
+            "Total debt outstanding, at par",
+            "",
+            "$",
+            "6,150",
+            "",
+            "",
+            "",
+            "",
+            "$",
+            "5,650",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "CRM": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+        "accession": "0001108524-25-000006",
+        "period_end": "2025-01-31",
+        "available_from_session": "2025-03-06",
+        "download_sha256": "43d346a91d7a2c2060feb43bf2920fba29755885d823aede6315a71e2a8f5648",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "233000000",
+            "row_label": "Interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-02-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "647000000",
+            "row_label": null,
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-02-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Subscription and support",
+            "value": "35679000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:SubscriptionandSupportMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Professional services and other",
+            "value": "2216000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:ProfessionalServicesandOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales",
+            "value": "8322000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:SalesCloudMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Service",
+            "value": "9054000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:ServiceCloudMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Platform and Other",
+            "value": "7247000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:SalesforcePlatformandOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Marketing and Commerce",
+            "value": "5281000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:MarketingandCommerceCloudMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Integration and Analytics (1)",
+            "value": "5775000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "crm:IntegrationAndAnalyticsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000238/crm-20251031.htm",
+        "accession": "0001108524-25-000238",
+        "period_end": "2025-10-31",
+        "available_from_session": "2025-12-05",
+        "download_sha256": "13056bf7a3bed941b9d021836c8a3bec322b3a07038320b90f1adfd0b9566542",
+        "debt_note_rows": [],
+        "verified_non_debt_liabilities": {
+          "ContractWithCustomerLiabilityCurrent": "14996000000"
+        }
+      }
+    },
+    "CSCO": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm",
+        "accession": "0000858877-25-000111",
+        "period_end": "2025-07-26",
+        "available_from_session": "2025-09-04",
+        "download_sha256": "cbd1f0190e84b8cde0fd2ec6f2bed08c62a9cb1062681fbe0b8dca9afc67fbd9",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterestAndDividend",
+            "value": "1001000000",
+            "row_label": "Interest income",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-07-28"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "1500000000",
+            "row_label": "Cash paid for interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-07-28"
+          },
+          {
+            "concept": "SalesTypeLeaseInterestIncomeLeaseReceivable",
+            "value": "66000000",
+            "row_label": null,
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-07-28"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Product",
+            "value": "41608000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Services",
+            "value": "15046000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Networking",
+            "value": "28304000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:NetworkingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Security",
+            "value": "8094000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:SecurityMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Collaboration",
+            "value": "4154000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:CollaborationMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Observability",
+            "value": "1055000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:ObservabilityMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Product",
+            "value": "17783000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:SubscriptionRevenueProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Services",
+            "value": "13743000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "csco:SubscriptionRevenueServiceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000171/csco-20251025.htm",
+        "accession": "0000858877-25-000171",
+        "period_end": "2025-10-25",
+        "available_from_session": "2025-11-19",
+        "download_sha256": "3546d76fe328dfb928a5998146acd1de9752a26b85cdc3bc65ad2067a740e01e",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "",
+            "$",
+            "28,089",
+            "",
+            "",
+            "$",
+            "28,093",
+            ""
+          ]
+        ]
+      }
+    },
+    "INTC": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm",
+        "accession": "0000050863-25-000009",
+        "period_end": "2024-12-28",
+        "available_from_session": "2025-02-03",
+        "download_sha256": "7087827124b774ce22c73fc5c4ca30d51e43ca09d1df9a6082a0156b78513e4c",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "987000000",
+            "row_label": "Interest, net of capitalized interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2023-12-31"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "1245000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2023-12-31"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": null,
+            "value": "385000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "intc:AssemblyAndTestMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:IntelFoundryMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "30290000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:ClientComputingGroupMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "12817000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:DatacenterAndAIMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "5842000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:NetworkAndEdgeMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "48949000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:ClientComputingGroupDatacenterAndAIAndNetworkAndEdgeMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "17543000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "intc:IntelFoundryMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Revenue",
+            "value": "3824000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "us-gaap:AllOtherSegmentsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000179/intc-20250927.htm",
+        "accession": "0000050863-25-000179",
+        "period_end": "2025-09-27",
+        "available_from_session": "2025-11-07",
+        "download_sha256": "ef2d27bd3e592ff2b7c365c5bc93dfd10d71bd6df207a149ac1f54280cf63a5f",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "",
+            "$",
+            "46,553",
+            "",
+            "",
+            "$",
+            "50,011",
+            ""
+          ]
+        ]
+      }
+    },
+    "GOOGL": {
+      "reviewed_fields": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+        "accession": "0001652044-25-000014",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-06",
+        "download_sha256": "acfccfe0b98ee44850e170d38a2b72d48391db368d0f38a8d80037e8f479d59a",
+        "interest_observations": [
+          {
+            "concept": "InterestIncomeOther",
+            "value": "4482000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Google Search & other",
+            "value": "198084000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "goog:GoogleSearchOtherMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "YouTube ads",
+            "value": "36147000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "goog:YouTubeAdvertisingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Google Network",
+            "value": "30359000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "goog:GoogleNetworkMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Google advertising",
+            "value": "264590000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "goog:GoogleAdvertisingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Google subscriptions, platforms, and devices",
+            "value": "40340000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "goog:SubscriptionsPlatformsAndDevicesRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Google Services total",
+            "value": "304930000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Google Cloud",
+            "value": "43229000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "goog:GoogleCloudMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other Bets",
+            "value": "1648000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "us-gaap:AllOtherSegmentsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000091/goog-20250930.htm",
+        "accession": "0001652044-25-000091",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-31",
+        "download_sha256": "3f76cf8f0828e70c3d3dccab4fe83520d6f8d7e76f3bb8265cf038a0e1421f29",
+        "debt_note_rows": []
+      }
+    },
+    "META": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+        "accession": "0001326801-25-000017",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-01-31",
+        "download_sha256": "eb87a2869fce1014d5f696327fb18e9a4543b00615aef42a616e5af453364441",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "486000000",
+            "row_label": "Cash paid for interest, net of amounts capitalized",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "2517000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Advertising",
+            "value": "160633000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:AdvertisingMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "meta:FamilyOfAppsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other revenue",
+            "value": "1722000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceOtherMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "meta:FamilyOfAppsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Family of Apps",
+            "value": "162355000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "meta:FamilyOfAppsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Reality Labs",
+            "value": "2146000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "meta:RealityLabsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/meta-20250930.htm",
+        "accession": "0001628280-25-047240",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-31",
+        "download_sha256": "27d5a23c34cdebc030f27cdb38a8ae916160571fe19d254fd8c31747a59033c5",
+        "debt_note_rows": []
+      }
+    },
+    "NFLX": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm",
+        "accession": "0001065280-25-000044",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-01-28",
+        "download_sha256": "a501706c07587ac24d34ccd9339021550d64461a833bbafc34d62f53a5f5d680",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "674502000",
+            "row_label": "Interest paid",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestIncomeOperating",
+            "value": "294000000",
+            "row_label": null,
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Streaming revenues",
+            "value": "17359369000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "nflx:UnitedStatesAndCanadaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nflx:StreamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Streaming revenues",
+            "value": "12387035000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:EMEAMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nflx:StreamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Streaming revenues",
+            "value": "4839816000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:LatinAmericaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nflx:StreamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Streaming revenues",
+            "value": "4414746000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:AsiaPacificMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nflx:StreamingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000406/nflx-20250930.htm",
+        "accession": "0001065280-25-000406",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-23",
+        "download_sha256": "17fd7792df7de538343a1299422187a55fbb8d4ab5e9e6d47d156c0160b21f9b",
+        "debt_note_rows": []
+      }
+    },
+    "AMZN": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+        "accession": "0001018724-25-000004",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-10",
+        "download_sha256": "beae3e176853c0c0b00681f137163843dbb9dc9e638ff6422cc0683924abb6ca",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "4677000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net product sales",
+            "value": "272311000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net service sales",
+            "value": "365648000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "387497000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amzn:NorthAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "142906000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amzn:InternationalSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "107556000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "amzn:AmazonWebServicesSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Online stores (1)",
+            "value": "247029000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "amzn:OnlineStoresMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Physical stores (2)",
+            "value": "21215000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "amzn:PhysicalStoresMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Third-party seller services (3)",
+            "value": "156146000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "amzn:ThirdPartySellerServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm",
+        "accession": "0001018724-25-000123",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-03",
+        "download_sha256": "54d9d684992a001be2f025c96e0467ac2bf37855540ebabbdfcdce31239324a5",
+        "debt_note_rows": []
+      }
+    },
+    "TSLA": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+        "accession": "0001628280-25-003063",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-01-31",
+        "download_sha256": "5923ab70d099ad9cc2dafb185161c063515904d17aee0d78e64b178c171176e1",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "1569000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "NoncashInterestIncomeExpenseAndOtherOperatingActivities",
+            "value": "-172000000",
+            "row_label": "Non-cash interest and other operating activities",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "277000000",
+            "row_label": "Cash paid during the period for interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestIncomeShortTermInvestmentOther",
+            "value": "763000000",
+            "row_label": null,
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Automotive sales",
+            "value": "72480000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:AutomotiveSalesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Automotive regulatory credits",
+            "value": "2763000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:AutomotiveRegulatoryCreditsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Automotive leasing",
+            "value": "1827000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:AutomotiveLeasingMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total automotive revenues",
+            "value": "77070000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:AutomotiveRevenuesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Energy generation and storage",
+            "value": "10086000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:EnergyGenerationAndStorageMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Services and other",
+            "value": "10534000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:ServicesAndOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Energy generation and storage sales",
+            "value": "9564000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:EnergyGenerationAndStorageSalesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenues from sales and services",
+            "value": "95341000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "tsla:SalesAndServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm",
+        "accession": "0001628280-25-045968",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-24",
+        "download_sha256": "2bf4f5f3c429f41ff07f50ea20a204eba982070387acdd2db3725209ff1ffd45",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "1,852",
+            "",
+            "",
+            "5,609",
+            "",
+            "",
+            "$",
+            "7,485",
+            "",
+            "",
+            "$",
+            "7,387",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Total debt and finance leases",
+            "$",
+            "1,924",
+            "",
+            "",
+            "$",
+            "5,778",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Total debt",
+            "2,343",
+            "",
+            "",
+            "5,535",
+            "",
+            "",
+            "$",
+            "7,907",
+            "",
+            "",
+            "$",
+            "5,000",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Total debt and finance leases",
+            "$",
+            "2,456",
+            "",
+            "",
+            "$",
+            "5,757",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "NKE": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
+        "accession": "0000320187-25-000047",
+        "period_end": "2025-05-31",
+        "available_from_session": "2025-07-18",
+        "download_sha256": "515dd61517c18762ae1232d1cbffb8fa96b9421a20fab2f4874170989b6d8a9c",
+        "interest_observations": [
+          {
+            "concept": "InterestIncomeExpenseNonoperatingNet",
+            "value": "107000000",
+            "row_label": "Interest expense (income), net",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-06-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "389000000",
+            "row_label": "Interest, net of capitalized interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-06-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "404000000",
+            "row_label": null,
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-06-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Footwear",
+            "value": "12684000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "nke:NorthAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "7569000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "nke:EuropeMiddleEastAndAfricaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "4805000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "nke:GreaterChinaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "4452000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "nke:AsiaPacificAndLatinAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "29510000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "1457000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:ConverseSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Footwear",
+            "value": "30967000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:FootwearMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Apparel",
+            "value": "5837000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "nke:ApparelMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "nke:NIKEBrandMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "nke:NorthAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000151/nke-20251130.htm",
+        "accession": "0000320187-25-000151",
+        "period_end": "2025-11-30",
+        "available_from_session": "2025-12-31",
+        "download_sha256": "3688c037e4a0f6d888b1c95f6fee1371e69a2a270e6acf181795cbe6c361cacb",
+        "debt_note_rows": []
+      }
+    },
+    "COST": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+        "accession": "0000909832-25-000101",
+        "period_end": "2025-08-31",
+        "available_from_session": "2025-10-09",
+        "download_sha256": "4fc709e858ff461cf101d32af3070875e452e6466c2a0cd94156d631ae9d2650",
+        "interest_observations": [
+          {
+            "concept": "InterestAndOtherIncome",
+            "value": "589000000",
+            "row_label": "Interest income and other, net",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-09-02"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "106000000",
+            "row_label": "Interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-09-02"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net sales",
+            "value": "269912000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Membership fees",
+            "value": "5323000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:MembershipMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenue",
+            "value": "200046000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cost:UnitedStatesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenue",
+            "value": "36923000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cost:CanadaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenue",
+            "value": "38266000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cost:OtherInternationalMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Foods and Sundries",
+            "value": "109564000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "cost:FoodandSundriesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Non-Foods",
+            "value": "71190000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "cost:NonFoodsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Fresh Foods",
+            "value": "37988000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "cost:FreshFoodMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+        "accession": "0000909832-25-000169",
+        "period_end": "2025-11-23",
+        "available_from_session": "2025-12-18",
+        "download_sha256": "ffc752eabad1441c7c7aa10f8039fe6f86f9da01022a7793b02e6c8580bd664e",
+        "debt_note_rows": []
+      }
+    },
+    "WMT": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+        "accession": "0000104169-25-000021",
+        "period_end": "2025-01-31",
+        "available_from_session": "2025-03-17",
+        "download_sha256": "b2b368be7ae41a8b4c4b10d655b8d40002f38ba8948f29313eaa566af11828fd",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "483000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-02-01"
+          },
+          {
+            "concept": "InterestIncomeExpenseNonoperatingNet",
+            "value": "-2245000000",
+            "row_label": "Interest, net",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-02-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "2739000000",
+            "row_label": "Interest paid",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-02-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net sales",
+            "value": "462415000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenues",
+            "value": "465009000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "121885000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartInternationalMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenues",
+            "value": "123363000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartInternationalMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "90238000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:SamsClubUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total revenues",
+            "value": "92561000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:SamsClubUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Grocery",
+            "value": "276003000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "wmt:GroceryMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "General merchandise",
+            "value": "113921000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "wmt:GeneralMerchandiseMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "wmt:WalmartUSMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000191/wmt-20251031.htm",
+        "accession": "0000104169-25-000191",
+        "period_end": "2025-10-31",
+        "available_from_session": "2025-12-04",
+        "download_sha256": "dc5e19726fa7d6018b51df6b3fb7102f44e6208268cd2b077a461e81c257d74d",
+        "debt_note_rows": [
+          [
+            "Long-term debt, including amounts due within one year",
+            "",
+            "$",
+            "37,968",
+            "",
+            "",
+            "$",
+            "36,813",
+            "",
+            "",
+            "$",
+            "35,999",
+            "",
+            "",
+            "$",
+            "33,790",
+            ""
+          ]
+        ]
+      }
+    },
+    "JNJ": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm",
+        "accession": "0000200406-25-000038",
+        "period_end": "2024-12-29",
+        "available_from_session": "2025-02-14",
+        "download_sha256": "ee8fbc7c52e924293da81a34d4e258418c1b1c30ccce8ad4e77f99fe2ac1d9a6",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "1332000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "1911000000",
+            "row_label": "Interest, net of amount capitalized",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "U.S.",
+            "value": "11355000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International",
+            "value": "6473000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Worldwide",
+            "value": "17828000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "U.S.",
+            "value": "1009000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "jnj:RemicadeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "U.S. Exports",
+            "value": "98000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "jnj:UNITEDSTATESExportsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "jnj:RemicadeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International",
+            "value": "497000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "jnj:RemicadeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Worldwide",
+            "value": "1605000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "jnj:RemicadeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "U.S.",
+            "value": "1082000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "jnj:SimponiSimponiAriaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "jnj:InnovativeMedicineMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "jnj:ImmunologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000209/jnj-20250928.htm",
+        "accession": "0000200406-25-000209",
+        "period_end": "2025-09-28",
+        "available_from_session": "2025-10-23",
+        "download_sha256": "ddcf34d4bb7a6cd6af4d38727f9063f83284acc86fd8d6333725c093da3ebb58",
+        "debt_note_rows": []
+      }
+    },
+    "ABBV": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm",
+        "accession": "0001551152-25-000020",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-18",
+        "download_sha256": "04cafe0812f3f012d79448bbcb10bd54bc0a576b5a35f6bcbdf2a3a0e793adae",
+        "interest_observations": [
+          {
+            "concept": "InterestIncomeExpenseNonoperatingNet",
+            "value": "-2160000000",
+            "row_label": "Interest expense, net",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "2811000000",
+            "row_label": "Interest paid, net of portion capitalized",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterestAndDividend",
+            "value": "648000000",
+            "row_label": "Interest income",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Humira",
+            "value": "7142000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:HUMIRAMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International",
+            "value": "1851000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:HUMIRAMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total",
+            "value": "8993000000",
+            "dimensions": [
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:HUMIRAMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Skyrizi",
+            "value": "10086000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:SKYRIZIMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International",
+            "value": "1632000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:SKYRIZIMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total",
+            "value": "11718000000",
+            "dimensions": [
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:SKYRIZIMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Rinvoq",
+            "value": "4259000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:RINVOQMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International",
+            "value": "1712000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "abbv:KeyProductPortfolioAxis",
+                "member": "abbv:ImmunologyMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "abbv:RINVOQMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000049/abbv-20250930.htm",
+        "accession": "0001551152-25-000049",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-05",
+        "download_sha256": "7a86cf8ad85e9dca4f0e99d3f7409de10626892abe8016ec5f183b282bb4f07f",
+        "debt_note_rows": []
+      }
+    },
+    "MRK": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/310158/000162828025007732/mrk-20241231.htm",
+        "accession": "0001628280-25-007732",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-26",
+        "download_sha256": "2a93057f218bd9268b2d20429344c65ed871e1149ea32bdce1afc16f22d85a81",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "415000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "1300000000.0",
+            "row_label": null,
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net sales of Adempas recorded by Merck",
+            "value": "287000000",
+            "dimensions": [
+              {
+                "axis": "srt:CounterpartyNameAxis",
+                "member": "mrk:BayerAGMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:AdempasMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:TypeOfArrangementAxis",
+                "member": "us-gaap:CollaborativeArrangementTransactionWithPartyToCollaborativeArrangementMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales of Verquvo recorded by Merck",
+            "value": "37000000",
+            "dimensions": [
+              {
+                "axis": "srt:CounterpartyNameAxis",
+                "member": "mrk:BayerAGMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:VerquvoMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:TypeOfArrangementAxis",
+                "member": "us-gaap:CollaborativeArrangementTransactionWithPartyToCollaborativeArrangementMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales of Lagevrio recorded by Merck",
+            "value": "964000000",
+            "dimensions": [
+              {
+                "axis": "srt:CounterpartyNameAxis",
+                "member": "mrk:RidgebackBiotherapeuticsLPMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:LagevrioMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:TypeOfArrangementAxis",
+                "member": "us-gaap:CollaborativeArrangementTransactionWithPartyToCollaborativeArrangementMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Keytruda",
+            "value": "17872000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:KeytrudaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "mrk:PharmaceuticalsegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Keytruda",
+            "value": "11610000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "mrk:InternationalMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:KeytrudaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "mrk:PharmaceuticalsegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Keytruda",
+            "value": "29482000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:KeytrudaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "mrk:PharmaceuticalsegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Alliance revenue - Lynparza (1)",
+            "value": "626000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:AlliancerevenueLynparzaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "mrk:PharmaceuticalsegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Alliance revenue - Lynparza (1)",
+            "value": "685000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "mrk:InternationalMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "mrk:AlliancerevenueLynparzaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "mrk:PharmaceuticalsegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/310158/000031015825000059/mrk-20250930.htm",
+        "accession": "0000310158-25-000059",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-06",
+        "download_sha256": "17176f625d119a465f22770d1c06e640860786fdcd1a8530c96e8a69bf41ce43",
+        "debt_note_rows": []
+      }
+    },
+    "ABT": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025007110/abt-20241231.htm",
+        "accession": "0001628280-25-007110",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-24",
+        "download_sha256": "2f44698bcbdfea5f0f562cebf68de47e699b1683caec15e873f3d8ab7cdf3e09",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "344000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "604000000",
+            "row_label": "Interest paid",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Key Emerging Markets",
+            "value": "0",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:KeyEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Key Emerging Markets",
+            "value": "3858000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:KeyEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Key Emerging Markets",
+            "value": "3858000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:KeyEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other",
+            "value": "0",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:OtherEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other",
+            "value": "1336000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:OtherEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other",
+            "value": "1336000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:SubsegmentsAxis",
+                "member": "abt:OtherEmergingMarketsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total",
+            "value": "0",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total",
+            "value": "5194000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "abt:EstablishedPharmaceuticalProductsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025047131/abt-20250930.htm",
+        "accession": "0001628280-25-047131",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-30",
+        "download_sha256": "2a154cfc06d27bf87f3bdc8bb1afc729180ad94385965b7b9fc8d879facf8427",
+        "debt_note_rows": []
+      }
+    },
+    "DHR": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000043/dhr-20241231.htm",
+        "accession": "0000313616-25-000043",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-21",
+        "download_sha256": "3ffea7bffdd71a288e2d6b358ec928c6017873ecd9fccdac8054190bc215324b",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "117000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "370000000",
+            "row_label": null,
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "North America (a)",
+            "value": "2237000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:NorthAmericaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:BiotechnologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "North America (a)",
+            "value": "3199000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:NorthAmericaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:LifeSciencesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "North America (a)",
+            "value": "4859000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:NorthAmericaMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:DiagnosticsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Western Europe",
+            "value": "2296000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "dhr:WesternEuropeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:BiotechnologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Western Europe",
+            "value": "1574000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "dhr:WesternEuropeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:LifeSciencesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Western Europe",
+            "value": "1587000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "dhr:WesternEuropeMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:DiagnosticsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other developed markets (b)",
+            "value": "335000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "dhr:OtherDevelopedMarketsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:BiotechnologyMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other developed markets (b)",
+            "value": "510000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "dhr:OtherDevelopedMarketsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "dhr:LifeSciencesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000182/dhr-20250926.htm",
+        "accession": "0000313616-25-000182",
+        "period_end": "2025-09-26",
+        "available_from_session": "2025-10-22",
+        "download_sha256": "3a9a69113931a340a4b40e1cae0fa3cfcd3f93a9b3f06cf72da867cec69ff581",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "",
+            "16,856",
+            "",
+            "",
+            "16,005",
+            ""
+          ]
+        ]
+      }
+    },
+    "XOM": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm",
+        "accession": "0000034088-25-000010",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-20",
+        "download_sha256": "0372881e7bf11c5bbc0f69828a52e220f911e1f610369acbe070aa2e47a1c484",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "624000000",
+            "row_label": "Included in cash flows from operating activities",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "339247000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Income from equity affiliates",
+            "value": "6194000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:IncomeFromEquityAffiliatesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other income",
+            "value": "4144000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:OtherRevenueMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "22929000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "xom:UpstreamMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "14202000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "xom:UpstreamMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "101325000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "xom:EnergyProductsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "159531000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "xom:EnergyProductsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenue",
+            "value": "8558000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "xom:SalesAndOtherOperatingRevenueMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "xom:ChemicalProductsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000061/xom-20250930.htm",
+        "accession": "0000034088-25-000061",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-04",
+        "download_sha256": "a66128f3681bb826b2204f163133ca31569e87e08ab42d545d7e04bed5a407de",
+        "debt_note_rows": [],
+        "verified_non_debt_liabilities": {
+          "DeferredIncomeTaxLiabilitiesNet": "39942000000"
+        }
+      }
+    },
+    "CVX": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm",
+        "accession": "0000093410-25-000009",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-24",
+        "download_sha256": "04aa6c65bbdd2ce09b28234cc7a461eed56a6c32464a6a0f2d32ed136aa37865",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "587000000",
+            "row_label": "Interest on debt (net of capitalized interest)",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "44302000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:UpstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "43466000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:UpstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "80417000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:DownstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "77430000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:DownstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "245615000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "us-gaap:ReportableSegmentAggregationBeforeOtherOperatingSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues before elimination",
+            "value": "617000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "us-gaap:AllOtherSegmentsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Intersegment revenue elimination",
+            "value": "-29662000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:IntersegmentEliminationMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:UpstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Intersegment revenue elimination",
+            "value": "-11258000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "us-gaap:NonUsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:IntersegmentEliminationMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cvx:UpstreamSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000108/cvx-20250930.htm",
+        "accession": "0000093410-25-000108",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-07",
+        "download_sha256": "ddc1280bd3ac7598284e2fef4a65e8f58546955da3ecc9b54953cad790de0754",
+        "debt_note_rows": [],
+        "verified_non_debt_liabilities": {
+          "DeferredIncomeTaxLiabilitiesNet": "29796000000"
+        }
+      }
+    },
+    "COP": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
+        "accession": "0001163165-25-000012",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-19",
+        "download_sha256": "a1b05503505418bf6bd1e73457fda422fda9779e64df4cf7449bbf77fe9b6579",
+        "interest_observations": [
+          {
+            "concept": "OperatingExpensesIncludingNonoperatingIncomeExpenseAndInterestAndDebtExpense",
+            "value": "43281000000",
+            "row_label": "Total Costs and Expenses",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "806000000",
+            "row_label": "Interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "402000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "NoninterestIncomeOther",
+            "value": "50000000",
+            "row_label": "Other, net",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "6553000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:AlaskaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "37028000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:LowerFortyEightMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "5636000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:CanadaOperatingSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "5788000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:EuropeMiddleEastAndNorthAfricaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "1847000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:AsiaPacificOperatingSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "0",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:OtherInternationalMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales and other operating revenues",
+            "value": "54000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:CorporateNonSegmentMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:CorporateSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Intersegment eliminations",
+            "value": "0",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:IntersegmentEliminationMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "cop:AlaskaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000058/cop-20250930.htm",
+        "accession": "0001163165-25-000058",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-07",
+        "download_sha256": "04157bea45dc2832b834f49d88eeaff9e2addf06d1eb4e7c5e99d2f13c751662",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "23,482",
+            "",
+            "24,324",
+            ""
+          ]
+        ]
+      }
+    },
+    "SLB": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/87347/000095017025007638/slb-20241231.htm",
+        "accession": "0000950170-25-007638",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-01-23",
+        "download_sha256": "f89057d5027babc16aca722ee786a2f2379ceeef7450840f0ad0eecaaf903327",
+        "interest_observations": [
+          {
+            "concept": "InterestIncomeAndOther",
+            "value": "380000000",
+            "row_label": "Interest & other income, net",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "174000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Services",
+            "value": "23297000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Product sales",
+            "value": "12992000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ProductMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Digital & Integration",
+            "value": "4247000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:DigitalIntegrationMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Reservoir Performance",
+            "value": "7177000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:ReservoirPerformanceMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Well Construction",
+            "value": "13357000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:WellConstructionMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Production Systems",
+            "value": "12143000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:ProductionSystemsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Eliminations & other",
+            "value": "-635000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:EliminationsOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Digital & Integration",
+            "value": "1115000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "slb:DigitalIntegrationMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "srt:NorthAmericaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312525246028/slb-20250930.htm",
+        "accession": "0001193125-25-246028",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-23",
+        "download_sha256": "de2febbcb55b0800c5a64ef0e0fdf09066b5801039d86cc8c04ecee6ff660e55",
+        "debt_note_rows": []
+      }
+    },
+    "V": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+        "accession": "0001403161-25-000089",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-07",
+        "download_sha256": "2e1ccd290451756385ebced5437e19980b6248754197562cb6d3412567778fbc",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "587000000",
+            "row_label": "Interest payments on debt",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-10-01"
+          },
+          {
+            "concept": "InvestmentIncomeInterestAndDividend",
+            "value": "791000000",
+            "row_label": "Interest and dividend income on cash and investments",
+            "classification": "combined_or_partial_interest_candidate",
+            "period_start": "2024-10-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Service revenue",
+            "value": "17539000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Data processing revenue",
+            "value": "19993000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "v:DataProcessingRevenuesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "International transaction revenue",
+            "value": "14166000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "v:InternationalTransactionRevenuesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Other revenue",
+            "value": "4053000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "us-gaap:ServiceOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Client incentives",
+            "value": "-15751000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "v:ClientIncentivesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": null,
+            "value": "10900000000.0",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "v:ValueAddedServicesMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+        "accession": "0001403161-25-000089",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-07",
+        "download_sha256": "2e1ccd290451756385ebced5437e19980b6248754197562cb6d3412567778fbc",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "25,392",
+            "",
+            "",
+            "21,111",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    },
+    "PG": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
+        "accession": "0000080424-25-000076",
+        "period_end": "2025-06-30",
+        "available_from_session": "2025-08-05",
+        "download_sha256": "15b8d6289d668a53b2c55ac01f96ccb595d1c0820ab86ee191f6d695c11494a0",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "469000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-07-01"
+          },
+          {
+            "concept": "InterestPaidNet",
+            "value": "896000000",
+            "row_label": "Cash payments for interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-07-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net sales",
+            "value": "14964000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pg:BeautySegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "6662000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pg:GroomingSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "11998000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pg:HealthCareSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "29617000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pg:FabricHomeCareSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net sales",
+            "value": "20248000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pg:BabyFeminineFamilyCareSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000245/pg-20250930.htm",
+        "accession": "0000080424-25-000245",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-10-27",
+        "download_sha256": "fd6f11feb43aaa7d277c26760d73c8d913763ecc886b2183915df1ca9d7a7f14",
+        "debt_note_rows": []
+      }
+    },
+    "KO": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm",
+        "accession": "0000021344-25-000011",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-21",
+        "download_sha256": "3474b0eff1429215307e86eaacbea9e30726a130a8397cecd338887de1fdeeaf",
+        "interest_observations": [
+          {
+            "concept": "InvestmentIncomeInterest",
+            "value": "988000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Concentrate operations",
+            "value": "8813000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:ConcentrateOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Concentrate operations",
+            "value": "18912000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "ko:InternationalMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:ConcentrateOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Concentrate operations",
+            "value": "27725000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:ConcentrateOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Finished product operations",
+            "value": "9549000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "country:US",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:FinishedProductOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Finished product operations",
+            "value": "9787000000",
+            "dimensions": [
+              {
+                "axis": "srt:StatementGeographicalAxis",
+                "member": "ko:InternationalMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:FinishedProductOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Finished product operations",
+            "value": "19336000000",
+            "dimensions": [
+              {
+                "axis": "srt:ProductOrServiceAxis",
+                "member": "ko:FinishedProductOperationsMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total net operating revenues",
+            "value": "8122000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "ko:EuropeMiddleEastAfricaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Total net operating revenues",
+            "value": "6459000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "ko:LatinAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828025046054/ko-20250926.htm",
+        "accession": "0001628280-25-046054",
+        "period_end": "2025-09-26",
+        "available_from_session": "2025-10-24",
+        "download_sha256": "ff0c2ed46f8d036993232f536ab6946a7c35fe0fd08f07b7765853d494a85e25",
+        "debt_note_rows": []
+      }
+    },
+    "PEP": {
+      "reviewed_fields": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+        "accession": "0000077476-25-000007",
+        "period_end": "2024-12-28",
+        "available_from_session": "2025-02-05",
+        "download_sha256": "d7367b4c0efbcd7eb55605ce73ca324c04dbd61d4ecf9e6f4a290d9250ec9870",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "1585000000",
+            "row_label": "Interest paid (a)",
+            "classification": "net_interest_not_gross",
+            "period_start": "2023-12-31"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": "Net revenue",
+            "value": "24755000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:FritoLayNorthAmericaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "2676000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:QuakerFoodsNorthAmericaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "27769000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:PepsiCoBeveragesNorthAmericaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "11718000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:LatinAmericaSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "13874000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:EuropeSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "6217000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:AfricaMiddleEastandSouthAsiaMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Net revenue",
+            "value": "4845000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "pep:AsiaPacificAustraliaandNewZealandandChinaRegionMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000053/pep-20250906.htm",
+        "accession": "0000077476-25-000053",
+        "period_end": "2025-09-06",
+        "available_from_session": "2025-10-10",
+        "download_sha256": "ed0ade936ce8dcdcf9a9ee54e52022c67b676f7462ffc6ed3bd53fdf6be79d59",
+        "debt_note_rows": []
+      }
+    },
+    "LIN": {
+      "reviewed_fields": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "annual": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025007990/lin-20241231.htm",
+        "accession": "0001628280-25-007990",
+        "period_end": "2024-12-31",
+        "available_from_session": "2025-02-27",
+        "download_sha256": "25fd4be8d7a94dcc5b64eccb789dd35f3a1e837af609b638c02283c573c0bb0f",
+        "interest_observations": [
+          {
+            "concept": "InterestPaidNet",
+            "value": "443000000",
+            "row_label": "Interest paid, net of capitalized interest",
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestIncomeOther",
+            "value": "228000000",
+            "row_label": "Interest income",
+            "classification": "reported_gross_interest_candidate",
+            "period_start": "2024-01-01"
+          },
+          {
+            "concept": "InterestIncomeExpenseNet",
+            "value": "-256000000",
+            "row_label": null,
+            "classification": "net_interest_not_gross",
+            "period_start": "2024-01-01"
+          }
+        ],
+        "segment_revenue_observations": [
+          {
+            "row_label": null,
+            "value": "2322000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:EngineeringSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales (a)",
+            "value": "14442000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:AmericasSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales (a)",
+            "value": "8352000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:EMEASegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales (a)",
+            "value": "6632000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:APACSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales (a)",
+            "value": "2322000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:EngineeringSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Sales (a)",
+            "value": "1257000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:OperatingSegmentsMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "us-gaap:CorporateAndOtherMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": null,
+            "value": "1958000000",
+            "dimensions": [
+              {
+                "axis": "srt:ConsolidationItemsAxis",
+                "member": "us-gaap:IntersegmentEliminationMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:EngineeringSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          },
+          {
+            "row_label": "Merchant",
+            "value": "4572000000",
+            "dimensions": [
+              {
+                "axis": "us-gaap:ContractWithCustomerSalesChannelAxis",
+                "member": "lin:MerchantMember",
+                "member_type": "explicitmember"
+              },
+              {
+                "axis": "us-gaap:StatementBusinessSegmentsAxis",
+                "member": "lin:AmericasSegmentMember",
+                "member_type": "explicitmember"
+              }
+            ]
+          }
+        ],
+        "review": "Income and business classification remain open. Tagged segment and combined income lines are observations."
+      },
+      "financial": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025047710/lin-20250930.htm",
+        "accession": "0001628280-25-047710",
+        "period_end": "2025-09-30",
+        "available_from_session": "2025-11-03",
+        "download_sha256": "cd616f586c56f5131931bb812a9527bb09833d2e250cd052a4a9a05dd4168676",
+        "debt_note_rows": [
+          [
+            "Total debt",
+            "$",
+            "25,925",
+            "",
+            "",
+            "$",
+            "21,623",
+            ""
+          ]
+        ]
+      }
+    }
+  }
+}
