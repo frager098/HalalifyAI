@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.portfolio_demo import build_paths, performance
+from src.portfolio_demo import build_paths, display_predictions, performance
 
 
 @pytest.fixture
@@ -39,3 +39,24 @@ def test_unverified_transition_after_entry_is_rejected(prices):
     data.loc[1, "return_transition_verified"] = False
     with pytest.raises(ValueError, match="Unverified return transition"):
         build_paths(data, ["AAA", "BBB"], sessions)
+
+
+def test_demo_displays_classes_and_rejects_stale_or_missing_forecasts():
+    source = {
+        "session_date": "2025-10-29", "decision_time": "after_close",
+        "horizon_trading_sessions": 20, "evidence_status": "development_only",
+        "audited_price_sha256": "snapshot",
+        "predictions": [{
+            "ticker": "AAA",
+            "return_probabilities": {"Middle": 0.4, "Higher": 0.2, "Lower": 0.4},
+            "risk_probabilities": {"Low": 0.1, "Medium": 0.3, "High": 0.6},
+        }],
+    }
+    row, = display_predictions(source, ["AAA"], "2025-10-29", "snapshot")
+    assert row["return_class"] == "Lower"
+    assert row["risk_class"] == "High"
+    assert row["risk_probabilities"]["High"] == 0.6
+    with pytest.raises(ValueError, match="prior-session"):
+        display_predictions(source, ["AAA"], "2025-10-30", "snapshot")
+    with pytest.raises(ValueError, match="one prediction"):
+        display_predictions(source, ["AAA", "BBB"], "2025-10-29", "snapshot")

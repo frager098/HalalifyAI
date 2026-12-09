@@ -5,14 +5,13 @@ import json
 from pathlib import Path
 
 import exchange_calendars as xc
-import numpy as np
 import pandas as pd
 
 from .data.reconciliation import save_json, sha256
-from .portfolio_demo import DEMO_CONFIG, build_paths, performance
+from .portfolio_demo import DEMO_CONFIG, ENTRY_PREDICTIONS, build_paths, class_probabilities, performance
 
 BASELINE = Path("reports/portfolio_demo_spus/results.json")
-ENTRY_INPUT = Path("reports/portfolio_demo_spus_phase9/entry_predictions.json")
+ENTRY_INPUT = ENTRY_PREDICTIONS
 STRENGTH = 0.5
 
 
@@ -24,13 +23,8 @@ def tilt_weights(predictions, tickers):
     allocation = {}
     for ticker in tickers:
         row = by_ticker[ticker]
-        ret = row["return_probabilities"]
-        risk = row["risk_probabilities"]
-        for values, labels in ((ret, {"Lower", "Middle", "Higher"}), (risk, {"Low", "Medium", "High"})):
-            p = np.array(list(values.values()), dtype=float)
-            if (set(values) != labels or not np.isfinite(p).all() or (p < 0).any()
-                    or (p > 1).any() or not np.isclose(p.sum(), 1, rtol=0, atol=1e-9)):
-                raise ValueError(f"Invalid class probabilities for {ticker}")
+        ret = class_probabilities(row, "return")
+        risk = class_probabilities(row, "risk")
         return_factor = 1 + STRENGTH * (ret["Higher"] - ret["Lower"])
         risk_factor = 1 + STRENGTH * (risk["Low"] - risk["High"])
         allocation[ticker] = return_factor * risk_factor

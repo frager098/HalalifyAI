@@ -1,0 +1,856 @@
+{
+  "strategy": "equal_weight_at_entry_buy_and_hold",
+  "eligibility_source": "AAOIFI-guided SPUS holdings",
+  "holdings_as_of": "2025-08-31",
+  "filing_accepted_at_et": "2025-10-29T10:52:28-04:00",
+  "stock_list_sha256": "33b8e349d04a47699ca6fc111b974e2b3aa90e9ee5d1ea6d5f14f7b41f134969",
+  "price_input_sha256": "3eff4484f22a4e9b5c921541adbadfe3b37022a0d11c52c4742af3fbd7767df1",
+  "start_session": "2025-10-30",
+  "end_session": "2025-12-31",
+  "closing_valuations": 43,
+  "starting_value_usd": 10000,
+  "benchmark": "SPY",
+  "portfolio_performance": {
+    "ending_value_usd": 10173.54,
+    "return_pct": 1.735439,
+    "max_drawdown_pct": -3.052371
+  },
+  "benchmark_performance": {
+    "ending_value_usd": 10060.37,
+    "return_pct": 0.603682,
+    "max_drawdown_pct": -4.514459
+  },
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.398479,
+      "return_pct": 0.266272
+    },
+    {
+      "ticker": "MSFT",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.123612,
+      "return_pct": -7.843212
+    },
+    {
+      "ticker": "NVDA",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.115665,
+      "return_pct": -8.077664
+    },
+    {
+      "ticker": "AMD",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 2.848397,
+      "return_pct": -15.962957
+    },
+    {
+      "ticker": "AVGO",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.121973,
+      "return_pct": -7.891568
+    },
+    {
+      "ticker": "ORCL",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 2.571668,
+      "return_pct": -24.127358
+    },
+    {
+      "ticker": "ADBE",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.496861,
+      "return_pct": 3.168848
+    },
+    {
+      "ticker": "CRM",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.50426,
+      "return_pct": 3.387166
+    },
+    {
+      "ticker": "CSCO",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.580954,
+      "return_pct": 5.649875
+    },
+    {
+      "ticker": "GOOGL",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.771439,
+      "return_pct": 11.269813
+    },
+    {
+      "ticker": "TSLA",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.463543,
+      "return_pct": 2.185867
+    },
+    {
+      "ticker": "HD",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.09275,
+      "return_pct": -8.753725
+    },
+    {
+      "ticker": "LOW",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.4084,
+      "return_pct": 0.558967
+    },
+    {
+      "ticker": "NKE",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.348455,
+      "return_pct": -1.209613
+    },
+    {
+      "ticker": "JNJ",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.733936,
+      "return_pct": 10.163349
+    },
+    {
+      "ticker": "LLY",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 4.319604,
+      "return_pct": 27.442476
+    },
+    {
+      "ticker": "ABBV",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.393711,
+      "return_pct": 0.1256
+    },
+    {
+      "ticker": "MRK",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 4.170298,
+      "return_pct": 23.037461
+    },
+    {
+      "ticker": "TMO",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.533711,
+      "return_pct": 4.256048
+    },
+    {
+      "ticker": "ABT",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.406069,
+      "return_pct": 0.490196
+    },
+    {
+      "ticker": "DHR",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.613025,
+      "return_pct": 6.596084
+    },
+    {
+      "ticker": "UPS",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.598065,
+      "return_pct": 6.154709
+    },
+    {
+      "ticker": "UNP",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.603914,
+      "return_pct": 6.327283
+    },
+    {
+      "ticker": "XOM",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.58742,
+      "return_pct": 5.84066
+    },
+    {
+      "ticker": "COP",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.633003,
+      "return_pct": 7.185489
+    },
+    {
+      "ticker": "SLB",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.610318,
+      "return_pct": 6.51622
+    },
+    {
+      "ticker": "PG",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.247455,
+      "return_pct": -4.189448
+    },
+    {
+      "ticker": "PEP",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.328983,
+      "return_pct": -1.784077
+    },
+    {
+      "ticker": "LIN",
+      "initial_weight_pct": 3.448276,
+      "ending_weight_pct": 3.374031,
+      "return_pct": -0.455017
+    }
+  ],
+  "prediction_as_of": "2025-10-29",
+  "prediction_horizon_trading_sessions": 20,
+  "prediction_input_sha256": "8b287041949777999796050f52318ca5e5892822928c8bfe63b8718c7afeaf0e",
+  "stock_predictions": [
+    {
+      "ticker": "AAPL",
+      "return_class": "Higher",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3200312864149633,
+        "Middle": 0.3047042865885394,
+        "Higher": 0.3752644269964973
+      },
+      "risk_probabilities": {
+        "Low": 0.19052134954051067,
+        "Medium": 0.4950388837779597,
+        "High": 0.3144397666815296
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.31908158044931706,
+        "Middle": 0.3889905536844698,
+        "Higher": 0.29192786586621317
+      },
+      "risk_probabilities": {
+        "Low": 0.7591522445240255,
+        "Medium": 0.2045655461834907,
+        "High": 0.03628220929248377
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.33939377073669624,
+        "Middle": 0.30970098194328743,
+        "Higher": 0.3509052473200163
+      },
+      "risk_probabilities": {
+        "Low": 0.02659406094100175,
+        "Medium": 0.28000712508014675,
+        "High": 0.6933988139788515
+      }
+    },
+    {
+      "ticker": "AMD",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.4047836587790525,
+        "Middle": 0.14359151410547097,
+        "Higher": 0.45162482711547663
+      },
+      "risk_probabilities": {
+        "Low": 0.00025852858072275477,
+        "Medium": 0.0013531593756590775,
+        "High": 0.9983883120436182
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.35254127442992145,
+        "Middle": 0.2512887340376889,
+        "Higher": 0.3961699915323897
+      },
+      "risk_probabilities": {
+        "Low": 0.010477716004954469,
+        "Medium": 0.06596020167075693,
+        "High": 0.9235620823242885
+      }
+    },
+    {
+      "ticker": "ORCL",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.373557554867401,
+        "Middle": 0.17926892883160347,
+        "Higher": 0.44717351630099544
+      },
+      "risk_probabilities": {
+        "Low": 0.0009003882455123178,
+        "Medium": 0.016689390894416668,
+        "High": 0.9824102208600711
+      }
+    },
+    {
+      "ticker": "ADBE",
+      "return_class": "Lower",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3471850645272215,
+        "Middle": 0.32337155643858884,
+        "Higher": 0.3294433790341897
+      },
+      "risk_probabilities": {
+        "Low": 0.07080779014678991,
+        "Medium": 0.5255304798423752,
+        "High": 0.40366173001083483
+      }
+    },
+    {
+      "ticker": "CRM",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3392926062919001,
+        "Middle": 0.3585059701318103,
+        "Higher": 0.3022014235762896
+      },
+      "risk_probabilities": {
+        "Low": 0.08453036673794438,
+        "Medium": 0.4765212983194488,
+        "High": 0.4389483349426069
+      }
+    },
+    {
+      "ticker": "CSCO",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.32537269389608287,
+        "Middle": 0.3668352054375972,
+        "Higher": 0.3077921006663199
+      },
+      "risk_probabilities": {
+        "Low": 0.39116133335158976,
+        "Medium": 0.3721416336683066,
+        "High": 0.23669703298010364
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "return_class": "Higher",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.31658116224454247,
+        "Middle": 0.28015365327282626,
+        "Higher": 0.4032651844826312
+      },
+      "risk_probabilities": {
+        "Low": 0.07817656840931321,
+        "Medium": 0.49508276061635215,
+        "High": 0.4267406709743346
+      }
+    },
+    {
+      "ticker": "TSLA",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.33737685144763724,
+        "Middle": 0.22209925751142565,
+        "Higher": 0.44052389104093703
+      },
+      "risk_probabilities": {
+        "Low": 0.01126137696163942,
+        "Medium": 0.16438891023962504,
+        "High": 0.8243497127987355
+      }
+    },
+    {
+      "ticker": "HD",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.2969535417792739,
+        "Middle": 0.3570658062623471,
+        "Higher": 0.34598065195837896
+      },
+      "risk_probabilities": {
+        "Low": 0.3545455735405313,
+        "Medium": 0.5003361217694761,
+        "High": 0.14511830468999262
+      }
+    },
+    {
+      "ticker": "LOW",
+      "return_class": "Higher",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.28769113033347565,
+        "Middle": 0.34935510277814397,
+        "Higher": 0.36295376688838044
+      },
+      "risk_probabilities": {
+        "Low": 0.32181925279455553,
+        "Medium": 0.5170349463481738,
+        "High": 0.1611458008572707
+      }
+    },
+    {
+      "ticker": "NKE",
+      "return_class": "Higher",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.3109063845581804,
+        "Middle": 0.31801864292104526,
+        "Higher": 0.3710749725207742
+      },
+      "risk_probabilities": {
+        "Low": 0.0444798875446397,
+        "Medium": 0.2628617480003984,
+        "High": 0.692658364454962
+      }
+    },
+    {
+      "ticker": "JNJ",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.29970650263325055,
+        "Middle": 0.3943301314094317,
+        "Higher": 0.3059633659573178
+      },
+      "risk_probabilities": {
+        "Low": 0.6030097947167175,
+        "Medium": 0.22965709110867435,
+        "High": 0.16733311417460817
+      }
+    },
+    {
+      "ticker": "LLY",
+      "return_class": "Lower",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.35124247893355054,
+        "Middle": 0.2993654954046649,
+        "Higher": 0.3493920256617845
+      },
+      "risk_probabilities": {
+        "Low": 0.024374733652627285,
+        "Medium": 0.4674697050331577,
+        "High": 0.5081555613142151
+      }
+    },
+    {
+      "ticker": "ABBV",
+      "return_class": "Higher",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.2879538671745906,
+        "Middle": 0.3515202571561572,
+        "Higher": 0.36052587566925226
+      },
+      "risk_probabilities": {
+        "Low": 0.31762026638465396,
+        "Medium": 0.45011278381919084,
+        "High": 0.2322669497961552
+      }
+    },
+    {
+      "ticker": "MRK",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3109194302514211,
+        "Middle": 0.3497314880672702,
+        "Higher": 0.3393490816813087
+      },
+      "risk_probabilities": {
+        "Low": 0.22843466706161325,
+        "Medium": 0.502877285915186,
+        "High": 0.2686880470232007
+      }
+    },
+    {
+      "ticker": "TMO",
+      "return_class": "Higher",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.31535768759162075,
+        "Middle": 0.3336462779200192,
+        "Higher": 0.3509960344883601
+      },
+      "risk_probabilities": {
+        "Low": 0.16694816437776627,
+        "Medium": 0.5459004162520925,
+        "High": 0.28715141937014127
+      }
+    },
+    {
+      "ticker": "ABT",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.3105659597531779,
+        "Middle": 0.38167849829365713,
+        "Higher": 0.307755541953165
+      },
+      "risk_probabilities": {
+        "Low": 0.46056945677153116,
+        "Medium": 0.4004550310232796,
+        "High": 0.13897551220518914
+      }
+    },
+    {
+      "ticker": "DHR",
+      "return_class": "Middle",
+      "risk_class": "High",
+      "return_probabilities": {
+        "Lower": 0.314079892454844,
+        "Middle": 0.3506986379504959,
+        "Higher": 0.3352214695946601
+      },
+      "risk_probabilities": {
+        "Low": 0.06722645794587861,
+        "Medium": 0.3583873169501118,
+        "High": 0.5743862251040097
+      }
+    },
+    {
+      "ticker": "UPS",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3004105841299209,
+        "Middle": 0.3670267064123631,
+        "Higher": 0.33256270945771604
+      },
+      "risk_probabilities": {
+        "Low": 0.17829237987886642,
+        "Medium": 0.46965500302798874,
+        "High": 0.3520526170931449
+      }
+    },
+    {
+      "ticker": "UNP",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.3139394202026958,
+        "Middle": 0.362977050310597,
+        "Higher": 0.32308352948670727
+      },
+      "risk_probabilities": {
+        "Low": 0.4678306040453536,
+        "Medium": 0.4134145222542328,
+        "High": 0.11875487370041356
+      }
+    },
+    {
+      "ticker": "XOM",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.3074194106517207,
+        "Middle": 0.39246226461932837,
+        "Higher": 0.300118324728951
+      },
+      "risk_probabilities": {
+        "Low": 0.5937543938234903,
+        "Medium": 0.30814479765211655,
+        "High": 0.09810080852439317
+      }
+    },
+    {
+      "ticker": "COP",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3144795692441687,
+        "Middle": 0.3451524400355868,
+        "Higher": 0.3403679907202445
+      },
+      "risk_probabilities": {
+        "Low": 0.13681769437490424,
+        "Medium": 0.5801652719554631,
+        "High": 0.28301703366963277
+      }
+    },
+    {
+      "ticker": "SLB",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.31865183816602793,
+        "Middle": 0.36320466604255397,
+        "Higher": 0.3181434957914181
+      },
+      "risk_probabilities": {
+        "Low": 0.27251912277896784,
+        "Medium": 0.4697007607415275,
+        "High": 0.25778011647950466
+      }
+    },
+    {
+      "ticker": "PG",
+      "return_class": "Middle",
+      "risk_class": "Low",
+      "return_probabilities": {
+        "Lower": 0.2956209449870295,
+        "Middle": 0.4039160930015367,
+        "Higher": 0.3004629620114338
+      },
+      "risk_probabilities": {
+        "Low": 0.5418706034152639,
+        "Medium": 0.32899348801750494,
+        "High": 0.12913590856723103
+      }
+    },
+    {
+      "ticker": "PEP",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.30521227311598886,
+        "Middle": 0.4044572479995141,
+        "Higher": 0.29033047888449687
+      },
+      "risk_probabilities": {
+        "Low": 0.27175381495412165,
+        "Medium": 0.45617835942340035,
+        "High": 0.27206782562247805
+      }
+    },
+    {
+      "ticker": "LIN",
+      "return_class": "Middle",
+      "risk_class": "Medium",
+      "return_probabilities": {
+        "Lower": 0.3152252677922441,
+        "Middle": 0.3686865845810994,
+        "Higher": 0.3160881476266565
+      },
+      "risk_probabilities": {
+        "Low": 0.41552710980912944,
+        "Medium": 0.44580956126637356,
+        "High": 0.138663328924497
+      }
+    }
+  ],
+  "daily_values": [
+    {
+      "date": "2025-10-30",
+      "portfolio_usd": 10000.0,
+      "spy_usd": 10000.0
+    },
+    {
+      "date": "2025-10-31",
+      "portfolio_usd": 10002.51,
+      "spy_usd": 10032.86
+    },
+    {
+      "date": "2025-11-03",
+      "portfolio_usd": 9963.67,
+      "spy_usd": 10051.6
+    },
+    {
+      "date": "2025-11-04",
+      "portfolio_usd": 9878.68,
+      "spy_usd": 9932.49
+    },
+    {
+      "date": "2025-11-05",
+      "portfolio_usd": 9893.41,
+      "spy_usd": 9966.99
+    },
+    {
+      "date": "2025-11-06",
+      "portfolio_usd": 9788.59,
+      "spy_usd": 9859.93
+    },
+    {
+      "date": "2025-11-07",
+      "portfolio_usd": 9792.1,
+      "spy_usd": 9869.75
+    },
+    {
+      "date": "2025-11-10",
+      "portfolio_usd": 9900.54,
+      "spy_usd": 10023.64
+    },
+    {
+      "date": "2025-11-11",
+      "portfolio_usd": 10010.8,
+      "spy_usd": 10046.69
+    },
+    {
+      "date": "2025-11-12",
+      "portfolio_usd": 10050.78,
+      "spy_usd": 10052.19
+    },
+    {
+      "date": "2025-11-13",
+      "portfolio_usd": 9976.83,
+      "spy_usd": 9885.51
+    },
+    {
+      "date": "2025-11-14",
+      "portfolio_usd": 10001.31,
+      "spy_usd": 9883.87
+    },
+    {
+      "date": "2025-11-17",
+      "portfolio_usd": 9924.96,
+      "spy_usd": 9791.69
+    },
+    {
+      "date": "2025-11-18",
+      "portfolio_usd": 9887.36,
+      "spy_usd": 9709.46
+    },
+    {
+      "date": "2025-11-19",
+      "portfolio_usd": 9887.5,
+      "spy_usd": 9747.08
+    },
+    {
+      "date": "2025-11-20",
+      "portfolio_usd": 9744.0,
+      "spy_usd": 9598.39
+    },
+    {
+      "date": "2025-11-21",
+      "portfolio_usd": 9870.92,
+      "spy_usd": 9694.14
+    },
+    {
+      "date": "2025-11-24",
+      "portfolio_usd": 9931.32,
+      "spy_usd": 9836.74
+    },
+    {
+      "date": "2025-11-25",
+      "portfolio_usd": 10040.37,
+      "spy_usd": 9929.22
+    },
+    {
+      "date": "2025-11-26",
+      "portfolio_usd": 10081.18,
+      "spy_usd": 9997.77
+    },
+    {
+      "date": "2025-11-28",
+      "portfolio_usd": 10110.0,
+      "spy_usd": 10052.34
+    },
+    {
+      "date": "2025-12-01",
+      "portfolio_usd": 10080.71,
+      "spy_usd": 10006.54
+    },
+    {
+      "date": "2025-12-02",
+      "portfolio_usd": 10051.82,
+      "spy_usd": 10024.98
+    },
+    {
+      "date": "2025-12-03",
+      "portfolio_usd": 10150.59,
+      "spy_usd": 10059.77
+    },
+    {
+      "date": "2025-12-04",
+      "portfolio_usd": 10137.31,
+      "spy_usd": 10067.06
+    },
+    {
+      "date": "2025-12-05",
+      "portfolio_usd": 10177.99,
+      "spy_usd": 10086.24
+    },
+    {
+      "date": "2025-12-08",
+      "portfolio_usd": 10107.88,
+      "spy_usd": 10055.91
+    },
+    {
+      "date": "2025-12-09",
+      "portfolio_usd": 10108.75,
+      "spy_usd": 10047.28
+    },
+    {
+      "date": "2025-12-10",
+      "portfolio_usd": 10254.62,
+      "spy_usd": 10113.9
+    },
+    {
+      "date": "2025-12-11",
+      "portfolio_usd": 10261.41,
+      "spy_usd": 10137.39
+    },
+    {
+      "date": "2025-12-12",
+      "portfolio_usd": 10201.51,
+      "spy_usd": 10028.4
+    },
+    {
+      "date": "2025-12-15",
+      "portfolio_usd": 10200.39,
+      "spy_usd": 10013.23
+    },
+    {
+      "date": "2025-12-16",
+      "portfolio_usd": 10125.8,
+      "spy_usd": 9985.87
+    },
+    {
+      "date": "2025-12-17",
+      "portfolio_usd": 10075.72,
+      "spy_usd": 9875.99
+    },
+    {
+      "date": "2025-12-18",
+      "portfolio_usd": 10097.62,
+      "spy_usd": 9950.63
+    },
+    {
+      "date": "2025-12-19",
+      "portfolio_usd": 10121.88,
+      "spy_usd": 10040.74
+    },
+    {
+      "date": "2025-12-22",
+      "portfolio_usd": 10178.77,
+      "spy_usd": 10103.34
+    },
+    {
+      "date": "2025-12-23",
+      "portfolio_usd": 10184.77,
+      "spy_usd": 10149.58
+    },
+    {
+      "date": "2025-12-24",
+      "portfolio_usd": 10224.69,
+      "spy_usd": 10185.27
+    },
+    {
+      "date": "2025-12-26",
+      "portfolio_usd": 10228.52,
+      "spy_usd": 10184.23
+    },
+    {
+      "date": "2025-12-29",
+      "portfolio_usd": 10217.2,
+      "spy_usd": 10147.95
+    },
+    {
+      "date": "2025-12-30",
+      "portfolio_usd": 10218.11,
+      "spy_usd": 10135.46
+    },
+    {
+      "date": "2025-12-31",
+      "portfolio_usd": 10173.54,
+      "spy_usd": 10060.37
+    }
+  ]
+}

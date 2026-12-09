@@ -42,8 +42,11 @@ number of holdings and closing valuations when it succeeds. Open `results.md`
 for the summary and individual holdings, or `results.json` for daily values.
 Use a new output directory for each rerun.
 
-See the [published demo results](../reports/portfolio_demo_spus/results.md)
-for the verified run using the registered price snapshot.
+The [default demo report](../reports/portfolio_demo_spus_default/results.md) gives all 29 stocks
+equal starting weights and shows their Phase 9 return and risk classes in a separate table.
+The [JSON report](../reports/portfolio_demo_spus_default/results.json) exposes the display data in
+the `stock_predictions` array, with weights and realized outcomes in `holdings`.
+The [original equal-weight run](../reports/portfolio_demo_spus/results.md) is retained for comparison.
 
 The [prediction-weighted comparison](../reports/portfolio_demo_spus_phase9/results.md) uses the same dates and benchmarks.
 

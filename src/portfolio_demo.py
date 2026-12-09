@@ -3,6 +3,7 @@
 import argparse
 from datetime import date, datetime
 import json
+from math import isclose, isfinite
 from pathlib import Path
 
 import exchange_calendars as xc
@@ -14,6 +15,8 @@ from .data.reconciliation import save_json, sha256
 STARTING_VALUE = 10_000
 BENCHMARK = "SPY"
 DEMO_CONFIG = Path("configs/portfolio_demo_spus_20250831.json")
+ENTRY_PREDICTIONS = Path("reports/portfolio_demo_spus_phase9/entry_predictions.json")
+PREDICTION_CLASSES = {"return": ("Lower", "Middle", "Higher"), "risk": ("Low", "Medium", "High")}
 
 
 def build_paths(prices, tickers, sessions):
@@ -49,6 +52,40 @@ def performance(values):
     }
 
 
+def class_probabilities(row, task):
+    labels = PREDICTION_CLASSES[task]
+    probabilities = row[f"{task}_probabilities"]
+    values = probabilities.values()
+    if (set(probabilities) != set(labels) or not all(isfinite(p) and 0 <= p <= 1 for p in values)
+            or not isclose(sum(values), 1.0, rel_tol=0, abs_tol=1e-9)):
+        raise ValueError(f'Invalid class probabilities for {row["ticker"]}')
+    return {label: probabilities[label] for label in labels}
+
+
+def display_predictions(source, tickers, expected_session, price_hash):
+    """Present the frozen entry forecasts independently of the portfolio allocation."""
+    if (source["session_date"] != expected_session or source["decision_time"] != "after_close"
+            or source["horizon_trading_sessions"] != 20
+            or source["evidence_status"] != "development_only"
+            or source["audited_price_sha256"] != price_hash):
+        raise ValueError("Expected the prior-session Phase 9 predictions for this demo")
+    rows = {row["ticker"]: row for row in source["predictions"]}
+    if len(rows) != len(source["predictions"]) or set(rows) != set(tickers):
+        raise ValueError("Expected one prediction for every demo stock")
+    result = []
+    for ticker in tickers:
+        ret = class_probabilities(rows[ticker], "return")
+        risk = class_probabilities(rows[ticker], "risk")
+        result.append({
+            "ticker": ticker,
+            "return_class": max(ret, key=ret.__getitem__),
+            "risk_class": max(risk, key=risk.__getitem__),
+            "return_probabilities": ret,
+            "risk_probabilities": risk,
+        })
+    return result
+
+
 def run(repo, prices_path, out):
     list_path = repo / DEMO_CONFIG
     holdings = json.loads(list_path.read_text(encoding="utf-8"))
@@ -75,6 +112,11 @@ def run(repo, prices_path, out):
     prices = pd.read_csv(prices_path)
     stocks, portfolio, benchmark = build_paths(prices, tickers, sessions)
 
+    prediction_path = repo / ENTRY_PREDICTIONS
+    source = json.loads(prediction_path.read_text(encoding="utf-8"))
+    signal = calendar.previous_session(sessions[0]).date().isoformat()
+    predictions = display_predictions(source, tickers, signal, input_hash)
+
     allocated = STARTING_VALUE / len(tickers)
     last = stocks.iloc[-1]
     report = {
@@ -100,6 +142,10 @@ def run(repo, prices_path, out):
             }
             for ticker in tickers
         ],
+        "prediction_as_of": signal,
+        "prediction_horizon_trading_sessions": source["horizon_trading_sessions"],
+        "prediction_input_sha256": sha256(prediction_path),
+        "stock_predictions": predictions,
         "daily_values": [
             {
                 "date": session.date().isoformat(),
@@ -135,7 +181,7 @@ def render_report(report):
         "The simulation uses adjusted closes and assumes fractional allocations. Trading costs,",
         "taxes and purification are outside its scope. All holdings start at the same weight",
         "and drift with their returns. This is a single historical window using the",
-        "29-stock SPUS demo list and an equal-weight rule. The ML predictions were outside this run.",
+        "29-stock SPUS demo list and an equal-weight rule.",
         "SPY serves only as a broad-market comparison.",
         "",
         "## Holdings",
@@ -147,7 +193,21 @@ def render_report(report):
             for row in report["holdings"]
         ],
         "",
-        "See [results.json](results.json) for all daily closing values and input hashes.",
+        "## Return and risk predictions",
+        "",
+        f'Phase 9 predictions as of **{report["prediction_as_of"]}** cover the next '
+        f'{report["prediction_horizon_trading_sessions"]} trading sessions.',
+        "The demo shows the most likely class for each forecast. Allocation follows the equal-weight rule.",
+        "These forecasts are for research. The return class describes expected performance relative to peers.",
+        "",
+        "| Ticker | Return prediction | Risk prediction |",
+        "| --- | --- | --- |",
+        *[
+            f'| {row["ticker"]} | {row["return_class"]} | {row["risk_class"]} |'
+            for row in report["stock_predictions"]
+        ],
+        "",
+        "See [results.json](results.json) for daily closing values, class probabilities and input hashes.",
         "",
     ]
     return "\n".join(lines)
