@@ -22,3 +22,25 @@ The comparison matched exact ticker symbols in the [SEC Form N-PORT XML](https:/
 | Complete research pass | 0 | 0 | 0 |
 
 The [original research screen](../reports/screening/ftse_yasaar_2025_v10/results.csv) continues to use its own FTSE Yasaar rules. Presence or absence in this SPUS snapshot describes what the fund reported holding. The demo list supplies a historical stock universe. A multi-date backtest needs a separate snapshot available at each rebalance date.
+
+## Run the demo
+
+From the repository root, install the existing portfolio demo dependencies with
+`python -m pip install -r requirements-cleaning.txt`. Place the team's audited
+price file at `data/interim/prices/price_repair_20261020/audited_prices.csv`
+or pass its location with `--prices PATH`.
+
+```bash
+python -m src.portfolio_demo --out reports/generated/spus_demo
+```
+
+The command reads the 29-stock list and verifies prices for every session and
+every stock, including SPY as a benchmark. It starts at the first market close
+after the filing day and uses the 31 December 2025 cutoff. The demo splits
+$10,000 evenly and holds the stocks through the window. The command prints the
+number of holdings and closing valuations when it succeeds. Open `results.md`
+for the summary and individual holdings, or `results.json` for daily values.
+Use a new output directory for each rerun.
+
+See the [published demo results](../reports/portfolio_demo_spus/results.md)
+for the verified run using the registered price snapshot.
