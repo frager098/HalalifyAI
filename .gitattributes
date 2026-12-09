@@ -16,3 +16,4 @@ reports/validation/screening_source_repair_20261024/*.json -text whitespace=blan
 reports/screening/ftse_yasaar_2025_v8/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/screening/ftse_yasaar_2025_v9/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/screening/ftse_yasaar_2025_v10/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/portfolio_demo_spus_phase9/entry_predictions.json -text

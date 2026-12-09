@@ -44,3 +44,5 @@ Use a new output directory for each rerun.
 
 See the [published demo results](../reports/portfolio_demo_spus/results.md)
 for the verified run using the registered price snapshot.
+
+The [prediction-weighted comparison](../reports/portfolio_demo_spus_phase9/results.md) uses the same dates and benchmarks.

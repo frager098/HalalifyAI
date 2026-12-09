@@ -1,0 +1,466 @@
+{
+  "prediction_input_sha256": "8b287041949777999796050f52318ca5e5892822928c8bfe63b8718c7afeaf0e",
+  "baseline_sha256": "94d784106fc55aca99f77d37990494a8f496e7050f7a76bb91633a9923433ca4",
+  "price_input_sha256": "3eff4484f22a4e9b5c921541adbadfe3b37022a0d11c52c4742af3fbd7767df1",
+  "stock_list_sha256": "33b8e349d04a47699ca6fc111b974e2b3aa90e9ee5d1ea6d5f14f7b41f134969",
+  "predictions_as_of": "2025-10-29",
+  "prediction_horizon_trading_sessions": 20,
+  "start_session": "2025-10-30",
+  "end_session": "2025-12-31",
+  "starting_value_usd": 10000,
+  "closing_valuations": 43,
+  "weight_method": "normalize((1 + 0.5*(P(Higher)-P(Lower))) * (1 + 0.5*(P(Low)-P(High))))",
+  "performance": {
+    "prediction_weighted": {
+      "ending_value_usd": 10233.14,
+      "return_pct": 2.33137,
+      "max_drawdown_pct": -2.566689
+    },
+    "equal_weight": {
+      "ending_value_usd": 10173.54,
+      "return_pct": 1.735439,
+      "max_drawdown_pct": -3.052371
+    },
+    "spy": {
+      "ending_value_usd": 10060.37,
+      "return_pct": 0.603682,
+      "max_drawdown_pct": -4.514459
+    }
+  },
+  "holdings": [
+    {
+      "ticker": "AAPL",
+      "initial_weight_pct": 3.534762,
+      "ending_weight_pct": 3.463429,
+      "period_return_pct": 0.266272
+    },
+    {
+      "ticker": "MSFT",
+      "initial_weight_pct": 4.924561,
+      "ending_weight_pct": 4.434923,
+      "period_return_pct": -7.843212
+    },
+    {
+      "ticker": "NVDA",
+      "initial_weight_pct": 2.458463,
+      "ending_weight_pct": 2.208391,
+      "period_return_pct": -8.077664
+    },
+    {
+      "ticker": "AMD",
+      "initial_weight_pct": 1.879936,
+      "ending_weight_pct": 1.543849,
+      "period_return_pct": -15.962957
+    },
+    {
+      "ticker": "AVGO",
+      "initial_weight_pct": 2.036316,
+      "ending_weight_pct": 1.832887,
+      "period_return_pct": -7.891568
+    },
+    {
+      "ticker": "ORCL",
+      "initial_weight_pct": 1.936121,
+      "ending_weight_pct": 1.435519,
+      "period_return_pct": -24.127358
+    },
+    {
+      "ticker": "ADBE",
+      "initial_weight_pct": 3.029572,
+      "ending_weight_pct": 3.054366,
+      "period_return_pct": 3.168848
+    },
+    {
+      "ticker": "CRM",
+      "initial_weight_pct": 2.961195,
+      "ending_weight_pct": 2.991747,
+      "period_return_pct": 3.387166
+    },
+    {
+      "ticker": "CSCO",
+      "initial_weight_pct": 3.915455,
+      "ending_weight_pct": 4.042429,
+      "period_return_pct": 5.649875
+    },
+    {
+      "ticker": "GOOGL",
+      "initial_weight_pct": 3.159118,
+      "ending_weight_pct": 3.43506,
+      "period_return_pct": 11.269813
+    },
+    {
+      "ticker": "TSLA",
+      "initial_weight_pct": 2.288418,
+      "ending_weight_pct": 2.285164,
+      "period_return_pct": 2.185867
+    },
+    {
+      "ticker": "HD",
+      "initial_weight_pct": 4.150255,
+      "ending_weight_pct": 3.700677,
+      "period_return_pct": -8.753725
+    },
+    {
+      "ticker": "LOW",
+      "initial_weight_pct": 4.110641,
+      "ending_weight_pct": 4.039444,
+      "period_return_pct": 0.558967
+    },
+    {
+      "ticker": "NKE",
+      "initial_weight_pct": 2.55311,
+      "ending_weight_pct": 2.464764,
+      "period_return_pct": -1.209613
+    },
+    {
+      "ticker": "JNJ",
+      "initial_weight_pct": 4.479748,
+      "ending_weight_pct": 4.822607,
+      "period_return_pct": 10.163349
+    },
+    {
+      "ticker": "LLY",
+      "initial_weight_pct": 2.777393,
+      "ending_weight_pct": 3.458938,
+      "period_return_pct": 27.442476
+    },
+    {
+      "ticker": "ABBV",
+      "initial_weight_pct": 3.962202,
+      "ending_weight_pct": 3.876796,
+      "period_return_pct": 0.1256
+    },
+    {
+      "ticker": "MRK",
+      "initial_weight_pct": 3.644242,
+      "ending_weight_pct": 4.381631,
+      "period_return_pct": 23.037461
+    },
+    {
+      "ticker": "TMO",
+      "initial_weight_pct": 3.507994,
+      "ending_weight_pct": 3.573974,
+      "period_return_pct": 4.256048
+    },
+    {
+      "ticker": "ABT",
+      "initial_weight_pct": 4.250626,
+      "ending_weight_pct": 4.174148,
+      "period_return_pct": 0.490196
+    },
+    {
+      "ticker": "DHR",
+      "initial_weight_pct": 2.766034,
+      "ending_weight_pct": 2.881309,
+      "period_return_pct": 6.596084
+    },
+    {
+      "ticker": "UPS",
+      "initial_weight_pct": 3.402212,
+      "ending_weight_pct": 3.529327,
+      "period_return_pct": 6.154709
+    },
+    {
+      "ticker": "UNP",
+      "initial_weight_pct": 4.326687,
+      "ending_weight_pct": 4.495639,
+      "period_return_pct": 6.327283
+    },
+    {
+      "ticker": "XOM",
+      "initial_weight_pct": 4.55904,
+      "ending_weight_pct": 4.715384,
+      "period_return_pct": 5.84066
+    },
+    {
+      "ticker": "COP",
+      "initial_weight_pct": 3.442912,
+      "ending_weight_pct": 3.606228,
+      "period_return_pct": 7.185489
+    },
+    {
+      "ticker": "SLB",
+      "initial_weight_pct": 3.693055,
+      "ending_weight_pct": 3.844083,
+      "period_return_pct": 6.51622
+    },
+    {
+      "ticker": "PG",
+      "initial_weight_pct": 4.434423,
+      "ending_weight_pct": 4.15185,
+      "period_return_pct": -4.189448
+    },
+    {
+      "ticker": "PEP",
+      "initial_weight_pct": 3.639113,
+      "ending_weight_pct": 3.492759,
+      "period_return_pct": -1.784077
+    },
+    {
+      "ticker": "LIN",
+      "initial_weight_pct": 4.176397,
+      "ending_weight_pct": 4.062677,
+      "period_return_pct": -0.455017
+    }
+  ],
+  "daily_values": [
+    {
+      "date": "2025-10-30",
+      "prediction_weighted_usd": 10000.0,
+      "equal_weight_usd": 10000.0,
+      "spy_usd": 10000.0
+    },
+    {
+      "date": "2025-10-31",
+      "prediction_weighted_usd": 9987.64,
+      "equal_weight_usd": 10002.51,
+      "spy_usd": 10032.86
+    },
+    {
+      "date": "2025-11-03",
+      "prediction_weighted_usd": 9940.04,
+      "equal_weight_usd": 9963.67,
+      "spy_usd": 10051.6
+    },
+    {
+      "date": "2025-11-04",
+      "prediction_weighted_usd": 9887.52,
+      "equal_weight_usd": 9878.68,
+      "spy_usd": 9932.49
+    },
+    {
+      "date": "2025-11-05",
+      "prediction_weighted_usd": 9880.75,
+      "equal_weight_usd": 9893.41,
+      "spy_usd": 9966.99
+    },
+    {
+      "date": "2025-11-06",
+      "prediction_weighted_usd": 9800.43,
+      "equal_weight_usd": 9788.59,
+      "spy_usd": 9859.93
+    },
+    {
+      "date": "2025-11-07",
+      "prediction_weighted_usd": 9826.1,
+      "equal_weight_usd": 9792.1,
+      "spy_usd": 9869.75
+    },
+    {
+      "date": "2025-11-10",
+      "prediction_weighted_usd": 9914.38,
+      "equal_weight_usd": 9900.54,
+      "spy_usd": 10023.64
+    },
+    {
+      "date": "2025-11-11",
+      "prediction_weighted_usd": 10044.31,
+      "equal_weight_usd": 10010.8,
+      "spy_usd": 10046.69
+    },
+    {
+      "date": "2025-11-12",
+      "prediction_weighted_usd": 10073.67,
+      "equal_weight_usd": 10050.78,
+      "spy_usd": 10052.19
+    },
+    {
+      "date": "2025-11-13",
+      "prediction_weighted_usd": 10026.73,
+      "equal_weight_usd": 9976.83,
+      "spy_usd": 9885.51
+    },
+    {
+      "date": "2025-11-14",
+      "prediction_weighted_usd": 10050.86,
+      "equal_weight_usd": 10001.31,
+      "spy_usd": 9883.87
+    },
+    {
+      "date": "2025-11-17",
+      "prediction_weighted_usd": 9978.2,
+      "equal_weight_usd": 9924.96,
+      "spy_usd": 9791.69
+    },
+    {
+      "date": "2025-11-18",
+      "prediction_weighted_usd": 9944.32,
+      "equal_weight_usd": 9887.36,
+      "spy_usd": 9709.46
+    },
+    {
+      "date": "2025-11-19",
+      "prediction_weighted_usd": 9934.55,
+      "equal_weight_usd": 9887.5,
+      "spy_usd": 9747.08
+    },
+    {
+      "date": "2025-11-20",
+      "prediction_weighted_usd": 9815.11,
+      "equal_weight_usd": 9744.0,
+      "spy_usd": 9598.39
+    },
+    {
+      "date": "2025-11-21",
+      "prediction_weighted_usd": 9960.2,
+      "equal_weight_usd": 9870.92,
+      "spy_usd": 9694.14
+    },
+    {
+      "date": "2025-11-24",
+      "prediction_weighted_usd": 9981.08,
+      "equal_weight_usd": 9931.32,
+      "spy_usd": 9836.74
+    },
+    {
+      "date": "2025-11-25",
+      "prediction_weighted_usd": 10099.24,
+      "equal_weight_usd": 10040.37,
+      "spy_usd": 9929.22
+    },
+    {
+      "date": "2025-11-26",
+      "prediction_weighted_usd": 10128.99,
+      "equal_weight_usd": 10081.18,
+      "spy_usd": 9997.77
+    },
+    {
+      "date": "2025-11-28",
+      "prediction_weighted_usd": 10163.07,
+      "equal_weight_usd": 10110.0,
+      "spy_usd": 10052.34
+    },
+    {
+      "date": "2025-12-01",
+      "prediction_weighted_usd": 10134.63,
+      "equal_weight_usd": 10080.71,
+      "spy_usd": 10006.54
+    },
+    {
+      "date": "2025-12-02",
+      "prediction_weighted_usd": 10106.64,
+      "equal_weight_usd": 10051.82,
+      "spy_usd": 10024.98
+    },
+    {
+      "date": "2025-12-03",
+      "prediction_weighted_usd": 10199.38,
+      "equal_weight_usd": 10150.59,
+      "spy_usd": 10059.77
+    },
+    {
+      "date": "2025-12-04",
+      "prediction_weighted_usd": 10175.65,
+      "equal_weight_usd": 10137.31,
+      "spy_usd": 10067.06
+    },
+    {
+      "date": "2025-12-05",
+      "prediction_weighted_usd": 10203.42,
+      "equal_weight_usd": 10177.99,
+      "spy_usd": 10086.24
+    },
+    {
+      "date": "2025-12-08",
+      "prediction_weighted_usd": 10126.91,
+      "equal_weight_usd": 10107.88,
+      "spy_usd": 10055.91
+    },
+    {
+      "date": "2025-12-09",
+      "prediction_weighted_usd": 10123.1,
+      "equal_weight_usd": 10108.75,
+      "spy_usd": 10047.28
+    },
+    {
+      "date": "2025-12-10",
+      "prediction_weighted_usd": 10266.26,
+      "equal_weight_usd": 10254.62,
+      "spy_usd": 10113.9
+    },
+    {
+      "date": "2025-12-11",
+      "prediction_weighted_usd": 10295.75,
+      "equal_weight_usd": 10261.41,
+      "spy_usd": 10137.39
+    },
+    {
+      "date": "2025-12-12",
+      "prediction_weighted_usd": 10269.41,
+      "equal_weight_usd": 10201.51,
+      "spy_usd": 10028.4
+    },
+    {
+      "date": "2025-12-15",
+      "prediction_weighted_usd": 10278.27,
+      "equal_weight_usd": 10200.39,
+      "spy_usd": 10013.23
+    },
+    {
+      "date": "2025-12-16",
+      "prediction_weighted_usd": 10187.52,
+      "equal_weight_usd": 10125.8,
+      "spy_usd": 9985.87
+    },
+    {
+      "date": "2025-12-17",
+      "prediction_weighted_usd": 10174.24,
+      "equal_weight_usd": 10075.72,
+      "spy_usd": 9875.99
+    },
+    {
+      "date": "2025-12-18",
+      "prediction_weighted_usd": 10179.77,
+      "equal_weight_usd": 10097.62,
+      "spy_usd": 9950.63
+    },
+    {
+      "date": "2025-12-19",
+      "prediction_weighted_usd": 10187.56,
+      "equal_weight_usd": 10121.88,
+      "spy_usd": 10040.74
+    },
+    {
+      "date": "2025-12-22",
+      "prediction_weighted_usd": 10237.59,
+      "equal_weight_usd": 10178.77,
+      "spy_usd": 10103.34
+    },
+    {
+      "date": "2025-12-23",
+      "prediction_weighted_usd": 10240.79,
+      "equal_weight_usd": 10184.77,
+      "spy_usd": 10149.58
+    },
+    {
+      "date": "2025-12-24",
+      "prediction_weighted_usd": 10278.37,
+      "equal_weight_usd": 10224.69,
+      "spy_usd": 10185.27
+    },
+    {
+      "date": "2025-12-26",
+      "prediction_weighted_usd": 10281.86,
+      "equal_weight_usd": 10228.52,
+      "spy_usd": 10184.23
+    },
+    {
+      "date": "2025-12-29",
+      "prediction_weighted_usd": 10278.6,
+      "equal_weight_usd": 10217.2,
+      "spy_usd": 10147.95
+    },
+    {
+      "date": "2025-12-30",
+      "prediction_weighted_usd": 10279.89,
+      "equal_weight_usd": 10218.11,
+      "spy_usd": 10135.46
+    },
+    {
+      "date": "2025-12-31",
+      "prediction_weighted_usd": 10233.14,
+      "equal_weight_usd": 10173.54,
+      "spy_usd": 10060.37
+    }
+  ]
+}
