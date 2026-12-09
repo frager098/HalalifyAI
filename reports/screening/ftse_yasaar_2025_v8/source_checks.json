@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "downloads": [
+    {
+      "ticker": "AAPL",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+      "status": "downloaded",
+      "sha256": "4e5beeaa6cb6a40d61ae7151e35f8887ef5a01365536a89f1742515d33220147"
+    },
+    {
+      "ticker": "MSFT",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "status": "downloaded",
+      "sha256": "8babf7758aa5d9c7343f02cc07ca3b8b412600e85f536a6d2324a56293f93807"
+    },
+    {
+      "ticker": "HD",
+      "url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm",
+      "status": "downloaded",
+      "sha256": "1427fe14ec5e769233b349cb751869b9f9355f8e13a9972490903e89cd439c76"
+    },
+    {
+      "ticker": "SBUX",
+      "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+      "status": "downloaded",
+      "sha256": "fa9414a76056a1732aaf2735154c6c8e57c7cef781725b83dc7f69ea08580944"
+    },
+    {
+      "ticker": "CAT",
+      "url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+      "status": "downloaded",
+      "sha256": "c26f9491be9669acf1a22f77083ab2baea5249f5777ad777352f08b17c89e9c5"
+    },
+    {
+      "ticker": "DE",
+      "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm",
+      "status": "downloaded",
+      "sha256": "eaea2d5d92a5ae0e263e3f07d0361c0a9c85963b1858d06c1fed5c62826789ea"
+    },
+    {
+      "ticker": "UPS",
+      "url": "https://www.sec.gov/Archives/edgar/data/1090727/000109072725000019/ups-20241231.htm",
+      "status": "downloaded",
+      "sha256": "3e264a165486f6ecaba11a97077b7d43b9f5d9cd6f37099cd5541ef4f36f819f"
+    },
+    {
+      "ticker": "XOM",
+      "url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm",
+      "status": "downloaded",
+      "sha256": "0372881e7bf11c5bbc0f69828a52e220f911e1f610369acbe070aa2e47a1c484"
+    },
+    {
+      "ticker": "JPM",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm",
+      "status": "downloaded",
+      "sha256": "c7aeb1d8cde74faffa1db890805e215f91a766beeaae391e77b4e9cffcc55077"
+    },
+    {
+      "ticker": "BAC",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085825000139/bac-20241231.htm",
+      "status": "downloaded",
+      "sha256": "fb0ecca54528bfb368f9d09d8d9fe42b8fc5f300a788f251afa1e924ead8b31f"
+    },
+    {
+      "ticker": "GS",
+      "url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm",
+      "status": "downloaded",
+      "sha256": "b6cfd1dee00a3722d71688ce666cc9b821ad221ef916d3ab23067d3c201cf306"
+    },
+    {
+      "ticker": "MS",
+      "url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000304/ms-20241231.htm",
+      "status": "downloaded",
+      "sha256": "85d9f7bca928de158e63d99dd1ad9564167d05111b5b06a3548fd7730ec006f4"
+    },
+    {
+      "ticker": "V",
+      "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+      "status": "downloaded",
+      "sha256": "2e1ccd290451756385ebced5437e19980b6248754197562cb6d3412567778fbc"
+    },
+    {
+      "ticker": "MA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm",
+      "status": "downloaded",
+      "sha256": "8d3a0e88451b5bcaa96cc9d11a4892890524d9425fb31a179be10ea2df0a630c"
+    },
+    {
+      "ticker": "PEP",
+      "url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+      "status": "downloaded",
+      "sha256": "d7367b4c0efbcd7eb55605ce73ca324c04dbd61d4ecf9e6f4a290d9250ec9870"
+    },
+    {
+      "ticker": "NEE",
+      "url": "https://www.sec.gov/Archives/edgar/data/753308/000075330825000011/nee-20241231.htm",
+      "status": "downloaded",
+      "sha256": "f97efb192ff9df1fa24c735279a304330aba26b17bbfc0fa4e9a3a4ae75b7548"
+    }
+  ],
+  "confirmed_tickers": [
+    "DE",
+    "GS",
+    "MS"
+  ]
+}

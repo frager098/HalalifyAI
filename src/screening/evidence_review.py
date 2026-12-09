@@ -21,6 +21,7 @@ def select_annual_revenue(check, annual):
     the earlier observation so the choice and its effect remain auditable.
     """
     choices = []
+    net_revenues = []
     for f in annual['facts']:
         if (f.get('dimensions') or not f.get('period_start')
                 or f['period_end'] != annual['report_date'] or f.get('unit') != 'USD'):
@@ -31,6 +32,13 @@ def select_annual_revenue(check, annual):
         label = re.sub(r'\s+', ' ', f.get('row_label') or '').strip().casefold()
         if f.get('namespace') == 'us-gaap' and label in {'total revenue', 'total revenues'}:
             choices.append(f)
+        elif (f.get('namespace') == 'us-gaap'
+              and f.get('concept') == 'RevenuesNetOfInterestExpense'
+              and label in {'net revenues', 'total net revenues'}):
+            net_revenues.append(f)
+    net_only = not choices and not check.get('revenue_candidate')
+    if net_only:
+        choices = net_revenues
     unique = {(f['period_start'], f['period_end'], f['value']) for f in choices}
     result = deepcopy(check)
     if len(unique) == 1:
@@ -45,7 +53,14 @@ def select_annual_revenue(check, annual):
             accession_number=annual['accession_number'], filing_date=annual['filing_date'],
             available_from_session=annual['available_from_session'],
             source_kind='original_reported_consolidated_total_candidate')
-        result['revenue_selection_basis'] = 'Original annual consolidated row explicitly labelled Total revenue or Total revenues'
+        if net_only:
+            result['revenue_candidate']['source_kind'] = 'original_reported_revenue_net_of_interest_expense_candidate'
+            result['revenue_selection_basis'] = (
+                'Reported consolidated net revenue after interest expense. Research observation only. '
+                'Its suitability as a screening denominator requires separate review.'
+            )
+        else:
+            result['revenue_selection_basis'] = 'Original annual consolidated row explicitly labelled Total revenue or Total revenues'
         result['revenue_amount_changed'] = bool(old and Decimal(old['value_decimal']) != Decimal(chosen['value']))
     elif len(unique) > 1:
         result['revenue_selection_issue'] = 'Conflicting consolidated annual totals require review'

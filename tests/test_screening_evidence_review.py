@@ -143,6 +143,23 @@ def test_total_revenue_selection_repairs_sales_candidate_without_implying_cleara
     assert select_annual_revenue(check, annual) == check
 
 
+
+def test_net_revenue_is_a_fallback_observation_only():
+    fact = dict(namespace='us-gaap', concept='RevenuesNetOfInterestExpense',
+                row_label='Total net revenues', value='53512', dimensions=[], unit='USD',
+                period_start='2024-01-01', period_end='2024-12-31')
+    annual = dict(report_date='2024-12-31', source_url='test', source_sha256='f'*64,
+                  accession_number='TEST', filing_date='2025-02-01',
+                  available_from_session='2025-02-03', facts=[fact, dict(fact)])
+    check = dict(status='needs_review', revenue_candidate=None)
+    result = select_annual_revenue(check, annual)
+    assert result['revenue_candidate']['source_kind'] == 'original_reported_revenue_net_of_interest_expense_candidate'
+    assert result['revenue_candidate']['value_decimal'] == '53512'
+    assert result['status'] == 'needs_review'
+    annual['facts'].append(dict(fact, value='111'))
+    assert select_annual_revenue(check, annual)['revenue_candidate'] is None
+
+
 def test_ownership_interest_is_not_earned_interest_and_recovery_preserves_completed_review():
     annual = dict(report_date='2024-12-31',facts=[dict(concept='NetIncomeLossAttributableToNoncontrollingInterest',value='10',period_start='2024-01-01',period_end='2024-12-31',dimensions=[])])
     assert income_inventory(annual) == []

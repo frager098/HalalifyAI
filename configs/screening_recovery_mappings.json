@@ -262,6 +262,36 @@
       "period_end": "2024-12-31",
       "classification": "reported_combined_interest_candidate",
       "interpretation": "Combined investment and interest amount. Not a separate pure-interest value and not complete prohibited income."
+    },
+    {
+      "ticker": "DE",
+      "cik": "0000315189",
+      "accession_number": "0001104659-25-122321",
+      "source_sha256": "50b1919ec79a6febd1a6c4f22aa489d67a967c0133c7df9799e63033784b930e",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm",
+      "row_ordinal": 2172,
+      "expected_cells": [
+        "Interest income \u2013 excluding FS",
+        "\u200b",
+        "\u200b",
+        "420",
+        "\u200b",
+        "\u200b",
+        "492",
+        "\u200b",
+        "\u200b",
+        "559",
+        "\u200b"
+      ],
+      "reported_label": "Interest income \u2013 excluding FS",
+      "reported_display": "420",
+      "value_decimal": "420000000",
+      "unit": "USD",
+      "display_scale": "millions",
+      "period_start": "2024-10-28",
+      "period_end": "2025-11-02",
+      "classification": "reported_gross_interest_candidate",
+      "interpretation": "Fiscal 2025 segment profit reconciliation. Interest income is reported separately from interest expense and excludes Financial Services. This is a component only."
     }
   ],
   "manual_financial_disclosures": [
