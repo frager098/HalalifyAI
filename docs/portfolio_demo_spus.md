@@ -46,3 +46,5 @@ See the [published demo results](../reports/portfolio_demo_spus/results.md)
 for the verified run using the registered price snapshot.
 
 The [prediction-weighted comparison](../reports/portfolio_demo_spus_phase9/results.md) uses the same dates and benchmarks.
+
+The [longer monthly backtest](../reports/portfolio_spus_monthly/results.md) uses dated SPUS holdings and compares prediction weights, equal weights and SPY.

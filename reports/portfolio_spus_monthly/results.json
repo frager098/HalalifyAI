@@ -1,0 +1,2936 @@
+{
+  "start_session": "2024-08-01",
+  "end_session": "2025-12-31",
+  "starting_value_usd": 10000,
+  "closing_valuations": 356,
+  "monthly_allocations": 17,
+  "performance": {
+    "prediction_weighted": {
+      "ending_value_usd": 11691.66,
+      "return_pct": 16.916611,
+      "max_drawdown_pct": -18.239106,
+      "annualized_realized_volatility_pct": 15.533694,
+      "average_monthly_one_way_turnover_pct": 6.184077
+    },
+    "equal_weight": {
+      "ending_value_usd": 12182.83,
+      "return_pct": 21.828296,
+      "max_drawdown_pct": -19.452758,
+      "annualized_realized_volatility_pct": 17.084953,
+      "average_monthly_one_way_turnover_pct": 3.365964
+    },
+    "spy": {
+      "ending_value_usd": 12787.51,
+      "return_pct": 27.875111,
+      "max_drawdown_pct": -18.754263,
+      "annualized_realized_volatility_pct": 18.039179,
+      "average_monthly_one_way_turnover_pct": null
+    }
+  },
+  "rebalances": [
+    {
+      "rebalance_date": "2024-08-01",
+      "signal_date": "2024-07-31",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0002000324-24-001962",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 2.712788,
+        "MSFT": 3.585331,
+        "NVDA": 1.775606,
+        "AMD": 1.735938,
+        "AVGO": 1.797815,
+        "ADBE": 2.382447,
+        "CRM": 2.361451,
+        "CSCO": 4.005858,
+        "GOOGL": 3.249819,
+        "META": 2.582407,
+        "AMZN": 3.118716,
+        "TSLA": 1.69198,
+        "HD": 3.638327,
+        "LOW": 3.390114,
+        "NKE": 2.011135,
+        "JNJ": 3.57473,
+        "LLY": 3.205468,
+        "ABBV": 3.498637,
+        "MRK": 2.930936,
+        "TMO": 4.14226,
+        "ABT": 3.722044,
+        "DHR": 3.989383,
+        "HON": 4.137287,
+        "UPS": 3.38812,
+        "UNP": 4.075252,
+        "XOM": 3.802885,
+        "COP": 3.728802,
+        "SLB": 3.12704,
+        "PG": 4.229759,
+        "PEP": 4.026262,
+        "LIN": 4.381405
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": null,
+        "equal_weight": null
+      }
+    },
+    {
+      "rebalance_date": "2024-09-03",
+      "signal_date": "2024-08-30",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0002000324-24-001962",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.187615,
+        "MSFT": 3.739494,
+        "NVDA": 1.609331,
+        "AMD": 1.78182,
+        "AVGO": 1.936871,
+        "ADBE": 2.619925,
+        "CRM": 2.80429,
+        "CSCO": 3.681023,
+        "GOOGL": 3.203139,
+        "META": 2.546528,
+        "AMZN": 2.434778,
+        "TSLA": 1.822276,
+        "HD": 3.470375,
+        "LOW": 3.147302,
+        "NKE": 2.336069,
+        "JNJ": 4.150338,
+        "LLY": 3.305746,
+        "ABBV": 3.676865,
+        "MRK": 3.590517,
+        "TMO": 3.481422,
+        "ABT": 3.644737,
+        "DHR": 3.383592,
+        "HON": 4.218214,
+        "UPS": 3.444171,
+        "UNP": 3.810764,
+        "XOM": 3.716843,
+        "COP": 3.829448,
+        "SLB": 3.046164,
+        "PG": 3.896285,
+        "PEP": 4.066182,
+        "LIN": 4.417874
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 3.94376,
+        "equal_weight": 1.805752
+      }
+    },
+    {
+      "rebalance_date": "2024-10-01",
+      "signal_date": "2024-09-30",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0002000324-24-001962",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.445792,
+        "MSFT": 3.663811,
+        "NVDA": 1.692709,
+        "AMD": 1.784061,
+        "AVGO": 1.587602,
+        "ADBE": 3.21424,
+        "CRM": 3.558066,
+        "CSCO": 3.69967,
+        "GOOGL": 3.459132,
+        "META": 2.575011,
+        "AMZN": 2.646802,
+        "TSLA": 1.581968,
+        "HD": 3.661214,
+        "LOW": 3.193107,
+        "NKE": 2.921405,
+        "JNJ": 3.974696,
+        "LLY": 2.137347,
+        "ABBV": 3.923628,
+        "MRK": 3.243907,
+        "TMO": 3.760248,
+        "ABT": 3.74158,
+        "DHR": 3.743597,
+        "HON": 3.90366,
+        "UPS": 3.163455,
+        "UNP": 3.888298,
+        "XOM": 3.55777,
+        "COP": 3.401426,
+        "SLB": 2.844655,
+        "PG": 3.767725,
+        "PEP": 4.000667,
+        "LIN": 4.262751
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 4.378947,
+        "equal_weight": 2.621329
+      }
+    },
+    {
+      "rebalance_date": "2024-11-01",
+      "signal_date": "2024-10-31",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0002000324-24-003031",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.367,
+        "MSFT": 3.410866,
+        "NVDA": 2.022132,
+        "AMD": 1.671488,
+        "AVGO": 1.979427,
+        "ADBE": 2.432614,
+        "CRM": 3.11685,
+        "CSCO": 3.605479,
+        "GOOGL": 3.399193,
+        "META": 2.791391,
+        "AMZN": 2.752295,
+        "TSLA": 1.753366,
+        "HD": 4.107995,
+        "LOW": 3.66714,
+        "NKE": 3.144243,
+        "JNJ": 4.38159,
+        "LLY": 1.958207,
+        "ABBV": 4.244135,
+        "MRK": 3.481575,
+        "TMO": 3.441218,
+        "ABT": 3.952776,
+        "DHR": 3.661694,
+        "HON": 3.62476,
+        "UPS": 3.770339,
+        "UNP": 4.014443,
+        "XOM": 3.390239,
+        "COP": 2.565323,
+        "SLB": 2.357198,
+        "PG": 4.182233,
+        "PEP": 4.07172,
+        "LIN": 3.681071
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 5.000128,
+        "equal_weight": 2.425783
+      }
+    },
+    {
+      "rebalance_date": "2024-12-02",
+      "signal_date": "2024-11-29",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0002000324-24-003031",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.898183,
+        "MSFT": 3.580877,
+        "NVDA": 2.073425,
+        "AMD": 1.998691,
+        "AVGO": 2.03081,
+        "ADBE": 2.390038,
+        "CRM": 2.816181,
+        "CSCO": 3.863469,
+        "GOOGL": 2.977822,
+        "META": 3.203328,
+        "AMZN": 2.851795,
+        "TSLA": 1.593331,
+        "HD": 3.891007,
+        "LOW": 3.469556,
+        "NKE": 2.900909,
+        "JNJ": 4.33775,
+        "LLY": 2.373642,
+        "ABBV": 3.123218,
+        "MRK": 3.484167,
+        "TMO": 3.254818,
+        "ABT": 3.980215,
+        "DHR": 3.421167,
+        "HON": 4.017651,
+        "UPS": 3.581659,
+        "UNP": 3.136619,
+        "XOM": 3.429373,
+        "COP": 2.743601,
+        "SLB": 3.238892,
+        "PG": 4.105809,
+        "PEP": 4.026232,
+        "LIN": 4.205765
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 4.667656,
+        "equal_weight": 2.665195
+      }
+    },
+    {
+      "rebalance_date": "2025-01-02",
+      "signal_date": "2024-12-31",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0002000324-24-003031",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.620857,
+        "MSFT": 3.350157,
+        "NVDA": 2.138742,
+        "AMD": 1.87718,
+        "AVGO": 1.751877,
+        "ADBE": 2.380184,
+        "CRM": 2.300595,
+        "CSCO": 4.324549,
+        "GOOGL": 3.013063,
+        "META": 2.664686,
+        "AMZN": 2.573858,
+        "TSLA": 1.819628,
+        "HD": 3.722366,
+        "LOW": 3.355584,
+        "NKE": 3.543411,
+        "JNJ": 4.28889,
+        "LLY": 2.819313,
+        "ABBV": 2.856783,
+        "MRK": 3.614795,
+        "TMO": 3.707124,
+        "ABT": 4.038579,
+        "DHR": 3.390126,
+        "HON": 3.334513,
+        "UPS": 3.443918,
+        "UNP": 3.59287,
+        "XOM": 3.798626,
+        "COP": 3.297328,
+        "SLB": 2.824699,
+        "PG": 4.42495,
+        "PEP": 4.062509,
+        "LIN": 4.06824
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 5.308523,
+        "equal_weight": 3.018818
+      }
+    },
+    {
+      "rebalance_date": "2025-02-03",
+      "signal_date": "2025-01-31",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0002000324-25-000189",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.600966,
+        "MSFT": 3.170581,
+        "NVDA": 1.680422,
+        "AMD": 1.98068,
+        "AVGO": 1.883967,
+        "ADBE": 2.383628,
+        "CRM": 2.491391,
+        "CSCO": 4.31646,
+        "GOOGL": 3.110986,
+        "META": 3.165272,
+        "AMZN": 3.586354,
+        "TSLA": 2.079324,
+        "HD": 3.716483,
+        "LOW": 3.61363,
+        "NKE": 3.296765,
+        "JNJ": 4.101024,
+        "LLY": 2.759994,
+        "ABBV": 2.540635,
+        "MRK": 3.924551,
+        "TMO": 3.237822,
+        "ABT": 4.171158,
+        "DHR": 3.135115,
+        "HON": 3.907526,
+        "UPS": 2.801864,
+        "UNP": 3.457161,
+        "XOM": 3.686156,
+        "COP": 3.375021,
+        "SLB": 2.602718,
+        "PG": 4.080219,
+        "PEP": 3.700681,
+        "LIN": 4.441446
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 4.012747,
+        "equal_weight": 2.612702
+      }
+    },
+    {
+      "rebalance_date": "2025-03-03",
+      "signal_date": "2025-02-28",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0002000324-25-000189",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.392782,
+        "MSFT": 3.886058,
+        "NVDA": 1.771039,
+        "AMD": 1.90282,
+        "AVGO": 1.915069,
+        "ADBE": 2.315176,
+        "CRM": 2.88125,
+        "CSCO": 4.356539,
+        "GOOGL": 2.175685,
+        "META": 2.889781,
+        "AMZN": 2.661277,
+        "TSLA": 1.954853,
+        "HD": 3.482159,
+        "LOW": 4.012267,
+        "NKE": 3.226229,
+        "JNJ": 3.849089,
+        "LLY": 2.938749,
+        "ABBV": 3.724661,
+        "MRK": 3.344378,
+        "TMO": 3.92021,
+        "ABT": 3.603194,
+        "DHR": 2.770704,
+        "HON": 3.959322,
+        "UPS": 3.478676,
+        "UNP": 4.014022,
+        "XOM": 3.909511,
+        "COP": 3.315358,
+        "SLB": 3.032351,
+        "PG": 3.459873,
+        "PEP": 3.678176,
+        "LIN": 4.178743
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 6.377011,
+        "equal_weight": 3.792015
+      }
+    },
+    {
+      "rebalance_date": "2025-04-01",
+      "signal_date": "2025-03-31",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0002000324-25-000189",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 2.923083,
+        "MSFT": 3.384186,
+        "NVDA": 1.955643,
+        "AMD": 2.317116,
+        "AVGO": 1.963494,
+        "ADBE": 3.176805,
+        "CRM": 2.412238,
+        "CSCO": 4.216156,
+        "GOOGL": 2.170499,
+        "META": 2.351715,
+        "AMZN": 2.405632,
+        "TSLA": 2.05171,
+        "HD": 3.753166,
+        "LOW": 3.802363,
+        "NKE": 2.101395,
+        "JNJ": 4.44746,
+        "LLY": 2.834332,
+        "ABBV": 3.458539,
+        "MRK": 3.119524,
+        "TMO": 3.639918,
+        "ABT": 3.764186,
+        "DHR": 3.023507,
+        "HON": 4.25834,
+        "UPS": 2.533245,
+        "UNP": 3.869241,
+        "XOM": 4.440678,
+        "COP": 3.631967,
+        "SLB": 3.365316,
+        "PG": 4.049999,
+        "PEP": 3.726429,
+        "LIN": 4.852119
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 4.769643,
+        "equal_weight": 2.439852
+      }
+    },
+    {
+      "rebalance_date": "2025-05-01",
+      "signal_date": "2025-04-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0002000324-25-001560",
+      "stock_count": 32,
+      "prediction_weights_pct": {
+        "AAPL": 2.35917,
+        "MSFT": 3.832909,
+        "NVDA": 2.366042,
+        "AMD": 2.314289,
+        "AVGO": 2.288945,
+        "ORCL": 2.355742,
+        "ADBE": 2.560574,
+        "CRM": 2.5369,
+        "CSCO": 4.041435,
+        "GOOGL": 2.530637,
+        "META": 2.361344,
+        "AMZN": 2.342313,
+        "TSLA": 2.434463,
+        "HD": 3.479558,
+        "LOW": 3.535976,
+        "NKE": 2.330446,
+        "JNJ": 4.554418,
+        "LLY": 2.74463,
+        "ABBV": 5.607629,
+        "MRK": 3.526474,
+        "TMO": 2.471699,
+        "ABT": 4.445211,
+        "DHR": 2.899322,
+        "HON": 3.58228,
+        "UPS": 2.485206,
+        "UNP": 3.401529,
+        "XOM": 4.041328,
+        "COP": 2.288463,
+        "SLB": 2.27561,
+        "PG": 4.057476,
+        "PEP": 3.395808,
+        "LIN": 4.552174
+      },
+      "equal_weight_pct": 3.125,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 6.854808,
+        "equal_weight": 4.79481
+      }
+    },
+    {
+      "rebalance_date": "2025-06-02",
+      "signal_date": "2025-05-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0002000324-25-001560",
+      "stock_count": 32,
+      "prediction_weights_pct": {
+        "AAPL": 2.364257,
+        "MSFT": 4.241581,
+        "NVDA": 2.262943,
+        "AMD": 3.068655,
+        "AVGO": 2.082089,
+        "ORCL": 2.458158,
+        "ADBE": 3.514847,
+        "CRM": 2.414508,
+        "CSCO": 3.93056,
+        "GOOGL": 2.720264,
+        "META": 3.10314,
+        "AMZN": 2.759195,
+        "TSLA": 2.242299,
+        "HD": 3.974912,
+        "LOW": 3.594692,
+        "NKE": 2.320427,
+        "JNJ": 3.951402,
+        "LLY": 2.167852,
+        "ABBV": 2.952685,
+        "MRK": 2.435967,
+        "TMO": 2.382942,
+        "ABT": 4.24882,
+        "DHR": 2.467775,
+        "HON": 3.864409,
+        "UPS": 2.734097,
+        "UNP": 3.672734,
+        "XOM": 3.931416,
+        "COP": 2.509651,
+        "SLB": 2.31094,
+        "PG": 4.600427,
+        "PEP": 4.30279,
+        "LIN": 4.413565
+      },
+      "equal_weight_pct": 3.125,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 6.576234,
+        "equal_weight": 3.392285
+      }
+    },
+    {
+      "rebalance_date": "2025-07-01",
+      "signal_date": "2025-06-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0002000324-25-001560",
+      "stock_count": 32,
+      "prediction_weights_pct": {
+        "AAPL": 3.645557,
+        "MSFT": 3.741773,
+        "NVDA": 2.143147,
+        "AMD": 2.033867,
+        "AVGO": 2.220434,
+        "ORCL": 2.030622,
+        "ADBE": 2.65448,
+        "CRM": 2.874698,
+        "CSCO": 3.810309,
+        "GOOGL": 2.679964,
+        "META": 2.348082,
+        "AMZN": 2.81999,
+        "TSLA": 2.016817,
+        "HD": 3.895468,
+        "LOW": 3.59351,
+        "NKE": 2.069233,
+        "JNJ": 4.315768,
+        "LLY": 2.849607,
+        "ABBV": 3.298938,
+        "MRK": 2.917681,
+        "TMO": 2.92702,
+        "ABT": 4.235013,
+        "DHR": 2.98527,
+        "HON": 4.137412,
+        "UPS": 3.481946,
+        "UNP": 3.946366,
+        "XOM": 2.852072,
+        "COP": 2.565216,
+        "SLB": 2.510325,
+        "PG": 4.291006,
+        "PEP": 3.947511,
+        "LIN": 4.1609
+      },
+      "equal_weight_pct": 3.125,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 7.018857,
+        "equal_weight": 2.103435
+      }
+    },
+    {
+      "rebalance_date": "2025-08-01",
+      "signal_date": "2025-07-31",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0002000324-25-002489",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.845243,
+        "MSFT": 4.412806,
+        "NVDA": 3.101422,
+        "AMD": 2.063169,
+        "AVGO": 2.828251,
+        "ORCL": 2.476576,
+        "ADBE": 3.499078,
+        "CRM": 3.421974,
+        "CSCO": 4.477316,
+        "GOOGL": 3.335881,
+        "META": 4.141694,
+        "AMZN": 3.684323,
+        "TSLA": 1.80745,
+        "HD": 3.894373,
+        "LOW": 3.272881,
+        "NKE": 2.373488,
+        "JNJ": 3.838633,
+        "LLY": 2.130207,
+        "ABBV": 3.400558,
+        "MRK": 2.479147,
+        "TMO": 2.577041,
+        "ABT": 3.202201,
+        "DHR": 2.552388,
+        "UPS": 3.135187,
+        "UNP": 3.322408,
+        "XOM": 3.83826,
+        "COP": 2.997305,
+        "SLB": 2.433995,
+        "PG": 4.009928,
+        "PEP": 3.124534,
+        "LIN": 4.322282
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 9.939975,
+        "equal_weight": 4.773661
+      }
+    },
+    {
+      "rebalance_date": "2025-09-02",
+      "signal_date": "2025-08-29",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0002000324-25-002489",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 4.006883,
+        "MSFT": 3.968702,
+        "NVDA": 2.62466,
+        "AMD": 1.865778,
+        "AVGO": 2.378839,
+        "ORCL": 1.957326,
+        "ADBE": 2.752024,
+        "CRM": 3.123934,
+        "CSCO": 3.549185,
+        "GOOGL": 3.372567,
+        "META": 2.422029,
+        "AMZN": 3.08732,
+        "TSLA": 2.937747,
+        "HD": 3.709585,
+        "LOW": 3.519405,
+        "NKE": 2.869406,
+        "JNJ": 4.118676,
+        "LLY": 2.818318,
+        "ABBV": 3.779327,
+        "MRK": 3.164606,
+        "TMO": 2.477683,
+        "ABT": 3.339102,
+        "DHR": 2.935363,
+        "UPS": 3.10023,
+        "UNP": 3.667677,
+        "XOM": 3.909759,
+        "COP": 3.717747,
+        "SLB": 3.100373,
+        "PG": 3.955356,
+        "PEP": 3.424509,
+        "LIN": 4.345883
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 5.865942,
+        "equal_weight": 2.082381
+      }
+    },
+    {
+      "rebalance_date": "2025-10-01",
+      "signal_date": "2025-09-30",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0002000324-25-002489",
+      "stock_count": 31,
+      "prediction_weights_pct": {
+        "AAPL": 3.167784,
+        "MSFT": 4.133565,
+        "NVDA": 3.441041,
+        "AMD": 2.21737,
+        "AVGO": 2.528448,
+        "ORCL": 1.785246,
+        "ADBE": 3.121236,
+        "CRM": 2.465077,
+        "CSCO": 3.881541,
+        "GOOGL": 4.174745,
+        "META": 3.194476,
+        "AMZN": 2.718223,
+        "TSLA": 1.758001,
+        "HD": 3.938985,
+        "LOW": 3.396916,
+        "NKE": 3.526836,
+        "JNJ": 4.085592,
+        "LLY": 2.306047,
+        "ABBV": 3.956048,
+        "MRK": 2.936016,
+        "TMO": 2.744684,
+        "ABT": 3.45337,
+        "DHR": 2.716169,
+        "UPS": 2.92959,
+        "UNP": 3.954522,
+        "XOM": 3.463601,
+        "COP": 2.975077,
+        "SLB": 2.83281,
+        "PG": 4.201304,
+        "PEP": 3.650775,
+        "LIN": 4.344905
+      },
+      "equal_weight_pct": 3.225806,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 6.766608,
+        "equal_weight": 3.483458
+      }
+    },
+    {
+      "rebalance_date": "2025-11-03",
+      "signal_date": "2025-10-31",
+      "holdings_as_of": "2025-08-31",
+      "sec_accession": "0002000324-25-004070",
+      "stock_count": 29,
+      "prediction_weights_pct": {
+        "AAPL": 3.515984,
+        "MSFT": 4.194253,
+        "NVDA": 2.703173,
+        "AMD": 1.814689,
+        "AVGO": 2.136754,
+        "ORCL": 1.843334,
+        "ADBE": 3.029531,
+        "CRM": 3.143191,
+        "CSCO": 4.079439,
+        "GOOGL": 3.070056,
+        "TSLA": 2.13356,
+        "HD": 4.027704,
+        "LOW": 4.08656,
+        "NKE": 2.680454,
+        "JNJ": 4.813406,
+        "LLY": 3.171398,
+        "ABBV": 3.43821,
+        "MRK": 3.546319,
+        "TMO": 3.570565,
+        "ABT": 4.174468,
+        "DHR": 2.896232,
+        "UPS": 3.435034,
+        "UNP": 4.682071,
+        "XOM": 4.346673,
+        "COP": 3.502839,
+        "SLB": 3.397085,
+        "PG": 4.591598,
+        "PEP": 3.880473,
+        "LIN": 4.094943
+      },
+      "equal_weight_pct": 3.448276,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 11.278917,
+        "equal_weight": 8.384071
+      }
+    },
+    {
+      "rebalance_date": "2025-12-01",
+      "signal_date": "2025-11-28",
+      "holdings_as_of": "2025-08-31",
+      "sec_accession": "0002000324-25-004070",
+      "stock_count": 29,
+      "prediction_weights_pct": {
+        "AAPL": 4.387375,
+        "MSFT": 4.261884,
+        "NVDA": 2.293318,
+        "AMD": 2.061378,
+        "AVGO": 2.166329,
+        "ORCL": 2.078125,
+        "ADBE": 3.395325,
+        "CRM": 2.744385,
+        "CSCO": 3.29914,
+        "GOOGL": 3.162637,
+        "TSLA": 2.754628,
+        "HD": 3.323018,
+        "LOW": 3.706436,
+        "NKE": 2.964734,
+        "JNJ": 4.422795,
+        "LLY": 2.552107,
+        "ABBV": 3.198807,
+        "MRK": 2.902606,
+        "TMO": 3.651012,
+        "ABT": 4.321394,
+        "DHR": 3.815349,
+        "UPS": 3.435524,
+        "UNP": 4.699017,
+        "XOM": 4.329479,
+        "COP": 3.335303,
+        "SLB": 3.120316,
+        "PG": 4.76394,
+        "PEP": 4.427288,
+        "LIN": 4.426351
+      },
+      "equal_weight_pct": 3.448276,
+      "one_way_turnover_pct": {
+        "prediction_weighted": 6.185474,
+        "equal_weight": 3.459872
+      }
+    }
+  ],
+  "daily_values": [
+    {
+      "date": "2024-08-01",
+      "prediction_weighted": 10000.0,
+      "equal_weight": 10000.0,
+      "spy": 10000.0
+    },
+    {
+      "date": "2024-08-02",
+      "prediction_weighted": 9888.34,
+      "equal_weight": 9870.74,
+      "spy": 9813.84
+    },
+    {
+      "date": "2024-08-05",
+      "prediction_weighted": 9638.26,
+      "equal_weight": 9615.75,
+      "spy": 9528.08
+    },
+    {
+      "date": "2024-08-06",
+      "prediction_weighted": 9674.8,
+      "equal_weight": 9655.95,
+      "spy": 9615.96
+    },
+    {
+      "date": "2024-08-07",
+      "prediction_weighted": 9606.21,
+      "equal_weight": 9571.04,
+      "spy": 9551.7
+    },
+    {
+      "date": "2024-08-08",
+      "prediction_weighted": 9811.07,
+      "equal_weight": 9806.42,
+      "spy": 9772.45
+    },
+    {
+      "date": "2024-08-09",
+      "prediction_weighted": 9836.03,
+      "equal_weight": 9839.39,
+      "spy": 9815.54
+    },
+    {
+      "date": "2024-08-12",
+      "prediction_weighted": 9808.8,
+      "equal_weight": 9823.02,
+      "spy": 9820.64
+    },
+    {
+      "date": "2024-08-13",
+      "prediction_weighted": 9919.21,
+      "equal_weight": 9969.54,
+      "spy": 9982.23
+    },
+    {
+      "date": "2024-08-14",
+      "prediction_weighted": 9961.68,
+      "equal_weight": 10005.54,
+      "spy": 10013.8
+    },
+    {
+      "date": "2024-08-15",
+      "prediction_weighted": 10121.3,
+      "equal_weight": 10199.81,
+      "spy": 10185.41
+    },
+    {
+      "date": "2024-08-16",
+      "prediction_weighted": 10139.26,
+      "equal_weight": 10219.9,
+      "spy": 10208.27
+    },
+    {
+      "date": "2024-08-19",
+      "prediction_weighted": 10226.88,
+      "equal_weight": 10325.82,
+      "spy": 10305.8
+    },
+    {
+      "date": "2024-08-20",
+      "prediction_weighted": 10221.71,
+      "equal_weight": 10312.96,
+      "spy": 10288.98
+    },
+    {
+      "date": "2024-08-21",
+      "prediction_weighted": 10243.44,
+      "equal_weight": 10340.9,
+      "spy": 10324.32
+    },
+    {
+      "date": "2024-08-22",
+      "prediction_weighted": 10168.51,
+      "equal_weight": 10240.01,
+      "spy": 10243.43
+    },
+    {
+      "date": "2024-08-23",
+      "prediction_weighted": 10278.98,
+      "equal_weight": 10367.28,
+      "spy": 10352.29
+    },
+    {
+      "date": "2024-08-26",
+      "prediction_weighted": 10277.61,
+      "equal_weight": 10340.84,
+      "spy": 10327.53
+    },
+    {
+      "date": "2024-08-27",
+      "prediction_weighted": 10272.07,
+      "equal_weight": 10338.49,
+      "spy": 10341.71
+    },
+    {
+      "date": "2024-08-28",
+      "prediction_weighted": 10201.93,
+      "equal_weight": 10249.81,
+      "spy": 10281.6
+    },
+    {
+      "date": "2024-08-29",
+      "prediction_weighted": 10211.78,
+      "equal_weight": 10246.44,
+      "spy": 10282.55
+    },
+    {
+      "date": "2024-08-30",
+      "prediction_weighted": 10295.89,
+      "equal_weight": 10340.96,
+      "spy": 10380.83
+    },
+    {
+      "date": "2024-09-03",
+      "prediction_weighted": 10151.81,
+      "equal_weight": 10153.68,
+      "spy": 10167.07
+    },
+    {
+      "date": "2024-09-04",
+      "prediction_weighted": 10145.29,
+      "equal_weight": 10154.65,
+      "spy": 10146.28
+    },
+    {
+      "date": "2024-09-05",
+      "prediction_weighted": 10097.52,
+      "equal_weight": 10122.47,
+      "spy": 10121.71
+    },
+    {
+      "date": "2024-09-06",
+      "prediction_weighted": 9963.1,
+      "equal_weight": 9950.38,
+      "spy": 9951.24
+    },
+    {
+      "date": "2024-09-09",
+      "prediction_weighted": 10054.88,
+      "equal_weight": 10051.79,
+      "spy": 10062.75
+    },
+    {
+      "date": "2024-09-10",
+      "prediction_weighted": 10095.91,
+      "equal_weight": 10112.54,
+      "spy": 10106.59
+    },
+    {
+      "date": "2024-09-11",
+      "prediction_weighted": 10125.47,
+      "equal_weight": 10182.9,
+      "spy": 10210.16
+    },
+    {
+      "date": "2024-09-12",
+      "prediction_weighted": 10201.62,
+      "equal_weight": 10270.78,
+      "spy": 10296.16
+    },
+    {
+      "date": "2024-09-13",
+      "prediction_weighted": 10208.65,
+      "equal_weight": 10275.75,
+      "spy": 10350.02
+    },
+    {
+      "date": "2024-09-16",
+      "prediction_weighted": 10265.35,
+      "equal_weight": 10313.42,
+      "spy": 10365.33
+    },
+    {
+      "date": "2024-09-17",
+      "prediction_weighted": 10274.53,
+      "equal_weight": 10320.16,
+      "spy": 10369.49
+    },
+    {
+      "date": "2024-09-18",
+      "prediction_weighted": 10230.34,
+      "equal_weight": 10274.49,
+      "spy": 10338.68
+    },
+    {
+      "date": "2024-09-19",
+      "prediction_weighted": 10380.46,
+      "equal_weight": 10463.55,
+      "spy": 10515.2
+    },
+    {
+      "date": "2024-09-20",
+      "prediction_weighted": 10364.47,
+      "equal_weight": 10453.13,
+      "spy": 10497.06
+    },
+    {
+      "date": "2024-09-23",
+      "prediction_weighted": 10390.78,
+      "equal_weight": 10489.87,
+      "spy": 10523.14
+    },
+    {
+      "date": "2024-09-24",
+      "prediction_weighted": 10429.51,
+      "equal_weight": 10543.8,
+      "spy": 10553.38
+    },
+    {
+      "date": "2024-09-25",
+      "prediction_weighted": 10383.14,
+      "equal_weight": 10514.3,
+      "spy": 10530.14
+    },
+    {
+      "date": "2024-09-26",
+      "prediction_weighted": 10402.54,
+      "equal_weight": 10541.05,
+      "spy": 10571.9
+    },
+    {
+      "date": "2024-09-27",
+      "prediction_weighted": 10417.58,
+      "equal_weight": 10544.37,
+      "spy": 10556.41
+    },
+    {
+      "date": "2024-09-30",
+      "prediction_weighted": 10466.49,
+      "equal_weight": 10588.93,
+      "spy": 10598.74
+    },
+    {
+      "date": "2024-10-01",
+      "prediction_weighted": 10437.42,
+      "equal_weight": 10540.21,
+      "spy": 10503.86
+    },
+    {
+      "date": "2024-10-02",
+      "prediction_weighted": 10416.37,
+      "equal_weight": 10518.92,
+      "spy": 10508.21
+    },
+    {
+      "date": "2024-10-03",
+      "prediction_weighted": 10377.42,
+      "equal_weight": 10489.98,
+      "spy": 10489.12
+    },
+    {
+      "date": "2024-10-04",
+      "prediction_weighted": 10433.83,
+      "equal_weight": 10572.38,
+      "spy": 10584.38
+    },
+    {
+      "date": "2024-10-07",
+      "prediction_weighted": 10355.64,
+      "equal_weight": 10492.99,
+      "spy": 10488.75
+    },
+    {
+      "date": "2024-10-08",
+      "prediction_weighted": 10418.75,
+      "equal_weight": 10569.88,
+      "spy": 10587.97
+    },
+    {
+      "date": "2024-10-09",
+      "prediction_weighted": 10484.69,
+      "equal_weight": 10632.79,
+      "spy": 10661.3
+    },
+    {
+      "date": "2024-10-10",
+      "prediction_weighted": 10468.74,
+      "equal_weight": 10611.31,
+      "spy": 10642.59
+    },
+    {
+      "date": "2024-10-11",
+      "prediction_weighted": 10508.71,
+      "equal_weight": 10634.49,
+      "spy": 10706.28
+    },
+    {
+      "date": "2024-10-14",
+      "prediction_weighted": 10572.77,
+      "equal_weight": 10694.99,
+      "spy": 10793.79
+    },
+    {
+      "date": "2024-10-15",
+      "prediction_weighted": 10512.26,
+      "equal_weight": 10607.55,
+      "spy": 10710.06
+    },
+    {
+      "date": "2024-10-16",
+      "prediction_weighted": 10540.11,
+      "equal_weight": 10641.44,
+      "spy": 10756.55
+    },
+    {
+      "date": "2024-10-17",
+      "prediction_weighted": 10534.13,
+      "equal_weight": 10642.7,
+      "spy": 10757.5
+    },
+    {
+      "date": "2024-10-18",
+      "prediction_weighted": 10548.78,
+      "equal_weight": 10650.85,
+      "spy": 10798.89
+    },
+    {
+      "date": "2024-10-21",
+      "prediction_weighted": 10481.54,
+      "equal_weight": 10597.45,
+      "spy": 10781.12
+    },
+    {
+      "date": "2024-10-22",
+      "prediction_weighted": 10455.12,
+      "equal_weight": 10568.48,
+      "spy": 10775.45
+    },
+    {
+      "date": "2024-10-23",
+      "prediction_weighted": 10364.11,
+      "equal_weight": 10461.63,
+      "spy": 10676.99
+    },
+    {
+      "date": "2024-10-24",
+      "prediction_weighted": 10330.92,
+      "equal_weight": 10469.49,
+      "spy": 10700.04
+    },
+    {
+      "date": "2024-10-25",
+      "prediction_weighted": 10316.88,
+      "equal_weight": 10473.3,
+      "spy": 10696.26
+    },
+    {
+      "date": "2024-10-28",
+      "prediction_weighted": 10314.95,
+      "equal_weight": 10468.07,
+      "spy": 10729.34
+    },
+    {
+      "date": "2024-10-29",
+      "prediction_weighted": 10308.16,
+      "equal_weight": 10479.61,
+      "spy": 10746.73
+    },
+    {
+      "date": "2024-10-30",
+      "prediction_weighted": 10281.71,
+      "equal_weight": 10418.2,
+      "spy": 10714.22
+    },
+    {
+      "date": "2024-10-31",
+      "prediction_weighted": 10177.03,
+      "equal_weight": 10287.42,
+      "spy": 10504.24
+    },
+    {
+      "date": "2024-11-01",
+      "prediction_weighted": 10227.54,
+      "equal_weight": 10335.18,
+      "spy": 10548.47
+    },
+    {
+      "date": "2024-11-04",
+      "prediction_weighted": 10205.75,
+      "equal_weight": 10310.47,
+      "spy": 10525.79
+    },
+    {
+      "date": "2024-11-05",
+      "prediction_weighted": 10288.48,
+      "equal_weight": 10404.9,
+      "spy": 10653.17
+    },
+    {
+      "date": "2024-11-06",
+      "prediction_weighted": 10404.37,
+      "equal_weight": 10568.84,
+      "spy": 10917.96
+    },
+    {
+      "date": "2024-11-07",
+      "prediction_weighted": 10470.23,
+      "equal_weight": 10653.74,
+      "spy": 11002.44
+    },
+    {
+      "date": "2024-11-08",
+      "prediction_weighted": 10508.73,
+      "equal_weight": 10704.85,
+      "spy": 11050.07
+    },
+    {
+      "date": "2024-11-11",
+      "prediction_weighted": 10488.94,
+      "equal_weight": 10714.45,
+      "spy": 11060.65
+    },
+    {
+      "date": "2024-11-12",
+      "prediction_weighted": 10446.17,
+      "equal_weight": 10662.92,
+      "spy": 11026.25
+    },
+    {
+      "date": "2024-11-13",
+      "prediction_weighted": 10471.91,
+      "equal_weight": 10676.13,
+      "spy": 11031.54
+    },
+    {
+      "date": "2024-11-14",
+      "prediction_weighted": 10380.19,
+      "equal_weight": 10571.1,
+      "spy": 10960.67
+    },
+    {
+      "date": "2024-11-15",
+      "prediction_weighted": 10243.43,
+      "equal_weight": 10416.11,
+      "spy": 10820.25
+    },
+    {
+      "date": "2024-11-18",
+      "prediction_weighted": 10275.64,
+      "equal_weight": 10456.17,
+      "spy": 10864.66
+    },
+    {
+      "date": "2024-11-19",
+      "prediction_weighted": 10256.25,
+      "equal_weight": 10454.52,
+      "spy": 10904.35
+    },
+    {
+      "date": "2024-11-20",
+      "prediction_weighted": 10270.15,
+      "equal_weight": 10465.16,
+      "spy": 10907.94
+    },
+    {
+      "date": "2024-11-21",
+      "prediction_weighted": 10334.8,
+      "equal_weight": 10518.08,
+      "spy": 10966.53
+    },
+    {
+      "date": "2024-11-22",
+      "prediction_weighted": 10413.64,
+      "equal_weight": 10592.03,
+      "spy": 11000.55
+    },
+    {
+      "date": "2024-11-25",
+      "prediction_weighted": 10475.46,
+      "equal_weight": 10632.18,
+      "spy": 11037.78
+    },
+    {
+      "date": "2024-11-26",
+      "prediction_weighted": 10505.01,
+      "equal_weight": 10666.1,
+      "spy": 11095.42
+    },
+    {
+      "date": "2024-11-27",
+      "prediction_weighted": 10487.78,
+      "equal_weight": 10632.68,
+      "spy": 11061.97
+    },
+    {
+      "date": "2024-11-29",
+      "prediction_weighted": 10533.19,
+      "equal_weight": 10694.14,
+      "spy": 11130.58
+    },
+    {
+      "date": "2024-12-02",
+      "prediction_weighted": 10549.47,
+      "equal_weight": 10732.49,
+      "spy": 11150.61
+    },
+    {
+      "date": "2024-12-03",
+      "prediction_weighted": 10541.5,
+      "equal_weight": 10731.76,
+      "spy": 11155.71
+    },
+    {
+      "date": "2024-12-04",
+      "prediction_weighted": 10565.45,
+      "equal_weight": 10779.56,
+      "spy": 11225.08
+    },
+    {
+      "date": "2024-12-05",
+      "prediction_weighted": 10527.81,
+      "equal_weight": 10748.12,
+      "spy": 11206.55
+    },
+    {
+      "date": "2024-12-06",
+      "prediction_weighted": 10556.49,
+      "equal_weight": 10794.42,
+      "spy": 11227.72
+    },
+    {
+      "date": "2024-12-09",
+      "prediction_weighted": 10523.49,
+      "equal_weight": 10746.34,
+      "spy": 11169.89
+    },
+    {
+      "date": "2024-12-10",
+      "prediction_weighted": 10511.68,
+      "equal_weight": 10726.83,
+      "spy": 11135.3
+    },
+    {
+      "date": "2024-12-11",
+      "prediction_weighted": 10553.13,
+      "equal_weight": 10807.2,
+      "spy": 11221.3
+    },
+    {
+      "date": "2024-12-12",
+      "prediction_weighted": 10473.14,
+      "equal_weight": 10703.94,
+      "spy": 11163.46
+    },
+    {
+      "date": "2024-12-13",
+      "prediction_weighted": 10496.28,
+      "equal_weight": 10763.36,
+      "spy": 11161.2
+    },
+    {
+      "date": "2024-12-16",
+      "prediction_weighted": 10524.56,
+      "equal_weight": 10825.55,
+      "spy": 11209.01
+    },
+    {
+      "date": "2024-12-17",
+      "prediction_weighted": 10493.9,
+      "equal_weight": 10787.91,
+      "spy": 11162.71
+    },
+    {
+      "date": "2024-12-18",
+      "prediction_weighted": 10217.63,
+      "equal_weight": 10476.65,
+      "spy": 10830.07
+    },
+    {
+      "date": "2024-12-19",
+      "prediction_weighted": 10168.51,
+      "equal_weight": 10422.84,
+      "spy": 10826.67
+    },
+    {
+      "date": "2024-12-20",
+      "prediction_weighted": 10253.28,
+      "equal_weight": 10503.89,
+      "spy": 10956.7
+    },
+    {
+      "date": "2024-12-23",
+      "prediction_weighted": 10329.59,
+      "equal_weight": 10609.31,
+      "spy": 11022.28
+    },
+    {
+      "date": "2024-12-24",
+      "prediction_weighted": 10429.11,
+      "equal_weight": 10728.79,
+      "spy": 11144.94
+    },
+    {
+      "date": "2024-12-26",
+      "prediction_weighted": 10429.25,
+      "equal_weight": 10725.66,
+      "spy": 11145.7
+    },
+    {
+      "date": "2024-12-27",
+      "prediction_weighted": 10356.36,
+      "equal_weight": 10636.08,
+      "spy": 11028.33
+    },
+    {
+      "date": "2024-12-30",
+      "prediction_weighted": 10241.24,
+      "equal_weight": 10512.59,
+      "spy": 10902.46
+    },
+    {
+      "date": "2024-12-31",
+      "prediction_weighted": 10240.59,
+      "equal_weight": 10496.64,
+      "spy": 10862.77
+    },
+    {
+      "date": "2025-01-02",
+      "prediction_weighted": 10205.69,
+      "equal_weight": 10458.55,
+      "spy": 10836.12
+    },
+    {
+      "date": "2025-01-03",
+      "prediction_weighted": 10278.73,
+      "equal_weight": 10556.07,
+      "spy": 10971.63
+    },
+    {
+      "date": "2025-01-06",
+      "prediction_weighted": 10284.92,
+      "equal_weight": 10583.15,
+      "spy": 11034.76
+    },
+    {
+      "date": "2025-01-07",
+      "prediction_weighted": 10253.42,
+      "equal_weight": 10519.73,
+      "spy": 10910.02
+    },
+    {
+      "date": "2025-01-08",
+      "prediction_weighted": 10237.42,
+      "equal_weight": 10497.04,
+      "spy": 10926.08
+    },
+    {
+      "date": "2025-01-10",
+      "prediction_weighted": 10117.15,
+      "equal_weight": 10366.11,
+      "spy": 10759.2
+    },
+    {
+      "date": "2025-01-13",
+      "prediction_weighted": 10200.4,
+      "equal_weight": 10446.16,
+      "spy": 10775.83
+    },
+    {
+      "date": "2025-01-14",
+      "prediction_weighted": 10183.04,
+      "equal_weight": 10416.27,
+      "spy": 10790.76
+    },
+    {
+      "date": "2025-01-15",
+      "prediction_weighted": 10295.87,
+      "equal_weight": 10555.03,
+      "spy": 10986.94
+    },
+    {
+      "date": "2025-01-16",
+      "prediction_weighted": 10341.97,
+      "equal_weight": 10586.93,
+      "spy": 10965.77
+    },
+    {
+      "date": "2025-01-17",
+      "prediction_weighted": 10388.68,
+      "equal_weight": 10655.21,
+      "spy": 11075.96
+    },
+    {
+      "date": "2025-01-21",
+      "prediction_weighted": 10484.97,
+      "equal_weight": 10754.04,
+      "spy": 11177.26
+    },
+    {
+      "date": "2025-01-22",
+      "prediction_weighted": 10483.82,
+      "equal_weight": 10758.25,
+      "spy": 11240.2
+    },
+    {
+      "date": "2025-01-23",
+      "prediction_weighted": 10578.48,
+      "equal_weight": 10844.95,
+      "spy": 11301.43
+    },
+    {
+      "date": "2025-01-24",
+      "prediction_weighted": 10560.99,
+      "equal_weight": 10826.89,
+      "spy": 11268.55
+    },
+    {
+      "date": "2025-01-27",
+      "prediction_weighted": 10626.59,
+      "equal_weight": 10823.36,
+      "spy": 11109.03
+    },
+    {
+      "date": "2025-01-28",
+      "prediction_weighted": 10591.43,
+      "equal_weight": 10815.68,
+      "spy": 11204.66
+    },
+    {
+      "date": "2025-01-29",
+      "prediction_weighted": 10537.7,
+      "equal_weight": 10754.19,
+      "spy": 11154.39
+    },
+    {
+      "date": "2025-01-30",
+      "prediction_weighted": 10571.09,
+      "equal_weight": 10793.01,
+      "spy": 11214.3
+    },
+    {
+      "date": "2025-01-31",
+      "prediction_weighted": 10511.44,
+      "equal_weight": 10737.16,
+      "spy": 11154.58
+    },
+    {
+      "date": "2025-02-03",
+      "prediction_weighted": 10461.0,
+      "equal_weight": 10670.86,
+      "spy": 11079.55
+    },
+    {
+      "date": "2025-02-04",
+      "prediction_weighted": 10500.72,
+      "equal_weight": 10733.84,
+      "spy": 11153.82
+    },
+    {
+      "date": "2025-02-05",
+      "prediction_weighted": 10486.74,
+      "equal_weight": 10717.85,
+      "spy": 11198.99
+    },
+    {
+      "date": "2025-02-06",
+      "prediction_weighted": 10420.61,
+      "equal_weight": 10657.77,
+      "spy": 11237.93
+    },
+    {
+      "date": "2025-02-07",
+      "prediction_weighted": 10301.73,
+      "equal_weight": 10532.84,
+      "spy": 11135.11
+    },
+    {
+      "date": "2025-02-10",
+      "prediction_weighted": 10388.33,
+      "equal_weight": 10629.59,
+      "spy": 11210.71
+    },
+    {
+      "date": "2025-02-11",
+      "prediction_weighted": 10411.66,
+      "equal_weight": 10644.35,
+      "spy": 11219.22
+    },
+    {
+      "date": "2025-02-12",
+      "prediction_weighted": 10361.16,
+      "equal_weight": 10603.58,
+      "spy": 11183.12
+    },
+    {
+      "date": "2025-02-13",
+      "prediction_weighted": 10439.83,
+      "equal_weight": 10689.6,
+      "spy": 11301.05
+    },
+    {
+      "date": "2025-02-14",
+      "prediction_weighted": 10394.6,
+      "equal_weight": 10653.4,
+      "spy": 11300.67
+    },
+    {
+      "date": "2025-02-18",
+      "prediction_weighted": 10444.2,
+      "equal_weight": 10701.97,
+      "spy": 11333.75
+    },
+    {
+      "date": "2025-02-19",
+      "prediction_weighted": 10467.81,
+      "equal_weight": 10721.27,
+      "spy": 11360.4
+    },
+    {
+      "date": "2025-02-20",
+      "prediction_weighted": 10515.42,
+      "equal_weight": 10762.94,
+      "spy": 11313.15
+    },
+    {
+      "date": "2025-02-21",
+      "prediction_weighted": 10423.58,
+      "equal_weight": 10640.93,
+      "spy": 11119.62
+    },
+    {
+      "date": "2025-02-24",
+      "prediction_weighted": 10405.52,
+      "equal_weight": 10604.41,
+      "spy": 11069.15
+    },
+    {
+      "date": "2025-02-25",
+      "prediction_weighted": 10424.51,
+      "equal_weight": 10590.15,
+      "spy": 11013.97
+    },
+    {
+      "date": "2025-02-26",
+      "prediction_weighted": 10379.21,
+      "equal_weight": 10562.43,
+      "spy": 11019.64
+    },
+    {
+      "date": "2025-02-27",
+      "prediction_weighted": 10286.84,
+      "equal_weight": 10430.35,
+      "spy": 10843.68
+    },
+    {
+      "date": "2025-02-28",
+      "prediction_weighted": 10417.99,
+      "equal_weight": 10569.41,
+      "spy": 11012.83
+    },
+    {
+      "date": "2025-03-03",
+      "prediction_weighted": 10299.38,
+      "equal_weight": 10421.18,
+      "spy": 10820.06
+    },
+    {
+      "date": "2025-03-04",
+      "prediction_weighted": 10187.45,
+      "equal_weight": 10320.65,
+      "spy": 10691.92
+    },
+    {
+      "date": "2025-03-05",
+      "prediction_weighted": 10291.14,
+      "equal_weight": 10433.34,
+      "spy": 10806.83
+    },
+    {
+      "date": "2025-03-06",
+      "prediction_weighted": 10224.16,
+      "equal_weight": 10330.2,
+      "spy": 10614.99
+    },
+    {
+      "date": "2025-03-07",
+      "prediction_weighted": 10299.38,
+      "equal_weight": 10414.54,
+      "spy": 10674.53
+    },
+    {
+      "date": "2025-03-10",
+      "prediction_weighted": 10133.22,
+      "equal_weight": 10197.97,
+      "spy": 10390.09
+    },
+    {
+      "date": "2025-03-11",
+      "prediction_weighted": 9996.28,
+      "equal_weight": 10091.85,
+      "spy": 10303.72
+    },
+    {
+      "date": "2025-03-12",
+      "prediction_weighted": 9992.36,
+      "equal_weight": 10127.11,
+      "spy": 10358.53
+    },
+    {
+      "date": "2025-03-13",
+      "prediction_weighted": 9842.15,
+      "equal_weight": 9951.01,
+      "spy": 10220.37
+    },
+    {
+      "date": "2025-03-14",
+      "prediction_weighted": 9989.56,
+      "equal_weight": 10119.92,
+      "spy": 10431.48
+    },
+    {
+      "date": "2025-03-17",
+      "prediction_weighted": 10046.98,
+      "equal_weight": 10168.18,
+      "spy": 10511.99
+    },
+    {
+      "date": "2025-03-18",
+      "prediction_weighted": 9966.7,
+      "equal_weight": 10067.58,
+      "spy": 10398.4
+    },
+    {
+      "date": "2025-03-19",
+      "prediction_weighted": 10012.01,
+      "equal_weight": 10129.65,
+      "spy": 10511.61
+    },
+    {
+      "date": "2025-03-20",
+      "prediction_weighted": 10005.64,
+      "equal_weight": 10123.79,
+      "spy": 10481.19
+    },
+    {
+      "date": "2025-03-21",
+      "prediction_weighted": 9981.0,
+      "equal_weight": 10106.76,
+      "spy": 10484.59
+    },
+    {
+      "date": "2025-03-24",
+      "prediction_weighted": 10111.49,
+      "equal_weight": 10270.65,
+      "spy": 10672.45
+    },
+    {
+      "date": "2025-03-25",
+      "prediction_weighted": 10065.09,
+      "equal_weight": 10237.91,
+      "spy": 10697.96
+    },
+    {
+      "date": "2025-03-26",
+      "prediction_weighted": 10020.78,
+      "equal_weight": 10147.9,
+      "spy": 10570.39
+    },
+    {
+      "date": "2025-03-27",
+      "prediction_weighted": 10009.91,
+      "equal_weight": 10118.41,
+      "spy": 10542.23
+    },
+    {
+      "date": "2025-03-28",
+      "prediction_weighted": 9864.32,
+      "equal_weight": 9954.42,
+      "spy": 10329.99
+    },
+    {
+      "date": "2025-03-31",
+      "prediction_weighted": 9930.08,
+      "equal_weight": 10003.47,
+      "spy": 10399.35
+    },
+    {
+      "date": "2025-04-01",
+      "prediction_weighted": 9903.65,
+      "equal_weight": 9991.1,
+      "spy": 10428.64
+    },
+    {
+      "date": "2025-04-02",
+      "prediction_weighted": 9964.14,
+      "equal_weight": 10060.36,
+      "spy": 10494.6
+    },
+    {
+      "date": "2025-04-03",
+      "prediction_weighted": 9517.82,
+      "equal_weight": 9549.01,
+      "spy": 9977.51
+    },
+    {
+      "date": "2025-04-04",
+      "prediction_weighted": 8998.67,
+      "equal_weight": 9028.36,
+      "spy": 9393.32
+    },
+    {
+      "date": "2025-04-07",
+      "prediction_weighted": 8890.57,
+      "equal_weight": 8941.17,
+      "spy": 9376.69
+    },
+    {
+      "date": "2025-04-08",
+      "prediction_weighted": 8688.39,
+      "equal_weight": 8735.31,
+      "spy": 9229.84
+    },
+    {
+      "date": "2025-04-09",
+      "prediction_weighted": 9405.46,
+      "equal_weight": 9540.69,
+      "spy": 10199.01
+    },
+    {
+      "date": "2025-04-10",
+      "prediction_weighted": 9035.5,
+      "equal_weight": 9130.5,
+      "spy": 9752.23
+    },
+    {
+      "date": "2025-04-11",
+      "prediction_weighted": 9203.5,
+      "equal_weight": 9304.02,
+      "spy": 9926.1
+    },
+    {
+      "date": "2025-04-14",
+      "prediction_weighted": 9281.33,
+      "equal_weight": 9372.75,
+      "spy": 10022.49
+    },
+    {
+      "date": "2025-04-15",
+      "prediction_weighted": 9220.83,
+      "equal_weight": 9313.8,
+      "spy": 9994.33
+    },
+    {
+      "date": "2025-04-16",
+      "prediction_weighted": 9052.93,
+      "equal_weight": 9115.84,
+      "spy": 9772.26
+    },
+    {
+      "date": "2025-04-17",
+      "prediction_weighted": 9172.28,
+      "equal_weight": 9220.69,
+      "spy": 9786.24
+    },
+    {
+      "date": "2025-04-21",
+      "prediction_weighted": 9001.08,
+      "equal_weight": 9036.28,
+      "spy": 9553.21
+    },
+    {
+      "date": "2025-04-22",
+      "prediction_weighted": 9179.91,
+      "equal_weight": 9222.09,
+      "spy": 9801.74
+    },
+    {
+      "date": "2025-04-23",
+      "prediction_weighted": 9242.66,
+      "equal_weight": 9322.9,
+      "spy": 9953.7
+    },
+    {
+      "date": "2025-04-24",
+      "prediction_weighted": 9355.45,
+      "equal_weight": 9472.99,
+      "spy": 10163.1
+    },
+    {
+      "date": "2025-04-25",
+      "prediction_weighted": 9424.63,
+      "equal_weight": 9571.45,
+      "spy": 10236.62
+    },
+    {
+      "date": "2025-04-28",
+      "prediction_weighted": 9430.55,
+      "equal_weight": 9569.19,
+      "spy": 10240.59
+    },
+    {
+      "date": "2025-04-29",
+      "prediction_weighted": 9499.55,
+      "equal_weight": 9633.06,
+      "spy": 10305.04
+    },
+    {
+      "date": "2025-04-30",
+      "prediction_weighted": 9486.02,
+      "equal_weight": 9613.62,
+      "spy": 10309.2
+    },
+    {
+      "date": "2025-05-01",
+      "prediction_weighted": 9468.09,
+      "equal_weight": 9607.69,
+      "spy": 10382.15
+    },
+    {
+      "date": "2025-05-02",
+      "prediction_weighted": 9624.06,
+      "equal_weight": 9770.13,
+      "spy": 10536.37
+    },
+    {
+      "date": "2025-05-05",
+      "prediction_weighted": 9537.48,
+      "equal_weight": 9677.01,
+      "spy": 10475.89
+    },
+    {
+      "date": "2025-05-06",
+      "prediction_weighted": 9416.15,
+      "equal_weight": 9556.43,
+      "spy": 10388.39
+    },
+    {
+      "date": "2025-05-07",
+      "prediction_weighted": 9474.2,
+      "equal_weight": 9616.08,
+      "spy": 10432.05
+    },
+    {
+      "date": "2025-05-08",
+      "prediction_weighted": 9514.24,
+      "equal_weight": 9671.22,
+      "spy": 10504.62
+    },
+    {
+      "date": "2025-05-09",
+      "prediction_weighted": 9475.12,
+      "equal_weight": 9634.89,
+      "spy": 10491.39
+    },
+    {
+      "date": "2025-05-12",
+      "prediction_weighted": 9835.52,
+      "equal_weight": 10045.56,
+      "spy": 10838.01
+    },
+    {
+      "date": "2025-05-13",
+      "prediction_weighted": 9829.29,
+      "equal_weight": 10077.93,
+      "spy": 10909.64
+    },
+    {
+      "date": "2025-05-14",
+      "prediction_weighted": 9763.39,
+      "equal_weight": 10036.93,
+      "spy": 10923.63
+    },
+    {
+      "date": "2025-05-15",
+      "prediction_weighted": 9863.58,
+      "equal_weight": 10104.13,
+      "spy": 10976.92
+    },
+    {
+      "date": "2025-05-16",
+      "prediction_weighted": 9938.48,
+      "equal_weight": 10181.31,
+      "spy": 11046.47
+    },
+    {
+      "date": "2025-05-19",
+      "prediction_weighted": 9933.31,
+      "equal_weight": 10161.96,
+      "spy": 11058.57
+    },
+    {
+      "date": "2025-05-20",
+      "prediction_weighted": 9898.86,
+      "equal_weight": 10123.38,
+      "spy": 11021.34
+    },
+    {
+      "date": "2025-05-21",
+      "prediction_weighted": 9746.12,
+      "equal_weight": 9958.11,
+      "spy": 10835.55
+    },
+    {
+      "date": "2025-05-22",
+      "prediction_weighted": 9755.49,
+      "equal_weight": 9972.81,
+      "spy": 10839.9
+    },
+    {
+      "date": "2025-05-23",
+      "prediction_weighted": 9680.91,
+      "equal_weight": 9881.72,
+      "spy": 10765.81
+    },
+    {
+      "date": "2025-05-27",
+      "prediction_weighted": 9875.15,
+      "equal_weight": 10097.84,
+      "spy": 10989.78
+    },
+    {
+      "date": "2025-05-28",
+      "prediction_weighted": 9808.18,
+      "equal_weight": 10035.19,
+      "spy": 10926.08
+    },
+    {
+      "date": "2025-05-29",
+      "prediction_weighted": 9846.98,
+      "equal_weight": 10072.1,
+      "spy": 10969.17
+    },
+    {
+      "date": "2025-05-30",
+      "prediction_weighted": 9842.62,
+      "equal_weight": 10054.06,
+      "spy": 10957.08
+    },
+    {
+      "date": "2025-06-02",
+      "prediction_weighted": 9861.59,
+      "equal_weight": 10083.65,
+      "spy": 11018.69
+    },
+    {
+      "date": "2025-06-03",
+      "prediction_weighted": 9944.3,
+      "equal_weight": 10176.16,
+      "spy": 11081.63
+    },
+    {
+      "date": "2025-06-04",
+      "prediction_weighted": 9950.33,
+      "equal_weight": 10185.43,
+      "spy": 11078.6
+    },
+    {
+      "date": "2025-06-05",
+      "prediction_weighted": 9889.76,
+      "equal_weight": 10110.4,
+      "spy": 11025.12
+    },
+    {
+      "date": "2025-06-06",
+      "prediction_weighted": 9991.35,
+      "equal_weight": 10219.91,
+      "spy": 11138.33
+    },
+    {
+      "date": "2025-06-09",
+      "prediction_weighted": 10025.43,
+      "equal_weight": 10264.41,
+      "spy": 11148.34
+    },
+    {
+      "date": "2025-06-10",
+      "prediction_weighted": 10134.15,
+      "equal_weight": 10393.77,
+      "spy": 11211.47
+    },
+    {
+      "date": "2025-06-11",
+      "prediction_weighted": 10089.45,
+      "equal_weight": 10354.24,
+      "spy": 11179.53
+    },
+    {
+      "date": "2025-06-12",
+      "prediction_weighted": 10165.07,
+      "equal_weight": 10434.49,
+      "spy": 11223.94
+    },
+    {
+      "date": "2025-06-13",
+      "prediction_weighted": 10078.89,
+      "equal_weight": 10354.54,
+      "spy": 11098.45
+    },
+    {
+      "date": "2025-06-16",
+      "prediction_weighted": 10148.1,
+      "equal_weight": 10428.13,
+      "spy": 11204.1
+    },
+    {
+      "date": "2025-06-17",
+      "prediction_weighted": 10013.01,
+      "equal_weight": 10283.73,
+      "spy": 11108.28
+    },
+    {
+      "date": "2025-06-18",
+      "prediction_weighted": 9994.84,
+      "equal_weight": 10267.57,
+      "spy": 11106.58
+    },
+    {
+      "date": "2025-06-20",
+      "prediction_weighted": 9986.05,
+      "equal_weight": 10252.23,
+      "spy": 11080.49
+    },
+    {
+      "date": "2025-06-23",
+      "prediction_weighted": 10055.2,
+      "equal_weight": 10319.52,
+      "spy": 11189.92
+    },
+    {
+      "date": "2025-06-24",
+      "prediction_weighted": 10153.99,
+      "equal_weight": 10425.31,
+      "spy": 11313.72
+    },
+    {
+      "date": "2025-06-25",
+      "prediction_weighted": 10152.29,
+      "equal_weight": 10429.32,
+      "spy": 11319.95
+    },
+    {
+      "date": "2025-06-26",
+      "prediction_weighted": 10222.56,
+      "equal_weight": 10508.83,
+      "spy": 11408.59
+    },
+    {
+      "date": "2025-06-27",
+      "prediction_weighted": 10289.93,
+      "equal_weight": 10582.79,
+      "spy": 11465.29
+    },
+    {
+      "date": "2025-06-30",
+      "prediction_weighted": 10305.52,
+      "equal_weight": 10597.32,
+      "spy": 11520.1
+    },
+    {
+      "date": "2025-07-01",
+      "prediction_weighted": 10392.07,
+      "equal_weight": 10675.88,
+      "spy": 11516.32
+    },
+    {
+      "date": "2025-07-02",
+      "prediction_weighted": 10457.81,
+      "equal_weight": 10768.59,
+      "spy": 11568.48
+    },
+    {
+      "date": "2025-07-03",
+      "prediction_weighted": 10485.96,
+      "equal_weight": 10803.34,
+      "spy": 11659.77
+    },
+    {
+      "date": "2025-07-07",
+      "prediction_weighted": 10371.56,
+      "equal_weight": 10675.25,
+      "spy": 11572.83
+    },
+    {
+      "date": "2025-07-08",
+      "prediction_weighted": 10415.82,
+      "equal_weight": 10729.86,
+      "spy": 11566.4
+    },
+    {
+      "date": "2025-07-09",
+      "prediction_weighted": 10445.44,
+      "equal_weight": 10762.12,
+      "spy": 11635.77
+    },
+    {
+      "date": "2025-07-10",
+      "prediction_weighted": 10506.81,
+      "equal_weight": 10834.71,
+      "spy": 11668.65
+    },
+    {
+      "date": "2025-07-11",
+      "prediction_weighted": 10457.07,
+      "equal_weight": 10790.17,
+      "spy": 11627.64
+    },
+    {
+      "date": "2025-07-14",
+      "prediction_weighted": 10412.86,
+      "equal_weight": 10745.77,
+      "spy": 11649.75
+    },
+    {
+      "date": "2025-07-15",
+      "prediction_weighted": 10325.95,
+      "equal_weight": 10675.98,
+      "spy": 11600.05
+    },
+    {
+      "date": "2025-07-16",
+      "prediction_weighted": 10392.91,
+      "equal_weight": 10743.28,
+      "spy": 11638.79
+    },
+    {
+      "date": "2025-07-17",
+      "prediction_weighted": 10420.75,
+      "equal_weight": 10781.71,
+      "spy": 11710.04
+    },
+    {
+      "date": "2025-07-18",
+      "prediction_weighted": 10380.95,
+      "equal_weight": 10732.74,
+      "spy": 11701.54
+    },
+    {
+      "date": "2025-07-21",
+      "prediction_weighted": 10392.77,
+      "equal_weight": 10746.16,
+      "spy": 11723.65
+    },
+    {
+      "date": "2025-07-22",
+      "prediction_weighted": 10498.33,
+      "equal_weight": 10836.82,
+      "spy": 11725.35
+    },
+    {
+      "date": "2025-07-23",
+      "prediction_weighted": 10638.23,
+      "equal_weight": 10995.28,
+      "spy": 11825.14
+    },
+    {
+      "date": "2025-07-24",
+      "prediction_weighted": 10605.3,
+      "equal_weight": 10970.97,
+      "spy": 11828.92
+    },
+    {
+      "date": "2025-07-25",
+      "prediction_weighted": 10650.75,
+      "equal_weight": 11026.72,
+      "spy": 11879.0
+    },
+    {
+      "date": "2025-07-28",
+      "prediction_weighted": 10681.29,
+      "equal_weight": 11084.56,
+      "spy": 11875.98
+    },
+    {
+      "date": "2025-07-29",
+      "prediction_weighted": 10632.17,
+      "equal_weight": 11035.34,
+      "spy": 11844.61
+    },
+    {
+      "date": "2025-07-30",
+      "prediction_weighted": 10557.59,
+      "equal_weight": 10963.38,
+      "spy": 11829.68
+    },
+    {
+      "date": "2025-07-31",
+      "prediction_weighted": 10448.92,
+      "equal_weight": 10853.6,
+      "spy": 11785.45
+    },
+    {
+      "date": "2025-08-01",
+      "prediction_weighted": 10352.16,
+      "equal_weight": 10728.11,
+      "spy": 11592.11
+    },
+    {
+      "date": "2025-08-04",
+      "prediction_weighted": 10477.29,
+      "equal_weight": 10859.11,
+      "spy": 11768.44
+    },
+    {
+      "date": "2025-08-05",
+      "prediction_weighted": 10475.29,
+      "equal_weight": 10861.76,
+      "spy": 11708.72
+    },
+    {
+      "date": "2025-08-06",
+      "prediction_weighted": 10524.41,
+      "equal_weight": 10891.68,
+      "spy": 11798.49
+    },
+    {
+      "date": "2025-08-07",
+      "prediction_weighted": 10511.56,
+      "equal_weight": 10869.7,
+      "spy": 11788.47
+    },
+    {
+      "date": "2025-08-08",
+      "prediction_weighted": 10599.92,
+      "equal_weight": 10955.17,
+      "spy": 11880.52
+    },
+    {
+      "date": "2025-08-11",
+      "prediction_weighted": 10549.55,
+      "equal_weight": 10912.31,
+      "spy": 11856.89
+    },
+    {
+      "date": "2025-08-12",
+      "prediction_weighted": 10659.02,
+      "equal_weight": 11028.89,
+      "spy": 11983.14
+    },
+    {
+      "date": "2025-08-13",
+      "prediction_weighted": 10761.39,
+      "equal_weight": 11147.09,
+      "spy": 12024.15
+    },
+    {
+      "date": "2025-08-14",
+      "prediction_weighted": 10748.29,
+      "equal_weight": 11134.18,
+      "spy": 12025.29
+    },
+    {
+      "date": "2025-08-15",
+      "prediction_weighted": 10765.47,
+      "equal_weight": 11156.22,
+      "spy": 11997.13
+    },
+    {
+      "date": "2025-08-18",
+      "prediction_weighted": 10749.96,
+      "equal_weight": 11143.48,
+      "spy": 11994.48
+    },
+    {
+      "date": "2025-08-19",
+      "prediction_weighted": 10743.53,
+      "equal_weight": 11123.32,
+      "spy": 11929.47
+    },
+    {
+      "date": "2025-08-20",
+      "prediction_weighted": 10714.25,
+      "equal_weight": 11089.82,
+      "spy": 11897.72
+    },
+    {
+      "date": "2025-08-21",
+      "prediction_weighted": 10670.37,
+      "equal_weight": 11042.43,
+      "spy": 11850.09
+    },
+    {
+      "date": "2025-08-22",
+      "prediction_weighted": 10866.02,
+      "equal_weight": 11263.09,
+      "spy": 12032.09
+    },
+    {
+      "date": "2025-08-25",
+      "prediction_weighted": 10805.59,
+      "equal_weight": 11199.43,
+      "spy": 11979.17
+    },
+    {
+      "date": "2025-08-26",
+      "prediction_weighted": 10808.98,
+      "equal_weight": 11209.2,
+      "spy": 12029.26
+    },
+    {
+      "date": "2025-08-27",
+      "prediction_weighted": 10836.76,
+      "equal_weight": 11234.54,
+      "spy": 12056.66
+    },
+    {
+      "date": "2025-08-28",
+      "prediction_weighted": 10871.53,
+      "equal_weight": 11269.03,
+      "spy": 12099.37
+    },
+    {
+      "date": "2025-08-29",
+      "prediction_weighted": 10841.91,
+      "equal_weight": 11225.36,
+      "spy": 12027.18
+    },
+    {
+      "date": "2025-09-02",
+      "prediction_weighted": 10767.98,
+      "equal_weight": 11146.57,
+      "spy": 11938.16
+    },
+    {
+      "date": "2025-09-03",
+      "prediction_weighted": 10787.51,
+      "equal_weight": 11166.74,
+      "spy": 12002.8
+    },
+    {
+      "date": "2025-09-04",
+      "prediction_weighted": 10842.73,
+      "equal_weight": 11222.45,
+      "spy": 12103.15
+    },
+    {
+      "date": "2025-09-05",
+      "prediction_weighted": 10846.01,
+      "equal_weight": 11236.52,
+      "spy": 12068.0
+    },
+    {
+      "date": "2025-09-08",
+      "prediction_weighted": 10845.71,
+      "equal_weight": 11246.55,
+      "spy": 12097.67
+    },
+    {
+      "date": "2025-09-09",
+      "prediction_weighted": 10849.58,
+      "equal_weight": 11256.35,
+      "spy": 12125.64
+    },
+    {
+      "date": "2025-09-10",
+      "prediction_weighted": 10925.87,
+      "equal_weight": 11404.69,
+      "spy": 12160.61
+    },
+    {
+      "date": "2025-09-11",
+      "prediction_weighted": 11011.72,
+      "equal_weight": 11468.06,
+      "spy": 12261.72
+    },
+    {
+      "date": "2025-09-12",
+      "prediction_weighted": 10978.08,
+      "equal_weight": 11425.65,
+      "spy": 12257.56
+    },
+    {
+      "date": "2025-09-15",
+      "prediction_weighted": 11002.11,
+      "equal_weight": 11460.77,
+      "spy": 12322.96
+    },
+    {
+      "date": "2025-09-16",
+      "prediction_weighted": 11044.37,
+      "equal_weight": 11510.54,
+      "spy": 12305.95
+    },
+    {
+      "date": "2025-09-17",
+      "prediction_weighted": 11046.95,
+      "equal_weight": 11496.53,
+      "spy": 12290.64
+    },
+    {
+      "date": "2025-09-18",
+      "prediction_weighted": 11051.0,
+      "equal_weight": 11505.53,
+      "spy": 12348.09
+    },
+    {
+      "date": "2025-09-19",
+      "prediction_weighted": 11073.9,
+      "equal_weight": 11530.71,
+      "spy": 12409.33
+    },
+    {
+      "date": "2025-09-22",
+      "prediction_weighted": 11081.11,
+      "equal_weight": 11551.69,
+      "spy": 12467.92
+    },
+    {
+      "date": "2025-09-23",
+      "prediction_weighted": 11037.07,
+      "equal_weight": 11489.28,
+      "spy": 12400.07
+    },
+    {
+      "date": "2025-09-24",
+      "prediction_weighted": 11014.64,
+      "equal_weight": 11463.99,
+      "spy": 12360.57
+    },
+    {
+      "date": "2025-09-25",
+      "prediction_weighted": 10925.58,
+      "equal_weight": 11349.7,
+      "spy": 12303.68
+    },
+    {
+      "date": "2025-09-26",
+      "prediction_weighted": 11005.66,
+      "equal_weight": 11425.23,
+      "spy": 12374.18
+    },
+    {
+      "date": "2025-09-29",
+      "prediction_weighted": 11000.17,
+      "equal_weight": 11421.73,
+      "spy": 12408.95
+    },
+    {
+      "date": "2025-09-30",
+      "prediction_weighted": 11062.98,
+      "equal_weight": 11491.22,
+      "spy": 12455.63
+    },
+    {
+      "date": "2025-10-01",
+      "prediction_weighted": 11219.63,
+      "equal_weight": 11675.92,
+      "spy": 12497.97
+    },
+    {
+      "date": "2025-10-02",
+      "prediction_weighted": 11196.61,
+      "equal_weight": 11651.23,
+      "spy": 12512.52
+    },
+    {
+      "date": "2025-10-03",
+      "prediction_weighted": 11198.74,
+      "equal_weight": 11652.1,
+      "spy": 12512.33
+    },
+    {
+      "date": "2025-10-06",
+      "prediction_weighted": 11270.48,
+      "equal_weight": 11768.24,
+      "spy": 12557.12
+    },
+    {
+      "date": "2025-10-07",
+      "prediction_weighted": 11219.85,
+      "equal_weight": 11708.24,
+      "spy": 12510.63
+    },
+    {
+      "date": "2025-10-08",
+      "prediction_weighted": 11260.19,
+      "equal_weight": 11774.56,
+      "spy": 12585.1
+    },
+    {
+      "date": "2025-10-09",
+      "prediction_weighted": 11238.41,
+      "equal_weight": 11760.52,
+      "spy": 12548.81
+    },
+    {
+      "date": "2025-10-10",
+      "prediction_weighted": 10979.47,
+      "equal_weight": 11461.48,
+      "spy": 12209.56
+    },
+    {
+      "date": "2025-10-13",
+      "prediction_weighted": 11100.57,
+      "equal_weight": 11612.16,
+      "spy": 12396.86
+    },
+    {
+      "date": "2025-10-14",
+      "prediction_weighted": 11095.16,
+      "equal_weight": 11585.69,
+      "spy": 12381.74
+    },
+    {
+      "date": "2025-10-15",
+      "prediction_weighted": 11127.92,
+      "equal_weight": 11642.54,
+      "spy": 12436.73
+    },
+    {
+      "date": "2025-10-16",
+      "prediction_weighted": 11134.69,
+      "equal_weight": 11657.25,
+      "spy": 12352.06
+    },
+    {
+      "date": "2025-10-17",
+      "prediction_weighted": 11181.27,
+      "equal_weight": 11680.96,
+      "spy": 12422.18
+    },
+    {
+      "date": "2025-10-20",
+      "prediction_weighted": 11276.78,
+      "equal_weight": 11785.08,
+      "spy": 12551.27
+    },
+    {
+      "date": "2025-10-21",
+      "prediction_weighted": 11309.29,
+      "equal_weight": 11826.96,
+      "spy": 12551.08
+    },
+    {
+      "date": "2025-10-22",
+      "prediction_weighted": 11294.93,
+      "equal_weight": 11801.86,
+      "spy": 12485.87
+    },
+    {
+      "date": "2025-10-23",
+      "prediction_weighted": 11336.2,
+      "equal_weight": 11865.36,
+      "spy": 12559.96
+    },
+    {
+      "date": "2025-10-24",
+      "prediction_weighted": 11383.68,
+      "equal_weight": 11925.12,
+      "spy": 12662.58
+    },
+    {
+      "date": "2025-10-27",
+      "prediction_weighted": 11481.21,
+      "equal_weight": 12033.73,
+      "spy": 12811.89
+    },
+    {
+      "date": "2025-10-28",
+      "prediction_weighted": 11501.78,
+      "equal_weight": 12059.22,
+      "spy": 12845.91
+    },
+    {
+      "date": "2025-10-29",
+      "prediction_weighted": 11455.12,
+      "equal_weight": 12022.78,
+      "spy": 12852.15
+    },
+    {
+      "date": "2025-10-30",
+      "prediction_weighted": 11380.2,
+      "equal_weight": 11914.21,
+      "spy": 12710.78
+    },
+    {
+      "date": "2025-10-31",
+      "prediction_weighted": 11383.38,
+      "equal_weight": 11945.73,
+      "spy": 12752.55
+    },
+    {
+      "date": "2025-11-03",
+      "prediction_weighted": 11345.55,
+      "equal_weight": 11921.09,
+      "spy": 12776.36
+    },
+    {
+      "date": "2025-11-04",
+      "prediction_weighted": 11287.47,
+      "equal_weight": 11822.55,
+      "spy": 12624.97
+    },
+    {
+      "date": "2025-11-05",
+      "prediction_weighted": 11278.16,
+      "equal_weight": 11838.76,
+      "spy": 12668.82
+    },
+    {
+      "date": "2025-11-06",
+      "prediction_weighted": 11188.88,
+      "equal_weight": 11715.87,
+      "spy": 12532.74
+    },
+    {
+      "date": "2025-11-07",
+      "prediction_weighted": 11219.42,
+      "equal_weight": 11721.64,
+      "spy": 12545.22
+    },
+    {
+      "date": "2025-11-10",
+      "prediction_weighted": 11319.27,
+      "equal_weight": 11848.05,
+      "spy": 12740.83
+    },
+    {
+      "date": "2025-11-11",
+      "prediction_weighted": 11469.63,
+      "equal_weight": 11982.47,
+      "spy": 12770.12
+    },
+    {
+      "date": "2025-11-12",
+      "prediction_weighted": 11505.79,
+      "equal_weight": 12031.02,
+      "spy": 12777.12
+    },
+    {
+      "date": "2025-11-13",
+      "prediction_weighted": 11456.35,
+      "equal_weight": 11944.69,
+      "spy": 12565.25
+    },
+    {
+      "date": "2025-11-14",
+      "prediction_weighted": 11482.26,
+      "equal_weight": 11972.77,
+      "spy": 12563.17
+    },
+    {
+      "date": "2025-11-17",
+      "prediction_weighted": 11400.33,
+      "equal_weight": 11882.08,
+      "spy": 12445.99
+    },
+    {
+      "date": "2025-11-18",
+      "prediction_weighted": 11365.18,
+      "equal_weight": 11838.11,
+      "spy": 12341.48
+    },
+    {
+      "date": "2025-11-19",
+      "prediction_weighted": 11357.02,
+      "equal_weight": 11837.63,
+      "spy": 12389.3
+    },
+    {
+      "date": "2025-11-20",
+      "prediction_weighted": 11223.76,
+      "equal_weight": 11667.08,
+      "spy": 12200.3
+    },
+    {
+      "date": "2025-11-21",
+      "prediction_weighted": 11390.71,
+      "equal_weight": 11820.21,
+      "spy": 12322.01
+    },
+    {
+      "date": "2025-11-24",
+      "prediction_weighted": 11414.28,
+      "equal_weight": 11890.28,
+      "spy": 12503.26
+    },
+    {
+      "date": "2025-11-25",
+      "prediction_weighted": 11552.19,
+      "equal_weight": 12021.89,
+      "spy": 12620.82
+    },
+    {
+      "date": "2025-11-26",
+      "prediction_weighted": 11585.81,
+      "equal_weight": 12070.56,
+      "spy": 12707.94
+    },
+    {
+      "date": "2025-11-28",
+      "prediction_weighted": 11622.16,
+      "equal_weight": 12105.93,
+      "spy": 12777.31
+    },
+    {
+      "date": "2025-12-01",
+      "prediction_weighted": 11589.27,
+      "equal_weight": 12069.87,
+      "spy": 12719.09
+    },
+    {
+      "date": "2025-12-02",
+      "prediction_weighted": 11560.83,
+      "equal_weight": 12036.43,
+      "spy": 12742.53
+    },
+    {
+      "date": "2025-12-03",
+      "prediction_weighted": 11665.76,
+      "equal_weight": 12158.01,
+      "spy": 12786.76
+    },
+    {
+      "date": "2025-12-04",
+      "prediction_weighted": 11644.19,
+      "equal_weight": 12151.0,
+      "spy": 12796.02
+    },
+    {
+      "date": "2025-12-05",
+      "prediction_weighted": 11680.05,
+      "equal_weight": 12205.82,
+      "spy": 12820.4
+    },
+    {
+      "date": "2025-12-08",
+      "prediction_weighted": 11590.66,
+      "equal_weight": 12126.22,
+      "spy": 12781.84
+    },
+    {
+      "date": "2025-12-09",
+      "prediction_weighted": 11591.69,
+      "equal_weight": 12131.31,
+      "spy": 12770.88
+    },
+    {
+      "date": "2025-12-10",
+      "prediction_weighted": 11755.97,
+      "equal_weight": 12301.09,
+      "spy": 12855.55
+    },
+    {
+      "date": "2025-12-11",
+      "prediction_weighted": 11781.05,
+      "equal_weight": 12296.64,
+      "spy": 12885.41
+    },
+    {
+      "date": "2025-12-12",
+      "prediction_weighted": 11747.45,
+      "equal_weight": 12216.72,
+      "spy": 12746.88
+    },
+    {
+      "date": "2025-12-15",
+      "prediction_weighted": 11751.93,
+      "equal_weight": 12207.13,
+      "spy": 12727.6
+    },
+    {
+      "date": "2025-12-16",
+      "prediction_weighted": 11661.58,
+      "equal_weight": 12125.63,
+      "spy": 12692.82
+    },
+    {
+      "date": "2025-12-17",
+      "prediction_weighted": 11632.94,
+      "equal_weight": 12058.98,
+      "spy": 12553.16
+    },
+    {
+      "date": "2025-12-18",
+      "prediction_weighted": 11639.41,
+      "equal_weight": 12085.46,
+      "spy": 12648.03
+    },
+    {
+      "date": "2025-12-19",
+      "prediction_weighted": 11649.17,
+      "equal_weight": 12123.01,
+      "spy": 12762.56
+    },
+    {
+      "date": "2025-12-22",
+      "prediction_weighted": 11701.24,
+      "equal_weight": 12192.51,
+      "spy": 12842.13
+    },
+    {
+      "date": "2025-12-23",
+      "prediction_weighted": 11702.99,
+      "equal_weight": 12198.78,
+      "spy": 12900.91
+    },
+    {
+      "date": "2025-12-24",
+      "prediction_weighted": 11746.64,
+      "equal_weight": 12246.14,
+      "spy": 12946.27
+    },
+    {
+      "date": "2025-12-26",
+      "prediction_weighted": 11748.82,
+      "equal_weight": 12251.43,
+      "spy": 12944.95
+    },
+    {
+      "date": "2025-12-29",
+      "prediction_weighted": 11742.73,
+      "equal_weight": 12235.35,
+      "spy": 12898.83
+    },
+    {
+      "date": "2025-12-30",
+      "prediction_weighted": 11743.87,
+      "equal_weight": 12237.13,
+      "spy": 12882.95
+    },
+    {
+      "date": "2025-12-31",
+      "prediction_weighted": 11691.66,
+      "equal_weight": 12182.83,
+      "spy": 12787.51
+    }
+  ],
+  "backtest_inputs_sha256": "7ca7397045eed3c3767c97a35ef94a9556e00713fc118a3827646142359cb9d7",
+  "price_input_sha256": "3eff4484f22a4e9b5c921541adbadfe3b37022a0d11c52c4742af3fbd7767df1"
+}
