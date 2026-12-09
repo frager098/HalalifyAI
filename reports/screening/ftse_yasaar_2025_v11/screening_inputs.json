@@ -1,0 +1,3445 @@
+{
+  "schema_version": 1,
+  "information_cutoff": "2025-12-31",
+  "currency": "USD",
+  "amount_encoding": "decimal strings; null indicates unavailable or unreviewed",
+  "method": "FTSE Yasaar v4.6 February 2026 rules 4.3.1 and 4.3.2",
+  "screening_results_sha256": "dc18faa37cf552a8422d40f668b913d2a728ffc11c3e2c02a7ff96af36e5073e",
+  "external_holdings_source": {
+    "name": "Wahed FTSE USA Shariah ETF",
+    "ticker": "HLAL",
+    "index": "FTSE Shariah USA Index",
+    "screening_consultant": "Yasaar Limited",
+    "series_id": "S000065986",
+    "holdings_as_of": "2025-08-31",
+    "sec_accepted_at_et": "2025-10-29T11:12:41-04:00",
+    "accession_number": "0000894189-25-012333",
+    "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418925012333/0000894189-25-012333-index.htm",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418925012333/primary_doc.xml",
+    "source_sha256": "2edac147762ec712a746d3562e7091d3c0acaed168ecdb9c92a0e441b49810d7",
+    "prospectus_url": "https://www.sec.gov/Archives/edgar/data/1683471/000089418925008945/ck0001683471-20250925.htm"
+  },
+  "holdings_interpretation": "Holding is direct evidence of a dated fund position. A null position has no inferred verdict.",
+  "counts": {
+    "companies": 50,
+    "research_statuses": {
+      "fails_initial_filters": 22,
+      "needs_review": 28
+    },
+    "portfolio_eligible": 0,
+    "annual_revenue_observations": 50,
+    "reported_interest_components": 40,
+    "reviewed_prohibited_revenue_totals": 0,
+    "wahed_holdings_by_research_status": {
+      "fails_initial_filters": 3,
+      "needs_review": 20
+    }
+  },
+  "companies": [
+    {
+      "ticker": "AAPL",
+      "cik": "0000320193",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "cash_and_interest_items"
+      ],
+      "open_checks": [
+        "debt",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-27",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0000320193-25-000079",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+        "reported_total_assets_usd": "359241000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "91281000000",
+            "source_backed_maximum_usd": "285508500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "131566000000",
+            "source_backed_maximum_usd": "303690500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "75711000000",
+            "source_backed_maximum_usd": "303690500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "416161000000",
+          "label": "Total net sales",
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "first_eligible_session": "2025-11-03",
+          "accession_number": "0000320193-25-000079",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Apple Inc",
+        "reported_cusip": "037833100"
+      }
+    },
+    {
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-30",
+        "accession_number": "0001193125-25-256321",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm",
+        "reported_total_assets_usd": "636351000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "49208000000",
+            "source_backed_maximum_usd": "211743500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "91940000000",
+            "source_backed_maximum_usd": "263629500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "81743000000",
+            "source_backed_maximum_usd": "263629500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "281724000000",
+          "label": "Total revenue",
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "first_eligible_session": "2025-07-31",
+          "accession_number": "0000950170-25-100235",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Microsoft Corp",
+        "reported_cusip": "594918104"
+      }
+    },
+    {
+      "ticker": "NVDA",
+      "cik": "0001045810",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "cash_and_interest_items"
+      ],
+      "open_checks": [
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-10-26",
+        "first_eligible_session": "2025-11-20",
+        "accession_number": "0001045810-25-000230",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm",
+        "reported_total_assets_usd": "161148000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "8467000000",
+            "source_backed_maximum_usd": "42251500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "54952000000",
+            "source_backed_maximum_usd": "124389500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "44877000000",
+            "source_backed_maximum_usd": "124389500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "130497000000",
+          "label": "Total revenue",
+          "period_start": "2024-01-29",
+          "period_end": "2025-01-26",
+          "first_eligible_session": "2025-02-27",
+          "accession_number": "0001045810-25-000023",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1786000000",
+          "label": "Interest income",
+          "period_start": "2024-01-29",
+          "period_end": "2025-01-26",
+          "first_eligible_session": "2025-02-27",
+          "accession_number": "0001045810-25-000023",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "AMD",
+      "cik": "0000002488",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-27",
+        "first_eligible_session": "2025-11-06",
+        "accession_number": "0000002488-25-000166",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000166/amd-20250927.htm",
+        "reported_total_assets_usd": "76891000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "3250000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "5956000000",
+            "source_backed_maximum_usd": "25042500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "11009000000",
+            "source_backed_maximum_usd": "25042500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "25785000000",
+          "label": "Net revenue",
+          "period_start": "2023-12-31",
+          "period_end": "2024-12-28",
+          "first_eligible_session": "2025-02-06",
+          "accession_number": "0000002488-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "182000000",
+          "label": "Interest income",
+          "period_start": "2023-12-31",
+          "period_end": "2024-12-28",
+          "first_eligible_session": "2025-02-06",
+          "accession_number": "0000002488-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000012/amd-20241228.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Advanced Micro Devices Inc",
+        "reported_cusip": "007903107"
+      }
+    },
+    {
+      "ticker": "AVGO",
+      "cik": "0001730168",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-02",
+        "first_eligible_session": "2025-12-19",
+        "accession_number": "0001730168-25-000121",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "reported_total_assets_usd": "171092000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "67120000000",
+            "source_backed_maximum_usd": "89800500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "16178000000",
+            "source_backed_maximum_usd": "36220500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "23323000000",
+            "source_backed_maximum_usd": "36220500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "63887000000",
+          "label": "Total net revenue",
+          "period_start": "2024-11-04",
+          "period_end": "2025-11-02",
+          "first_eligible_session": "2025-12-19",
+          "accession_number": "0001730168-25-000121",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "347000000",
+          "label": "Interest income",
+          "period_start": "2024-11-04",
+          "period_end": "2025-11-02",
+          "first_eligible_session": "2025-12-19",
+          "accession_number": "0001730168-25-000121",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "ORCL",
+      "cik": "0001341439",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-30",
+        "first_eligible_session": "2025-12-12",
+        "accession_number": "0001193125-25-315925",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312525315925/orcl-20251130.htm",
+        "reported_total_assets_usd": "204984000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "108075000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "19241000000",
+            "source_backed_maximum_usd": "71144000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "28681000000",
+            "source_backed_maximum_usd": "71144000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "57399000000",
+          "label": "Total revenues",
+          "period_start": "2024-06-01",
+          "period_end": "2025-05-31",
+          "first_eligible_session": "2025-06-20",
+          "accession_number": "0000950170-25-087926",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "578000000",
+          "label": "Interest income",
+          "period_start": "2024-06-01",
+          "period_end": "2025-05-31",
+          "first_eligible_session": "2025-06-20",
+          "accession_number": "0000950170-25-087926",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1341439/000095017025087926/orcl-20250531.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "ADBE",
+      "cik": "0000796343",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-08-29",
+        "first_eligible_session": "2025-09-25",
+        "accession_number": "0000796343-25-000107",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/adbe-20250829.htm",
+        "reported_total_assets_usd": "28754000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "6200000000",
+            "source_backed_maximum_usd": "16984500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "4982000000",
+            "source_backed_maximum_usd": "13431000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "7075000000",
+            "source_backed_maximum_usd": "13431000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "21505000000",
+          "label": "Total revenue",
+          "period_start": "2023-12-02",
+          "period_end": "2024-11-29",
+          "first_eligible_session": "2025-01-14",
+          "accession_number": "0000796343-25-000004",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "341000000",
+          "label": "Interest income",
+          "period_start": "2023-12-02",
+          "period_end": "2024-11-29",
+          "first_eligible_session": "2025-01-14",
+          "accession_number": "0000796343-25-000004",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000004/adbe-20241129.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Adobe Inc",
+        "reported_cusip": "00724F101"
+      }
+    },
+    {
+      "ticker": "CRM",
+      "cik": "0001108524",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-10-31",
+        "first_eligible_session": "2025-12-05",
+        "accession_number": "0001108524-25-000238",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000238/crm-20251031.htm",
+        "reported_total_assets_usd": "95144000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "8500000000",
+            "source_backed_maximum_usd": "20128000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "8978000000",
+            "source_backed_maximum_usd": "36051000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "14452000000",
+            "source_backed_maximum_usd": "36051000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "37895000000",
+          "label": "Total revenues",
+          "period_start": "2024-02-01",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-06",
+          "accession_number": "0001108524-25-000006",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "647000000",
+          "label": null,
+          "period_start": "2024-02-01",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-06",
+          "accession_number": "0001108524-25-000006",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000006/crm-20250131.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Salesforce Inc",
+        "reported_cusip": "79466L302"
+      }
+    },
+    {
+      "ticker": "CSCO",
+      "cik": "0000858877",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-10-25",
+        "first_eligible_session": "2025-11-19",
+        "accession_number": "0000858877-25-000171",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000171/csco-20251025.htm",
+        "reported_total_assets_usd": "121102000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "28089000000",
+            "source_backed_maximum_usd": "74229500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "8400000000",
+            "source_backed_maximum_usd": "47629500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "13227000000",
+            "source_backed_maximum_usd": "47629500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "56654000000",
+          "label": "Total revenue",
+          "period_start": "2024-07-28",
+          "period_end": "2025-07-26",
+          "first_eligible_session": "2025-09-04",
+          "accession_number": "0000858877-25-000111",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1001000000",
+          "label": "Interest income",
+          "period_start": "2024-07-28",
+          "period_end": "2025-07-26",
+          "first_eligible_session": "2025-09-04",
+          "accession_number": "0000858877-25-000111",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000111/csco-20250726.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Cisco Systems Inc",
+        "reported_cusip": "17275R102"
+      }
+    },
+    {
+      "ticker": "INTC",
+      "cik": "0000050863",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-27",
+        "first_eligible_session": "2025-11-07",
+        "accession_number": "0000050863-25-000179",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000179/intc-20250927.htm",
+        "reported_total_assets_usd": "204514000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "46553000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "25898000000",
+            "source_backed_maximum_usd": "61191500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "14343000000",
+            "source_backed_maximum_usd": "61191500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "53101000000",
+          "label": "Net revenue",
+          "period_start": "2023-12-31",
+          "period_end": "2024-12-28",
+          "first_eligible_session": "2025-02-03",
+          "accession_number": "0000050863-25-000009",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1245000000",
+          "label": "Interest income",
+          "period_start": "2023-12-31",
+          "period_end": "2024-12-28",
+          "first_eligible_session": "2025-02-03",
+          "accession_number": "0000050863-25-000009",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Intel Corp",
+        "reported_cusip": "458140100"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-31",
+        "accession_number": "0001652044-25-000091",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000091/goog-20250930.htm",
+        "reported_total_assets_usd": "536469000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "23892000000",
+            "source_backed_maximum_usd": "149602500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "69401000000",
+            "source_backed_maximum_usd": "279414500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "80238000000",
+            "source_backed_maximum_usd": "279414500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "350018000000",
+          "label": "Total revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-06",
+          "accession_number": "0001652044-25-000014",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "4482000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-06",
+          "accession_number": "0001652044-25-000014",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Alphabet Inc",
+        "reported_cusip": "02079K305"
+      }
+    },
+    {
+      "ticker": "META",
+      "cik": "0001326801",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-31",
+        "accession_number": "0001628280-25-047240",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/meta-20250930.htm",
+        "reported_total_assets_usd": "303844000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "28834000000",
+            "source_backed_maximum_usd": "109778500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "28133000000",
+            "source_backed_maximum_usd": "119239000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "27484000000",
+            "source_backed_maximum_usd": "119239000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "164501000000",
+          "label": "Total revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-31",
+          "accession_number": "0001326801-25-000017",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "2517000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-31",
+          "accession_number": "0001326801-25-000017",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Meta Platforms Inc",
+        "reported_cusip": "30303M102"
+      }
+    },
+    {
+      "ticker": "NFLX",
+      "cik": "0001065280",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-23",
+        "accession_number": "0001065280-25-000406",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000406/nflx-20250930.htm",
+        "reported_total_assets_usd": "54934835000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "14463020000",
+            "source_backed_maximum_usd": "28980800500",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "9327973000",
+            "source_backed_maximum_usd": "20457068500",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "10976080000",
+            "source_backed_maximum_usd": "20457068500",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "39000966000",
+          "label": "Revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-28",
+          "accession_number": "0001065280-25-000044",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "294000000",
+          "label": null,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-28",
+          "accession_number": "0001065280-25-000044",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528025000044/nflx-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0001018724-25-000123",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/amzn-20250930.htm",
+        "reported_total_assets_usd": "727921000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "55097000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "66922000000",
+            "source_backed_maximum_usd": "338734000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "128097000000",
+            "source_backed_maximum_usd": "338734000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "637959000000",
+          "label": "Total net sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-10",
+          "accession_number": "0001018724-25-000004",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "4677000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-10",
+          "accession_number": "0001018724-25-000004",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "TSLA",
+      "cik": "0001318605",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-24",
+        "accession_number": "0001628280-25-045968",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025045968/tsla-20250930.htm",
+        "reported_total_assets_usd": "133735000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "7485000000",
+            "source_backed_maximum_usd": "53019500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "41647000000",
+            "source_backed_maximum_usd": "81666500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "22992000000",
+            "source_backed_maximum_usd": "81666500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "97690000000",
+          "label": "Total revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-31",
+          "accession_number": "0001628280-25-003063",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1569000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-31",
+          "accession_number": "0001628280-25-003063",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Tesla Inc",
+        "reported_cusip": "88160R101"
+      }
+    },
+    {
+      "ticker": "HD",
+      "cik": "0000354950",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-02",
+        "first_eligible_session": "2025-11-26",
+        "accession_number": "0001628280-25-053868",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/354950/000162828025053868/hd-20251102.htm",
+        "reported_total_assets_usd": "106274000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "43340000000",
+            "source_backed_maximum_usd": "94158500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "1684000000",
+            "source_backed_maximum_usd": "19707500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "8449000000",
+            "source_backed_maximum_usd": "19707500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "159514000000",
+          "label": "Net sales",
+          "period_start": "2024-01-29",
+          "period_end": "2025-02-02",
+          "first_eligible_session": "2025-03-24",
+          "accession_number": "0000354950-25-000085",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "LOW",
+      "cik": "0000060667",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-10-31",
+        "first_eligible_session": "2025-11-28",
+        "accession_number": "0000060667-25-000210",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000210/low-20251031.htm",
+        "reported_total_assets_usd": "53453000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "37514000000",
+            "source_backed_maximum_usd": "63835500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "621000000",
+            "source_backed_maximum_usd": "7987500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "1837000000",
+            "source_backed_maximum_usd": "7987500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "83674000000",
+          "label": "Net sales",
+          "period_start": "2024-02-03",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-25",
+          "accession_number": "0000060667-25-000049",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000049/low-20250131.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "159000000",
+          "label": "Interest income",
+          "period_start": "2024-02-03",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-25",
+          "accession_number": "0000060667-25-000049",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000049/low-20250131.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000049/low-20250131.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "NKE",
+      "cik": "0000320187",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-30",
+        "first_eligible_session": "2025-12-31",
+        "accession_number": "0000320187-25-000151",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000151/nke-20251130.htm",
+        "reported_total_assets_usd": "37787000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "8015000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "6974000000",
+            "source_backed_maximum_usd": "32447000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "12712000000",
+            "source_backed_maximum_usd": "32447000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "46309000000",
+          "label": "TOTAL REVENUES",
+          "period_start": "2024-06-01",
+          "period_end": "2025-05-31",
+          "first_eligible_session": "2025-07-18",
+          "accession_number": "0000320187-25-000047",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "404000000",
+          "label": null,
+          "period_start": "2024-06-01",
+          "period_end": "2025-05-31",
+          "first_eligible_session": "2025-07-18",
+          "accession_number": "0000320187-25-000047",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/320187/000032018725000047/nke-20250531.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "NIKE Inc",
+        "reported_cusip": "654106103"
+      }
+    },
+    {
+      "ticker": "SBUX",
+      "cik": "0000829224",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-28",
+        "first_eligible_session": "2025-11-17",
+        "accession_number": "0000829224-25-000114",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "reported_total_assets_usd": "32019700000.0",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "16200000000.0",
+            "source_backed_maximum_usd": "40108950000.0",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "3219800000.0",
+            "source_backed_maximum_usd": "17805150000.0",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "4497300000.0",
+            "source_backed_maximum_usd": "17805150000.0",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "37184400000.0",
+          "label": "Total net revenues",
+          "period_start": "2024-09-30",
+          "period_end": "2025-09-28",
+          "first_eligible_session": "2025-11-17",
+          "accession_number": "0000829224-25-000114",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/829224/000082922425000114/sbux-20250928.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "MCD",
+      "cik": "0000063908",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-06",
+        "accession_number": "0000063908-25-000059",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000059/mcd-20250930.htm",
+        "reported_total_assets_usd": "60608000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "41300000000.0",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "2413000000",
+            "source_backed_maximum_usd": "29761200000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "4992000000",
+            "source_backed_maximum_usd": "29761200000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "25920000000",
+          "label": "Total revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0000063908-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000012/mcd-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "103000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0000063908-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000012/mcd-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/63908/000006390825000012/mcd-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "COST",
+      "cik": "0000909832",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-23",
+        "first_eligible_session": "2025-12-18",
+        "accession_number": "0000909832-25-000169",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000169/cost-20251123.htm",
+        "reported_total_assets_usd": "82790000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "5751000000",
+            "source_backed_maximum_usd": "52487500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "16217000000",
+            "source_backed_maximum_usd": "29034500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "19448000000",
+            "source_backed_maximum_usd": "29034500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "275235000000",
+          "label": "Total revenue",
+          "period_start": "2024-09-02",
+          "period_end": "2025-08-31",
+          "first_eligible_session": "2025-10-09",
+          "accession_number": "0000909832-25-000101",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "469000000",
+          "label": "Interest income",
+          "period_start": "2024-09-02",
+          "period_end": "2025-08-31",
+          "first_eligible_session": "2025-10-09",
+          "accession_number": "0000909832-25-000101",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "WMT",
+      "cik": "0000104169",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-10-31",
+        "first_eligible_session": "2025-12-04",
+        "accession_number": "0000104169-25-000191",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000191/wmt-20251031.htm",
+        "reported_total_assets_usd": "288655000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "37968000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "10582000000",
+            "source_backed_maximum_usd": "64380000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "22697000000",
+            "source_backed_maximum_usd": "64380000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "680985000000",
+          "label": "Total revenues",
+          "period_start": "2024-02-01",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-17",
+          "accession_number": "0000104169-25-000021",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "483000000",
+          "label": "Interest income",
+          "period_start": "2024-02-01",
+          "period_end": "2025-01-31",
+          "first_eligible_session": "2025-03-17",
+          "accession_number": "0000104169-25-000021",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/wmt-20250131.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "JNJ",
+      "cik": "0000200406",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-28",
+        "first_eligible_session": "2025-10-23",
+        "accession_number": "0000200406-25-000209",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000209/jnj-20250928.htm",
+        "reported_total_assets_usd": "192816000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "39408000000",
+            "source_backed_maximum_usd": "113539500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "18231000000",
+            "source_backed_maximum_usd": "59549500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "35842000000",
+            "source_backed_maximum_usd": "59549500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "88821000000",
+          "label": "Sales to customers",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-29",
+          "first_eligible_session": "2025-02-14",
+          "accession_number": "0000200406-25-000038",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1332000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-29",
+          "first_eligible_session": "2025-02-14",
+          "accession_number": "0000200406-25-000038",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/jnj-20241229.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Johnson & Johnson",
+        "reported_cusip": "478160104"
+      }
+    },
+    {
+      "ticker": "LLY",
+      "cik": "0000059478",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-31",
+        "accession_number": "0000059478-25-000254",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000254/lly-20250930.htm",
+        "reported_total_assets_usd": "114935400000.0",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "42506600000.0",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "9791900000.0",
+            "source_backed_maximum_usd": "68094550000.0",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "25899300000.0",
+            "source_backed_maximum_usd": "68094550000.0",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "45042700000.0",
+          "label": "Revenue (Note 2)",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-20",
+          "accession_number": "0000059478-25-000067",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000067/lly-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "175200000.0",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-20",
+          "accession_number": "0000059478-25-000067",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000067/lly-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947825000067/lly-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "ABBV",
+      "cik": "0001551152",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-05",
+        "accession_number": "0001551152-25-000049",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000049/abbv-20250930.htm",
+        "reported_total_assets_usd": "133898000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "3790000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "5629000000",
+            "source_backed_maximum_usd": "33538500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "18398000000",
+            "source_backed_maximum_usd": "33538500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "56334000000",
+          "label": "Total net revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0001551152-25-000020",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "648000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0001551152-25-000020",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "MRK",
+      "cik": "0000310158",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-06",
+        "accession_number": "0000310158-25-000059",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/310158/000031015825000059/mrk-20250930.htm",
+        "reported_total_assets_usd": "129546000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "41400000000.0",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "18169000000",
+            "source_backed_maximum_usd": "60565500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "30289000000",
+            "source_backed_maximum_usd": "60565500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "64168000000",
+          "label": "Sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0001628280-25-007732",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/310158/000162828025007732/mrk-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "415000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0001628280-25-007732",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/310158/000162828025007732/mrk-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/310158/000162828025007732/mrk-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Merck & Co Inc",
+        "reported_cusip": "58933Y105"
+      }
+    },
+    {
+      "ticker": "TMO",
+      "cik": "0000097745",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-27",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0000097745-25-000159",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000159/tmo-20250927.htm",
+        "reported_total_assets_usd": "103020000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "35745000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "1982000000",
+            "source_backed_maximum_usd": "21571500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "10893000000",
+            "source_backed_maximum_usd": "21571500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "42879000000",
+          "label": "Total revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000097745-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1078000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000097745-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/97745/000009774525000010/tmo-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Thermo Fisher Scientific Inc",
+        "reported_cusip": "883556102"
+      }
+    },
+    {
+      "ticker": "ABT",
+      "cik": "0000001800",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-30",
+        "accession_number": "0001628280-25-047131",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025047131/abt-20250930.htm",
+        "reported_total_assets_usd": "84181000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "12941000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "7511000000",
+            "source_backed_maximum_usd": "36402500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "15649000000",
+            "source_backed_maximum_usd": "36402500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "41950000000",
+          "label": "Net Sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0001628280-25-007110",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025007110/abt-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "344000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0001628280-25-007110",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025007110/abt-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1800/000162828025007110/abt-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Abbott Laboratories",
+        "reported_cusip": "002824100"
+      }
+    },
+    {
+      "ticker": "DHR",
+      "cik": "0000313616",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-26",
+        "first_eligible_session": "2025-10-22",
+        "accession_number": "0000313616-25-000182",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000182/dhr-20250926.htm",
+        "reported_total_assets_usd": "79897000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "16856000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "1528000000",
+            "source_backed_maximum_usd": "10804500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "5283000000",
+            "source_backed_maximum_usd": "10804500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "23875000000",
+          "label": "Sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000313616-25-000043",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000043/dhr-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "117000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000313616-25-000043",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000043/dhr-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/313616/000031361625000043/dhr-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Danaher Corp",
+        "reported_cusip": "235851102"
+      }
+    },
+    {
+      "ticker": "CAT",
+      "cik": "0000018230",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-04",
+        "accession_number": "0000018230-25-000048",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000048/cat-20250930.htm",
+        "reported_total_assets_usd": "93722000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "4509000000",
+            "source_backed_maximum_usd": "73063500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "7538000000",
+            "source_backed_maximum_usd": "54846500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "17684000000",
+            "source_backed_maximum_usd": "54846500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "64809000000",
+          "label": "Total sales and revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000018230-25-000008",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "DE",
+      "cik": "0000315189",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-11-02",
+        "first_eligible_session": "2025-12-19",
+        "accession_number": "0001104659-25-122321",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm",
+        "reported_total_assets_usd": "105996000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "43432000000",
+            "source_backed_maximum_usd": "79989500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "8276000000",
+            "source_backed_maximum_usd": "93512000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "13593000000",
+            "source_backed_maximum_usd": "93512000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "45684000000",
+          "label": "Total",
+          "period_start": "2024-10-28",
+          "period_end": "2025-11-02",
+          "first_eligible_session": "2025-12-19",
+          "accession_number": "0001104659-25-122321",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "420000000",
+          "label": "Interest income \u2013 excluding FS",
+          "period_start": "2024-10-28",
+          "period_end": "2025-11-02",
+          "first_eligible_session": "2025-12-19",
+          "accession_number": "0001104659-25-122321",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925122321/de-20251102x10k.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "HON",
+      "cik": "0000773840",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-24",
+        "accession_number": "0000773840-25-000105",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000105/hon-20250930.htm",
+        "reported_total_assets_usd": "80917000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "30164000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "12930000000",
+            "source_backed_maximum_usd": "36251500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "21853000000",
+            "source_backed_maximum_usd": "36251500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "38498000000",
+          "label": "Net sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000773840-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "426000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000773840-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "UPS",
+      "cik": "0001090727",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-06",
+        "accession_number": "0001628280-25-049661",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090727/000162828025049661/ups-20250930.htm",
+        "reported_total_assets_usd": "71392000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "24164000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "6764000000",
+            "source_backed_maximum_usd": "25386000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "16731000000",
+            "source_backed_maximum_usd": "25386000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "91070000000",
+          "label": "Revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-19",
+          "accession_number": "0001090727-25-000019",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1090727/000109072725000019/ups-20241231.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1090727/000109072725000019/ups-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "United Parcel Service Inc",
+        "reported_cusip": "911312106"
+      }
+    },
+    {
+      "ticker": "UNP",
+      "cik": "0000100885",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-24",
+        "accession_number": "0000100885-25-000321",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088525000321/unp-20250930.htm",
+        "reported_total_assets_usd": "68647000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "31699000000",
+            "source_backed_maximum_usd": "51343500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "808000000",
+            "source_backed_maximum_usd": "9256000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "2729000000",
+            "source_backed_maximum_usd": "9256000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "24250000000",
+          "label": "Total operating revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-10",
+          "accession_number": "0000100885-25-000042",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/unp-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "52000000",
+          "label": "Interest income [b]",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-10",
+          "accession_number": "0000100885-25-000042",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/unp-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/unp-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "GE",
+      "cik": "0000040545",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-22",
+        "accession_number": "0000040545-25-000132",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000132/ge-20250930.htm",
+        "reported_total_assets_usd": "128243000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "20838000000",
+            "source_backed_maximum_usd": "109222500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "12501000000",
+            "source_backed_maximum_usd": "103254000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "23172000000",
+            "source_backed_maximum_usd": "103254000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "38702000000",
+          "label": "Total revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-04",
+          "accession_number": "0000040545-25-000015",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "132000000",
+          "label": null,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-04",
+          "accession_number": "0000040545-25-000015",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "XOM",
+      "cik": "0000034088",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-04",
+        "accession_number": "0000034088-25-000061",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000061/xom-20250930.htm",
+        "reported_total_assets_usd": "454340000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "9212000000",
+            "source_backed_maximum_usd": "146176000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "13814000000",
+            "source_backed_maximum_usd": "155953000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "59099000000",
+            "source_backed_maximum_usd": "155953000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "349585000000",
+          "label": "Total revenues and other income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-20",
+          "accession_number": "0000034088-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "1600000000",
+          "label": "Corporate and Financing interest revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-20",
+          "accession_number": "0000034088-25-000010",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Exxon Mobil Corp",
+        "reported_cusip": "30231G102"
+      }
+    },
+    {
+      "ticker": "CVX",
+      "cik": "0000093410",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-07",
+        "accession_number": "0000093410-25-000108",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000108/cvx-20250930.htm",
+        "reported_total_assets_usd": "326501000000",
+        "checks": {
+          "debt": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "3591000000",
+            "source_backed_maximum_usd": "101106000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "8783000000",
+            "source_backed_maximum_usd": "92005000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "24783000000.0",
+            "source_backed_maximum_usd": "92005000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "193414000000",
+          "label": "Sales and other operating revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0000093410-25-000009",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "296000000",
+          "label": "Includes interest income in All Other segment",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0000093410-25-000009",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/cvx-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Chevron Corp",
+        "reported_cusip": "166764100"
+      }
+    },
+    {
+      "ticker": "COP",
+      "cik": "0001163165",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-07",
+        "accession_number": "0001163165-25-000058",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000058/cop-20250930.htm",
+        "reported_total_assets_usd": "122472000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "1016000000",
+            "source_backed_maximum_usd": "57549500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "5260000000",
+            "source_backed_maximum_usd": "27254500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "11004000000",
+            "source_backed_maximum_usd": "27254500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "49418000000",
+          "label": "Revenue from contracts with customers",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-19",
+          "accession_number": "0001163165-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "402000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-19",
+          "accession_number": "0001163165-25-000012",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "ConocoPhillips",
+        "reported_cusip": "20825C104"
+      }
+    },
+    {
+      "ticker": "SLB",
+      "cik": "0000087347",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-23",
+        "accession_number": "0001193125-25-246028",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/87347/000119312525246028/slb-20250930.htm",
+        "reported_total_assets_usd": "55093000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "10843000000",
+            "source_backed_maximum_usd": "28171500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "3014000000",
+            "source_backed_maximum_usd": "19679500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "12115000000",
+            "source_backed_maximum_usd": "19679500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "36289000000",
+          "label": "Total Revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-23",
+          "accession_number": "0000950170-25-007638",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/87347/000095017025007638/slb-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "174000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-01-23",
+          "accession_number": "0000950170-25-007638",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/87347/000095017025007638/slb-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/87347/000095017025007638/slb-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Schlumberger NV",
+        "reported_cusip": "806857108"
+      }
+    },
+    {
+      "ticker": "JPM",
+      "cik": "0000019617",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-05",
+        "accession_number": "0001628280-25-048859",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000162828025048859/jpm-20250930.htm",
+        "reported_total_assets_usd": "4560205000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "69355000000",
+            "source_backed_maximum_usd": "4199993500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "490499000000",
+            "source_backed_maximum_usd": "4506139000000.0",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "303436000000",
+            "source_backed_maximum_usd": "4506139000000.0",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "177556000000",
+          "label": "Total",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000019617-25-000270",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "23144000000",
+          "label": "Total investment securities",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000019617-25-000270",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "BAC",
+      "cik": "0000070858",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0000070858-25-000405",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085825000405/bac-20250930.htm",
+        "reported_total_assets_usd": "3403716000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "311484000000",
+            "source_backed_maximum_usd": "3099564500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "390293000000",
+            "source_backed_maximum_usd": "3320498500000.0",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "246507000000",
+            "source_backed_maximum_usd": "3320498500000.0",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "101887000000",
+          "label": "Total revenue, net of interest expense",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0000070858-25-000139",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085825000139/bac-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "28320000000",
+          "label": "Other interest income (1)",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-26",
+          "accession_number": "0000070858-25-000139",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085825000139/bac-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/70858/000007085825000139/bac-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "GS",
+      "cik": "0000886982",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0000886982-25-001411",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225001411/gs-20250930.htm",
+        "reported_total_assets_usd": "1807982000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "349299000000",
+            "source_backed_maximum_usd": "1683580500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "169577000000",
+            "source_backed_maximum_usd": "1793426000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "280657000000.00",
+            "source_backed_maximum_usd": "1793426000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "53512000000",
+          "label": "Total net revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-28",
+          "accession_number": "0000886982-25-000005",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "5998000000",
+          "label": "Investments",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-28",
+          "accession_number": "0000886982-25-000005",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "MS",
+      "cik": "0000895421",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "business"
+      ],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-04",
+        "accession_number": "0000895421-25-000539",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000539/ms-20250930.htm",
+        "reported_total_assets_usd": "1364806000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "331679000000",
+            "source_backed_maximum_usd": "1253755500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "108327000000",
+            "source_backed_maximum_usd": "1341985500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "103734000000",
+            "source_backed_maximum_usd": "1341985500000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "61761000000",
+          "label": "Net revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0000895421-25-000304",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000304/ms-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "8404000000",
+          "label": "Customer receivables and Other 1,4",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-24",
+          "accession_number": "0000895421-25-000304",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000304/ms-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "fails_initial_filter",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/895421/000089542125000304/ms-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "V",
+      "cik": "0001403161",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-07",
+        "accession_number": "0001403161-25-000089",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+        "reported_total_assets_usd": "99627000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "25392000000",
+            "source_backed_maximum_usd": "61718500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "17164000000",
+            "source_backed_maximum_usd": "47868000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "20290000000",
+            "source_backed_maximum_usd": "47868000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "40000000000",
+          "label": "Net revenue",
+          "period_start": "2024-10-01",
+          "period_end": "2025-09-30",
+          "first_eligible_session": "2025-11-07",
+          "accession_number": "0001403161-25-000089",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "MA",
+      "cik": "0001141391",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-31",
+        "accession_number": "0001141391-25-000193",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000193/ma-20250930.htm",
+        "reported_total_assets_usd": "53289000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "19144000000",
+            "source_backed_maximum_usd": "45370500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "10313000000",
+            "source_backed_maximum_usd": "35827000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "14560000000",
+            "source_backed_maximum_usd": "35827000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "28167000000",
+          "label": "Net Revenue",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-13",
+          "accession_number": "0001141391-25-000011",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139125000011/ma-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "PG",
+      "cik": "0000080424",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-27",
+        "accession_number": "0000080424-25-000245",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000245/pg-20250930.htm",
+        "reported_total_assets_usd": "127599000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "35946000000",
+            "source_backed_maximum_usd": "74048500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "11171000000",
+            "source_backed_maximum_usd": "32173500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "17658000000",
+            "source_backed_maximum_usd": "32173500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "84284000000",
+          "label": "NET SALES",
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "first_eligible_session": "2025-08-05",
+          "accession_number": "0000080424-25-000076",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "469000000",
+          "label": "Interest income",
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "first_eligible_session": "2025-08-05",
+          "accession_number": "0000080424-25-000076",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Procter & Gamble Co/The",
+        "reported_cusip": "742718109"
+      }
+    },
+    {
+      "ticker": "KO",
+      "cik": "0000021344",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "receivables_and_cash",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-26",
+        "first_eligible_session": "2025-10-24",
+        "accession_number": "0001628280-25-046054",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828025046054/ko-20250926.htm",
+        "reported_total_assets_usd": "106045000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "1992000000",
+            "source_backed_maximum_usd": null,
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "12732000000",
+            "source_backed_maximum_usd": "71681000000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "16678000000",
+            "source_backed_maximum_usd": "71681000000",
+            "completeness": "lower_bound_only"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "47061000000",
+          "label": "Net Operating Revenues",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000021344-25-000011",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "988000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-21",
+          "accession_number": "0000021344-25-000011",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000011/ko-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "PEP",
+      "cik": "0000077476",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "cash_and_interest_items",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-06",
+        "first_eligible_session": "2025-10-10",
+        "accession_number": "0000077476-25-000053",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000053/pep-20250906.htm",
+        "reported_total_assets_usd": "106558000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "6736000000",
+            "source_backed_maximum_usd": "87015500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "8126000000",
+            "source_backed_maximum_usd": "51328500000",
+            "completeness": "lower_bound_only"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "20760000000",
+            "source_backed_maximum_usd": "51328500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "91854000000",
+          "label": "Net Revenue",
+          "period_start": "2023-12-31",
+          "period_end": "2024-12-28",
+          "first_eligible_session": "2025-02-05",
+          "accession_number": "0000077476-25-000007",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000007/pep-20241228.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    },
+    {
+      "ticker": "LIN",
+      "cik": "0001707925",
+      "research_status": "needs_review",
+      "portfolio_eligible": false,
+      "failed_checks": [],
+      "open_checks": [
+        "debt",
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-11-03",
+        "accession_number": "0001628280-25-047710",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025047710/lin-20250930.htm",
+        "reported_total_assets_usd": "85993000000",
+        "checks": {
+          "debt": {
+            "status": "not_failed_on_available_amounts",
+            "observed_minimum_usd": "25925000000",
+            "source_backed_maximum_usd": "45907500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "4509000000",
+            "source_backed_maximum_usd": "16573500000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "9840000000",
+            "source_backed_maximum_usd": "16573500000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "33005000000",
+          "label": "Sales",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-27",
+          "accession_number": "0001628280-25-007990",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025007990/lin-20241231.htm"
+        },
+        "reported_interest_component": {
+          "amount_usd": "228000000",
+          "label": "Interest income",
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-27",
+          "accession_number": "0001628280-25-007990",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025007990/lin-20241231.htm"
+        },
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828025007990/lin-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": {
+        "reported_name": "Linde PLC",
+        "reported_cusip": "N/A"
+      }
+    },
+    {
+      "ticker": "NEE",
+      "cik": "0000753308",
+      "research_status": "fails_initial_filters",
+      "portfolio_eligible": false,
+      "failed_checks": [
+        "debt"
+      ],
+      "open_checks": [
+        "income",
+        "business_revenue_exposure"
+      ],
+      "balance_sheet": {
+        "period_end": "2025-09-30",
+        "first_eligible_session": "2025-10-29",
+        "accession_number": "0000753308-25-000056",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/753308/000075330825000056/nee-20250930.htm",
+        "reported_total_assets_usd": "204354000000",
+        "checks": {
+          "debt": {
+            "status": "fails_initial_filter",
+            "observed_minimum_usd": "87760000000",
+            "source_backed_maximum_usd": "139758500000",
+            "completeness": "lower_bound_only"
+          },
+          "cash_and_interest_items": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "2391000000",
+            "source_backed_maximum_usd": "47038000000",
+            "completeness": "source_backed_upper_bound"
+          },
+          "receivables_and_cash": {
+            "status": "passes_filter",
+            "observed_minimum_usd": "6333000000",
+            "source_backed_maximum_usd": "47038000000",
+            "completeness": "source_backed_upper_bound"
+          }
+        }
+      },
+      "annual_income": {
+        "status": "needs_review",
+        "reported_revenue_observation": {
+          "amount_usd": "23500000000.0",
+          "label": null,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "first_eligible_session": "2025-02-18",
+          "accession_number": "0000753308-25-000011",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/753308/000075330825000011/nee-20241231.htm"
+        },
+        "reported_interest_component": null,
+        "reviewed_noncompliant_income_total_usd": null
+      },
+      "business_activity": {
+        "status": "needs_review",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/753308/000075330825000011/nee-20241231.htm",
+        "reviewed_prohibited_revenue_total_usd": null
+      },
+      "wahed_holding": null
+    }
+  ]
+}

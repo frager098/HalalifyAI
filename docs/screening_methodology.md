@@ -1,6 +1,6 @@
 # Halalify screening methodology
 
-Latest evidence update: [V10 external evidence review](screening_external_evidence_20261209.md). The [V9 filing-note review](screening_notes_review_20261209.md) documents the preceding SEC evidence.
+Latest evidence update: [V11 clean screening data and dated Wahed cross-check](screening_clean_inputs_20261210.md). See the [V10 external evidence review](screening_external_evidence_20261209.md) for the prior search. The [V9 filing-note review](screening_notes_review_20261209.md) documents the preceding SEC evidence.
 The [V8 screening data refresh](screening_data_refresh_20261209.md) is retained for comparison.
 The [V7 free-source repair](screening_source_repair_20261024.md) describes the prior implementation.
 V7 retains the rules and historical cutoff below, adds a guarded completed-review

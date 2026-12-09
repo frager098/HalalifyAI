@@ -213,6 +213,25 @@
       "interpretation": "Reviewed separate annual interest-income row and year/units headers. For ABBV and LOW the expense-offset presentation is converted to positive earned income. This is not a complete prohibited-income numerator."
     },
     {
+      "ticker": "XOM",
+      "cik": "0000034088",
+      "accession_number": "0000034088-25-000010",
+      "source_sha256": "14ac90c50c487ba43f29b1e1ff82f0227a7978f31842ff6b7eda4ab2d9b175f4",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/34088/000003408825000010/xom-20241231.htm",
+      "row_ordinal": 2037,
+      "expected_cells": [
+        "(2) Primarily Corporate and Financing Interest revenue of $ 1,600 million."
+      ],
+      "reported_label": "Corporate and Financing interest revenue",
+      "value_decimal": "1600000000",
+      "unit": "USD",
+      "display_scale": "millions",
+      "period_start": "2024-01-01",
+      "period_end": "2024-12-31",
+      "classification": "reported_gross_interest_candidate",
+      "interpretation": "FY2024 Note 18, Corporate and Financing interest earned on cash deposits and marketable securities. This is one disclosed component of interest income."
+    },
+    {
       "ticker": "CVX",
       "cik": "0000093410",
       "accession_number": "0000093410-25-000009",
