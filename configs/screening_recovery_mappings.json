@@ -350,6 +350,49 @@
     }
   ],
   "reviewed_non_debt_liabilities": {
+    "ADBE": {
+      "cik": "0000796343",
+      "accession_number": "0000796343-25-000107",
+      "source_sha256": "c06ab7085d81f09b8f6979fe66f360355ea7c9c40d307eae07444e98caa7a59b",
+      "report_date": "2025-08-29",
+      "facts": {
+        "ContractWithCustomerLiabilityCurrent": "6385000000",
+        "EmployeeRelatedLiabilitiesCurrent": "1074000000"
+      }
+    },
+    "CSCO": {
+      "cik": "0000858877",
+      "accession_number": "0000858877-25-000171",
+      "source_sha256": "23a8301a66cd949aac13ee58475109f7c8cb2731503be43a2dfeb02dd758cb97",
+      "report_date": "2025-10-25",
+      "facts": {
+        "ContractWithCustomerLiabilityCurrent": "15801000000",
+        "ContractWithCustomerLiabilityNoncurrent": "12168000000",
+        "AccruedIncomeTaxesCurrent": "2471000000",
+        "AccruedIncomeTaxesNoncurrent": "2172000000",
+        "EmployeeRelatedLiabilitiesCurrent": "3064000000"
+      }
+    },
+    "META": {
+      "cik": "0001326801",
+      "accession_number": "0001628280-25-047240",
+      "source_sha256": "1236e4ab313fae7f0b7faadd6f3c036cfc04dc32782ab1203fa3b7f409e16aec",
+      "report_date": "2025-09-30",
+      "facts": {
+        "OperatingLeaseLiabilityNoncurrent": "20113000000"
+      }
+    },
+    "TSLA": {
+      "cik": "0001318605",
+      "accession_number": "0001628280-25-045968",
+      "source_sha256": "dd736d301ffbcc4436b978b5d5f65988ef2ceabe1f50b1f37fb14899e66157f3",
+      "report_date": "2025-09-30",
+      "facts": {
+        "ContractWithCustomerLiabilityCurrent": "3756000000",
+        "ContractWithCustomerLiabilityNoncurrent": "3746000000",
+        "OperatingLeaseLiabilityNoncurrent": "5165000000"
+      }
+    },
     "MSFT": {
       "cik": "0000789019",
       "accession_number": "0001193125-25-256321",

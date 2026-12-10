@@ -12,6 +12,10 @@ NON_DEBT_LIABILITY_TAGS = {
     "ContractWithCustomerLiabilityCurrent",
     "ContractWithCustomerLiabilityNoncurrent",
     "DeferredIncomeTaxLiabilitiesNet",
+    "AccruedIncomeTaxesCurrent",
+    "AccruedIncomeTaxesNoncurrent",
+    "EmployeeRelatedLiabilitiesCurrent",
+    "OperatingLeaseLiabilityNoncurrent",
 }
 
 
@@ -98,7 +102,7 @@ def liability_envelope(facts,end,reviewed_amounts=None):
         return dict(kind='remaining_recognized_liabilities', status='source_bound',
             numerator_upper=str(upper), denominator_lower=assets['lower_bound'],
             assets=assets, liabilities=liabilities, excluded_non_debt=excluded,
-            scope='Recognized carrying amounts after deducting disjoint customer contract liabilities or deferred income taxes.')
+            scope='Recognized carrying amounts after deducting reviewed, disjoint non-debt liabilities.')
     return dict(kind='all_recognized_liabilities',status='source_bound',
         numerator_upper=liabilities['upper_bound'],denominator_lower=assets['lower_bound'],
         assets=assets,liabilities=liabilities,

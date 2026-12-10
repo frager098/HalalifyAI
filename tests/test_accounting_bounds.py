@@ -114,3 +114,21 @@ def test_reviewed_non_debt_rows_tighten_only_the_debt_ceiling():
     check['upper_bound_proof']['excluded_non_debt'] *= 2
     with pytest.raises(ValueError, match='overlapping'):
         validate_upper_proof(check, CONFIG['debt_assets_limit'], END)
+
+
+def test_reviewed_operating_lease_and_payroll_set_a_conservative_debt_ceiling():
+    facts = [
+        fact('Assets', 100), fact('Liabilities', 48), fact('LongTermDebt', 12),
+        fact('OperatingLeaseLiabilityNoncurrent', 10),
+        fact('EmployeeRelatedLiabilitiesCurrent', 6),
+    ]
+    reviewed = {'OperatingLeaseLiabilityNoncurrent': '10', 'EmployeeRelatedLiabilitiesCurrent': '6'}
+    proof = liability_envelope(facts, END, reviewed)
+    assert proof['numerator_upper'] == '32'
+    checks = apply_accounting_bounds(balance_checks(facts, END, CONFIG), facts, END, CONFIG, reviewed)
+    assert checks['debt']['status'] == 'passes_filter'
+    assert checks['debt']['minimum_amount'] == '12'
+    assert checks['debt']['maximum_amount'] == '32'
+    assert validate_upper_proof(checks['debt'], CONFIG['debt_assets_limit'], END)
+    unreviewed = apply_accounting_bounds(balance_checks(facts, END, CONFIG), facts, END, CONFIG)
+    assert unreviewed['debt']['status'] != 'passes_filter'
