@@ -19,3 +19,4 @@ reports/screening/ftse_yasaar_2025_v10/*.json -text whitespace=blank-at-eol,blan
 reports/portfolio_demo_spus_phase9/entry_predictions.json -text
 reports/portfolio_spus_monthly/inputs.json -text
 reports/screening/ftse_yasaar_2025_v11/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/screening/ftse_yasaar_2025_provider_check/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
