@@ -547,9 +547,10 @@ where practical.
 
 User risk preference is intended to affect portfolio construction.
 
-User-selected preferences: cautious, balanced, growth. Cautious gives
-predicted High-risk stocks the least portfolio weight, balanced allows some,
-and growth allows more. Exact weights and limits remain to be decided.
+User-selected preferences: cautious, balanced, growth. At a rebalance, stocks
+predicted High risk may together receive at most 20%, 35%, or 50% of total
+portfolio value, respectively. These are ceilings, not target weights. Other
+selection and weighting details remain to be decided.
 
 Important design concern:
 

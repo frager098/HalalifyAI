@@ -861,7 +861,7 @@ separate from ML and retain Phase 9 predictions as development evidence.
 - [ ] **10.1 Freeze the evaluation protocol.** Record the historical universe,
   period, rebalance dates, prediction cutoff, portfolio objective, risk-profile
   mapping, position and sector limits, cash treatment, execution timing,
-  transaction costs, benchmark, metrics, and acceptance criteria. Obtain team
+  trading-cost reporting, benchmark, metrics, and acceptance criteria. Obtain team
   and supervisor approval for choices that are still open. **Done when:** a
   versioned protocol identifies every rule before backtest results are viewed.
   **Draft prepared:** [evaluation protocol v1](phase10/EVALUATION_PROTOCOL_V1.md)
@@ -894,18 +894,18 @@ separate from ML and retain Phase 9 predictions as development evidence.
   **Done when:** weight, screening-mode, concentration, and risk-profile checks
   pass on representative rebalance dates.
 - [ ] **10.7 Implement execution and accounting.** Convert target weights to
-  trades at the next tradable session under the frozen price and cost rules;
-  track positions, cash, turnover, fees, and realized portfolio value. **Done
+  trades at the next tradable session under the frozen price rules;
+  track positions, cash, turnover, and simulated portfolio value. **Done
   when:** an auditable trade ledger reconciles to holdings and period returns,
   with no same-close execution from after-close signals.
 - [ ] **10.8 Build matched benchmarks.** For each screening mode, form an equal-weight
   portfolio from the same mode-eligible stocks and rebalance dates, using the same
-  execution, missing-data, and cost rules. **Done when:** benchmark holdings
+  execution and missing-data rules. **Done when:** benchmark holdings
   and trades can be reconciled independently of the AI portfolio.
 - [ ] **10.9 Run and review the backtest.** Using the frozen protocol, report
   return, volatility, Sharpe ratio, maximum drawdown, turnover, concentration,
   holdings, and differences from the matched benchmark. Inspect date-level
-  failures and sensitivity to the approved cost assumptions. **Done when:** a
+  failures and disclose that returns exclude trading costs. **Done when:** a
   student-run notebook and versioned outputs reproduce the results; reused
   periods are identified as development evidence, not untouched tests.
 - [ ] **10.10 Publish the limitations and decision.** Explain survivorship,

@@ -28,16 +28,16 @@ in the approval record. Do not edit an approved version in place.
 | ID | Decision | Proposed starting rule for review | Approval status |
 | --- | --- | --- | --- |
 | P1 | Universe and period | Use the existing 50-stock research universe. Choose the exact start/end dates only after the historical screening and execution-price coverage audit. Record dated membership and exclusions; do not present the selected universe as survivorship-free. | Open |
-| P2 | Rebalance calendar | Monthly, as planned in project context; define the exact calendar rule, holiday handling, and first/last rebalance. | Open |
+| P2 | Rebalance calendar | Make the portfolio decision after the close of the last trading session of each calendar month. Simulate the resulting trades at the next tradable session's open. Define the first and last rebalance dates after the historical coverage audit. | Monthly frequency and calendar rule decided; historical date range open |
 | P3 | Information cutoff | Freeze market features, predictions, and screening inputs at each rebalance close. An SEC fact becomes eligible only after its documented public availability. Reject missing or unverifiable availability. | Open |
 | P4 | Screening mode and Shariah eligibility | The user freely selects Shariah-compliant or unrestricted mode. Record and display each stock as pass, fail, or unknown in either mode. In compliant mode, admit only stocks passing the approved historical screen, so unknown status is ineligible. In unrestricted mode, screening status alone does not exclude a stock. No model prediction can override compliant-mode screening. | Mode choice and unknown-status display decided; methodology pending |
-| P5 | Portfolio objective | Use equal weighting over mode-eligible stocks as the benchmark. Test a modest tilt toward higher Phase 9 return ranks as the main AI strategy, within the selected stock and sector caps. Test constrained minimum variance as a research comparison under the same eligibility, dates, and caps. Choose a final method only after reviewing net return, downside risk, turnover, concentration, and holdings against the benchmark. Specify the exact tilt formula and minimum-variance inputs before backtesting; never treat rank scores as expected percentage returns. | Research comparison decided; exact formulas and final method open |
-| P6 | Risk preference | The user selects cautious, balanced, or growth. The share of total portfolio value permitted in stocks predicted High risk increases in that order. This is an upper limit, not a target or a requirement to buy High-risk stocks. Keep the model's Low, Medium, and High class definitions fixed across profiles. Set the three numerical exposure ceilings and handling of missing risk predictions after checking historical feasibility, before backtesting. | Profile order and exposure direction decided; numerical ceilings open |
+| P5 | Portfolio objective | Compare three methods: (1) equal weighting over mode-eligible stocks as the benchmark, (2) a modest tilt toward higher Phase 9 return ranks as the main AI strategy, and (3) constrained minimum variance as a research comparison. Use the same screening mode, risk preference, rebalance dates, stock and sector caps, cash treatment, and trade timing for each. Run minimum variance only where the historical price window supports its risk estimate; report unavailable dates and retain the first two methods for a matched comparison. Choose a final method only after reviewing return before trading costs, downside risk, turnover, concentration, and holdings. Specify the exact tilt formula and minimum-variance inputs before backtesting; never treat rank scores as expected percentage returns. | Three-method comparison decided; exact formulas and final method open |
+| P6 | Risk preference | The user selects cautious, balanced, or growth. At rebalance, stocks predicted High risk may together receive at most 20% of total portfolio value for cautious, 35% for balanced, or 50% for growth. These are ceilings, not target weights or requirements to buy High-risk stocks. Measure exposure against total portfolio value including cash. Keep the model's Low, Medium, and High class definitions fixed across profiles. Define handling of missing risk predictions before backtesting and check historical feasibility. | Profiles and numerical ceilings decided; missing-prediction rule and feasibility open |
 | P7 | Position and sector limits | The user selects **Keep limits firm** or **Stay invested**, independently of screening mode and risk preference. Firm limits cap each stock at 10% and each sector at 30% of total portfolio value at rebalance. Stay invested starts with those limits; only when they prevent full investment, it may raise the stock cap to at most 15% and the sector cap to at most 40%. Never exceed these relaxed caps. Apply the same selected limits to the matched benchmark. Set the sector classification/version, minimum holdings, and exact weight-allocation/tie rules before backtesting. | User choice and cap ceilings decided; implementation details and historical feasibility pending |
-| P8 | Cash | Under either allocation choice, hold any capital that cannot be assigned within its applicable stock and sector caps as cash. If no stocks qualify, hold 100% cash for that rebalance. Decide whether cash earns zero return or a dated cash rate and how dividends are treated; apply the same conventions to the matched benchmark. | Residual-cash rule decided; return and dividend conventions open |
-| P9 | Execution prices | Use the next tradable session after the cutoff, with a specified open/close price convention, missing-price rule, corporate-action treatment, and final liquidation convention. Never use label returns as executed returns. | Open |
-| P10 | Trading costs | Freeze commission, spread/slippage, and any minimum fee in a stated currency or basis points; charge costs on every buy and sell in both portfolios. Include a zero-cost sensitivity as a separate scenario. | Open |
-| P11 | Benchmark | For each user screening mode, equal-weight the same mode-eligible stocks on the same rebalance dates, with matched execution, cash, missing-price, and cost rules. It must not use ML ranks. Compare methods within each mode. | Open |
+| P8 | Cash and total return | Under either allocation choice, hold any capital that cannot be assigned within its applicable stock and sector caps as cash, earning zero return in the research backtest. If no stocks qualify, hold 100% cash for that rebalance. Measure stock total return including dividends and account for splits without creating a gain or loss. Verify the adjusted-price, dividend, split, and spin-off accounting in the historical price audit so no event is counted twice. Apply the same conventions to the matched benchmark. Any dividend purification in Shariah-compliant mode depends on the approved methodology and historical income data. | Zero-return cash and total-return objective decided; accounting verification and purification methodology open |
+| P9 | Execution prices | After each monthly after-close decision, simulate trades at the next tradable session's open. Verify usable historical open prices and their adjustment basis before implementation. Define missing-price, corporate-action, and final liquidation rules. Never use label returns as executed returns. | Next-session open decided; data and accounting rules open |
+| P10 | Trading costs | Report only simulated portfolio return before trading costs. Do not insert an unsupported commission, spread, or slippage estimate. Show turnover and clearly disclose beside every return display that a real investor may pay execution costs and receive a different return. The platform does not execute trades. | Before-cost return and disclosure decided |
+| P11 | Benchmark | For each user screening mode, equal-weight the same mode-eligible stocks on the same rebalance dates, with matched execution, cash, and missing-price rules. It must not use ML ranks. Compare methods within each mode. | Open |
 
 These P5 and P6 choices are research hypotheses, not proven portfolio
 improvements. The [Phase 9 handoff](../phase9/PHASE9_HANDOFF_REPORT_V1.md)
@@ -46,8 +46,8 @@ development period. Its risk model has lower High-risk recall and more
 High-to-Low errors than the trailing-volatility comparator. A small tilt
 limits reliance on the return ranking; ordered High-risk exposure ceilings
 express the user's preference while retaining the same model class meanings.
-The example ceilings of 10%, 25%, and 40% discussed in chat have not been
-accepted or validated and are not protocol limits.
+The 20%, 35%, and 50% ceilings are user-selected portfolio rules. Historical
+feasibility and investment outcomes have not yet been evaluated.
 
 The caps above apply to target weights at each rebalance and are measured
 against total portfolio value, including cash. **Stay invested** is a target,
@@ -67,7 +67,7 @@ At each cutoff, record the selected screening mode, universe membership, each
 security's screening status and mode eligibility, source dates, available
 Phase 9 predictions and package identities, selected
 weights, and any exclusion reason. The trade ledger must record intended
-weights, executed shares/notional, execution price, costs, cash, holdings,
+weights, simulated shares/notional, reference open price, cash, holdings,
 portfolio value, and turnover. Mark unavailable predictions or prices; never
 fill them with later values. The approved protocol must choose whether such a
 stock is excluded or the rebalance is skipped.
@@ -75,17 +75,19 @@ stock is excluded or the rebalance is skipped.
 Report total and annualized return, annualized volatility, Sharpe ratio with
 its specified risk-free-rate convention, maximum drawdown, turnover, maximum
 single-name and sector concentration, cash share, holdings over time, and
-eligible-stock counts. Show gross and net returns, the matched benchmark, and
-per-period differences. Include date-level failures and sensitivity to the
-approved cost assumption. The approval record must settle the annualization
+eligible-stock counts. Label all returns as **before trading costs**; show the
+matched benchmark and per-period differences. Show turnover and disclose that
+actual investor returns may be lower because of execution costs. Include
+date-level failures. The approval record must settle the annualization
 calendar, return convention, Sharpe denominator, and turnover definition.
 
 **Acceptance criteria for the evaluation:** the frozen inputs and code reproduce
 both ledgers and metrics; every compliant-mode holding passed the approved
 screen using information available by its cutoff; each unrestricted-mode
 holding has an honestly labeled screening status; after-close signals execute no earlier
-than the next session; both portfolios share dates, eligible stocks, and cost
-rules; exceptions are explicit; results and source limitations are reported.
+than the next session; both portfolios share dates, eligible stocks, and
+execution rules; exceptions are explicit; results and source limitations are
+reported.
 There is no predeclared minimum excess return in the existing project plan.
 The decision is whether the system can be evaluated reproducibly and whether
 the observed result supports a bounded research claim, including a negative
