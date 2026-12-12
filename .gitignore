@@ -83,3 +83,5 @@ docs/SRS_Shariah_Investment_Assistant.pdf
 phase9_tuning_v1.zip
 phase9_evaluation_results.zip
 phase9_reused_period_inputs_fixed.zip
+# Laptop transfer archive (kept outside Git)
+/reports/model_evaluation/portfolio_laptop_transfer_2026-12-12.zip
