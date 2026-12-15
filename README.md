@@ -1,16 +1,14 @@
 # HalalifyAI
 
-Latest screening repair: [free-source repair and remaining gaps](docs/screening_source_repair_20261024.md).
-The V7 historical 2025 screen has **22 rule failures, 28 undecided stocks and 0 complete passes**.
-Read [all 50 results](reports/screening/ftse_yasaar_2025_v7/results.md) or
-[the per-stock data gaps](reports/screening/ftse_yasaar_2025_v7/data_gaps.csv).
+## Final FYP portfolio
 
-The default equal-weight portfolio uses 20 dated Wahed HLAL holdings after
-applying the December Shariah exclusions. Open the
-[portfolio and stock predictions](reports/portfolio_demo_hlal_filtered/results.md)
-or [reproduce the hindsight comparison](docs/portfolio_hlal.md).
-The [monthly HLAL backtest](reports/portfolio_hlal_monthly/results.md) uses the
-holdings and SEC financial evidence available at each rebalance.
+The final setup uses a monthly equal-weight portfolio based on dated Wahed HLAL
+holdings and compares it with SPY on the same dates.
+[Portfolio decision and run instructions](docs/fyp_portfolio.md)
+
+- [Monthly holdings and backtest results](reports/portfolio_hlal_monthly/results.md)
+- [Return and risk forecast tables](reports/portfolio_hlal_monthly/forecasts.md)
+- [Original 50-stock screening report](reports/screening/ftse_yasaar_2025_v13/results.md)
 
 Python AI service for Halalify.
 

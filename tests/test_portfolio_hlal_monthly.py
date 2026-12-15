@@ -3,7 +3,7 @@ import copy
 import pandas as pd
 import pytest
 
-from src.portfolio_hlal_monthly import backtest
+from src.portfolio_hlal_monthly import backtest, render_forecasts
 
 
 @pytest.fixture
@@ -53,3 +53,24 @@ def test_rejects_unpublished_holdings_and_later_screening(inputs):
     inputs["financial_reports"]["a"]["available_from_session"] = "2024-08-01"
     with pytest.raises(ValueError, match="Later or mismatched screening evidence"):
         backtest(pd.DataFrame(), inputs, ["AAA", "BBB"])
+
+
+def test_forecast_table_displays_both_models_for_the_matching_rebalance():
+    result = {"rebalances": [{
+        "rebalance_date": "2025-12-01", "signal_date": "2025-11-28", "included_tickers": ["ABC"],
+    }]}
+    row = {
+        "rebalance_date": "2025-12-01", "signal_date": "2025-11-28", "ticker": "ABC",
+        "return_class": "Higher", "return_probabilities": {"Lower": 0.2, "Middle": 0.3, "Higher": 0.5},
+        "risk_class": "Low", "risk_probabilities": {"Low": 0.6, "Medium": 0.3, "High": 0.1},
+    }
+    source = {"horizon_trading_sessions": 20, "forecasts": [row]}
+    table = render_forecasts(result, source)
+    assert "2025-11-28" in table
+    assert "| Stock | Return forecast | Risk forecast |" in table
+    assert "| ABC | Higher | Low |" in table
+
+    with pytest.raises(ValueError, match="match the portfolio rebalances"):
+        render_forecasts(result, {**source, "forecasts": [row, row]})
+    with pytest.raises(ValueError, match="match the portfolio rebalances"):
+        render_forecasts(result, {**source, "forecasts": [{**row, "signal_date": "2025-12-01"}]})

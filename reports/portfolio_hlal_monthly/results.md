@@ -48,7 +48,7 @@ The financial replay covers the debt, cash and interest-bearing items, and cash 
 
 ## Return and risk forecasts
 
-The [separate forecast file](forecasts.json) gives **384 stock forecasts**, each with a return class, a risk class, and their probabilities. The frozen Phase 9 models use the previous trading day’s inputs and predict 20 trading sessions ahead. Their training labels ended on 28 June 2024. The models were reused for inference and supplied no input to the portfolio weights or screening.
+The monthly forecast tables display 384 return and risk forecast pairs. Each pair also has saved class probabilities. The frozen Phase 9 models use the previous trading day’s inputs and predict 20 trading sessions ahead. Their training labels ended on 28 June 2024. The models were reused for inference and supplied no input to the portfolio weights or screening. [Forecast tables](forecasts.md) · [Forecast data](forecasts.json)
 
 The backtest uses adjusted closes and fractional allocations. Figures are gross of trading costs, taxes and purification. This is retrospective research on the project’s fixed stock universe. The universe can introduce survivorship bias.
 
@@ -58,11 +58,11 @@ Install the cleaning and screening dependencies using the project requirements f
 
 ```bash
 python -m pip install -r requirements-cleaning.txt -r requirements-screening.txt
-python -m src.portfolio_hlal_monthly --out reports/generated/hlal_monthly
+python -m src.portfolio_hlal_monthly
 ```
 
-The command reads the [dated holdings and screening audit](inputs.json) and the audited prices, then writes a new JSON file with both portfolios’ daily values and 17 allocations. To replay the SEC evidence, also pass the retained source ZIP with `--archive` and the six original N-PORT indexes and XML files with `--filings`. The index filenames use the accession followed by the SEC index filename. The XML filenames use the accession followed by `-primary_doc.xml`.
+The command reads the [dated holdings and screening audit](inputs.json) and the audited prices, then writes both portfolios’ daily values and 17 allocations to a JSON file. It also formats the saved forecasts in a separate Markdown file. To replay the SEC evidence, also pass the retained source ZIP with `--archive` and the six original N-PORT indexes and XML files with `--filings`. The index filenames use the accession followed by the SEC index filename. The XML filenames use the accession followed by `-primary_doc.xml`.
 
 - [Portfolio allocations, daily values, and performance](results.json)
 - [Dated holdings and per-stock screening evidence](inputs.json)
-- [Return and risk forecasts](forecasts.json)
+- [Final FYP setup and rationale](../../docs/fyp_portfolio.md)
