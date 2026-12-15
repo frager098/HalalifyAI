@@ -35,7 +35,7 @@ def bounded_amount(facts, tag, end):
     return reconcile_amount(rows,tag,end)
 
 
-def financial_asset_envelope(facts, end):
+def financial_asset_envelope(facts, end, reviewed_operating_lease_asset=None):
     """All cash/receivables/interest assets fit inside remaining recognized assets.
 
     Subtract only disjoint nonfinancial classes, using their lower precision
@@ -64,6 +64,11 @@ def financial_asset_envelope(facts, end):
     if alternatives:
         groups.append(dict(category='goodwill_and_other_intangibles',facts=max(alternatives,
             key=lambda ps:sum(Decimal(p['lower_bound']) for p in ps))))
+    if reviewed_operating_lease_asset is not None:
+        lease=pick('OperatingLeaseRightOfUseAsset')
+        if not lease or Decimal(lease['value'])!=Decimal(reviewed_operating_lease_asset):
+            raise ValueError('Reviewed operating lease asset differs')
+        groups.append(dict(category='operating_lease_asset',facts=[lease]))
     if not groups:return None
     removed=sum(Decimal(f['lower_bound']) for g in groups for f in g['facts'])
     upper=Decimal(assets['upper_bound'])-removed
@@ -75,17 +80,28 @@ def financial_asset_envelope(facts, end):
         scope='Recognized carrying amounts; nonfinancial classes are disjoint. No complete interest-income or business determination.')
 
 
-def liability_envelope(facts,end,reviewed_amounts=None):
+def liability_envelope(facts,end,reviewed_amounts=None,reviewed_total_equity=None):
     """Recognized interest debt cannot exceed total recognized liabilities.
 
-    Do not infer total liabilities from parent equity alone: noncontrolling
-    interests can have a negative balance. Only an explicit liabilities total is
-    used here; missing totals remain missing rather than becoming zero.
+    Only use assets less equity when a source-specific review confirms that the
+    equity line covers all consolidated equity on the selected balance sheet.
     """
     facts=standard(facts)
     assets=bounded_amount(facts,'Assets',end)
     liabilities=bounded_amount(facts,'Liabilities',end)
-    if not assets or not liabilities or Decimal(assets['lower_bound'])<=0:return None
+    if not assets or Decimal(assets['lower_bound'])<=0:return None
+    if reviewed_total_equity is not None:
+        equity=bounded_amount(facts,'StockholdersEquity',end)
+        if liabilities or reviewed_amounts or not equity or Decimal(equity['value'])!=Decimal(reviewed_total_equity):
+            raise ValueError('Reviewed consolidated equity differs or overlaps another liability proof')
+        upper=Decimal(assets['upper_bound'])-Decimal(equity['lower_bound'])
+        if upper<0:
+            raise ValueError('Reviewed equity exceeds total assets')
+        return dict(kind='assets_less_reviewed_total_equity',status='source_bound',
+            numerator_upper=str(upper),denominator_lower=assets['lower_bound'],
+            assets=assets,total_equity=equity,
+            scope='Consolidated assets less all reviewed equity caps recognized debt.')
+    if not liabilities:return None
     if reviewed_amounts:
         if not reviewed_amounts.keys() <= NON_DEBT_LIABILITY_TAGS:
             raise ValueError('Unknown reviewed non-debt liability category')
@@ -128,10 +144,11 @@ def apply_upper_proof(check, proof, limit):
     return check
 
 
-def apply_accounting_bounds(checks, facts, end, config, reviewed_amounts=None):
+def apply_accounting_bounds(checks, facts, end, config, reviewed_amounts=None, reviewed_balance=None):
     checks=deepcopy(checks)
-    financial=financial_asset_envelope(facts,end)
-    debt=liability_envelope(facts,end,reviewed_amounts)
+    reviewed_balance=reviewed_balance or {}
+    financial=financial_asset_envelope(facts,end,reviewed_balance.get('operating_lease_asset_usd'))
+    debt=liability_envelope(facts,end,reviewed_amounts,reviewed_balance.get('total_consolidated_equity_usd'))
     checks['debt']=apply_upper_proof(checks['debt'],debt,config['debt_assets_limit'])
     checks['cash_and_interest_items']=apply_upper_proof(checks['cash_and_interest_items'],financial,config['cash_items_assets_limit'])
     checks['receivables_and_cash']=apply_upper_proof(checks['receivables_and_cash'],financial,config['receivables_cash_assets_limit'])
@@ -164,11 +181,18 @@ def validate_upper_proof(check,limit,end=None):
             for item in excluded:
                 validate_fact(item)
             upper -= sum(Decimal(item['lower_bound']) for item in excluded)
+    elif proof['kind']=='assets_less_reviewed_total_equity':
+        equity=proof['total_equity']
+        validate_fact(equity)
+        if equity['concept']!='StockholdersEquity':
+            raise ValueError('Proof uses a partial equity class')
+        upper=Decimal(assets['upper_bound'])-Decimal(equity['lower_bound'])
     elif proof['kind']=='remaining_recognized_assets':
         categories=[g['category'] for g in proof['nonfinancial_groups']]
         if len(categories)!=len(set(categories)):raise ValueError('Overlapping proof categories')
         allowed={'property_and_equipment':{'PropertyPlantAndEquipmentNet',
             'PropertyPlantAndEquipmentAndFinanceLeaseRightOfUseAssetAfterAccumulatedDepreciationAndAmortization'},
+            'operating_lease_asset':{'OperatingLeaseRightOfUseAsset'},
             'inventory':{'InventoryNet'},'goodwill_and_other_intangibles':{'Goodwill',
             'IntangibleAssetsNetExcludingGoodwill','FiniteLivedIntangibleAssetsNet','GoodwillAndIntangibleAssetsNet'}}
         for group in proof['nonfinancial_groups']:

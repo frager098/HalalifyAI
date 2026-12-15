@@ -11,6 +11,23 @@
   },
   "manual_annual_disclosures": [
     {
+      "ticker": "V",
+      "cik": "0001403161",
+      "accession_number": "0001403161-25-000089",
+      "source_sha256": "40c025df0e7f9d8a072cf8004b96296c2c3cfe3d2557ba259dffa324852f6d4c",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+      "row_ordinal": 600,
+      "expected_cells": ["Interest and dividend income on cash and investments", "$", "791", "", "", "$", "992", "", "", "$", "745", ""],
+      "reported_label": "Interest and dividend income on cash and investments",
+      "value_decimal": "791000000",
+      "unit": "USD",
+      "display_scale": "millions",
+      "period_start": "2024-10-01",
+      "period_end": "2025-09-30",
+      "classification": "combined_interest_and_dividends_not_separate_gross_interest",
+      "interpretation": "Note 6, fiscal 2025 column. Combined observation only; the gross-interest split is unavailable in this row."
+    },
+    {
       "ticker": "COST",
       "cik": "0000909832",
       "accession_number": "0000909832-25-000101",
@@ -349,6 +366,44 @@
       "interpretation": "Original balance-sheet short-term borrowing component of Financial Products; carrying amount and not a finance-lease tag. A borrowing floor only, never the complete consolidated debt total."
     }
   ],
+  "reviewed_balance_sheet_amounts": {
+    "AMD": {
+      "cik": "0000002488",
+      "accession_number": "0000002488-25-000166",
+      "source_sha256": "b22804b1e579bf335941794d3a71863b7e377732c43ab963a9b29c446f258439",
+      "report_date": "2025-09-27",
+      "facts": {
+        "total_consolidated_equity_usd": "60790000000"
+      }
+    },
+    "COST": {
+      "cik": "0000909832",
+      "accession_number": "0000909832-25-000169",
+      "source_sha256": "4a9d98448577b34e1859e86ec3c619c3d8c69b6c0871e0132fe006efd82a768f",
+      "report_date": "2025-11-23",
+      "facts": {
+        "operating_lease_asset_usd": "2730000000"
+      }
+    },
+    "GOOGL": {
+      "cik": "0001652044",
+      "accession_number": "0001652044-25-000091",
+      "source_sha256": "9abba560876a35b725d9a261f49966eeab92d531943eadc4409d0a6c15f68034",
+      "report_date": "2025-09-30",
+      "facts": {
+        "operating_lease_asset_usd": "14524000000"
+      }
+    },
+    "NFLX": {
+      "cik": "0001065280",
+      "accession_number": "0001065280-25-000406",
+      "source_sha256": "c6fd17367f378f55a996fc7d93f1c4d8874aae1edb7f2e0bd45c1b2d01cf9e41",
+      "report_date": "2025-09-30",
+      "facts": {
+        "operating_lease_asset_usd": "2296670000"
+      }
+    }
+  },
   "reviewed_non_debt_liabilities": {
     "ADBE": {
       "cik": "0000796343",

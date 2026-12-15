@@ -132,3 +132,26 @@ def test_reviewed_operating_lease_and_payroll_set_a_conservative_debt_ceiling():
     assert validate_upper_proof(checks['debt'], CONFIG['debt_assets_limit'], END)
     unreviewed = apply_accounting_bounds(balance_checks(facts, END, CONFIG), facts, END, CONFIG)
     assert unreviewed['debt']['status'] != 'passes_filter'
+
+
+def test_reviewed_consolidated_equity_bounds_untagged_total_liabilities():
+    facts = [fact('Assets', 100), fact('StockholdersEquity', 80), fact('LongTermDebt', 12)]
+    checks = apply_accounting_bounds(balance_checks(facts, END, CONFIG), facts, END, CONFIG,
+                                    reviewed_balance={'total_consolidated_equity_usd': '80'})
+    assert checks['debt']['maximum_amount'] == '20'
+    assert checks['debt']['status'] == 'passes_filter'
+    assert validate_upper_proof(checks['debt'], CONFIG['debt_assets_limit'], END)
+    with pytest.raises(ValueError, match='consolidated equity'):
+        liability_envelope(facts, END, reviewed_total_equity='79')
+
+
+def test_reviewed_separate_operating_lease_asset_narrows_asset_ceiling():
+    facts = [fact('Assets', 100), fact('PropertyPlantAndEquipmentNet', 55),
+             fact('OperatingLeaseRightOfUseAsset', 15)]
+    assert financial_asset_envelope(facts, END)['numerator_upper'] == '45'
+    checks = apply_accounting_bounds(balance_checks(facts, END, CONFIG), facts, END, CONFIG,
+                                    reviewed_balance={'operating_lease_asset_usd': '15'})
+    assert checks['cash_and_interest_items']['maximum_amount'] == '30'
+    assert validate_upper_proof(checks['cash_and_interest_items'], CONFIG['cash_items_assets_limit'], END)
+    with pytest.raises(ValueError, match='operating lease asset differs'):
+        financial_asset_envelope(facts, END, reviewed_operating_lease_asset='14')

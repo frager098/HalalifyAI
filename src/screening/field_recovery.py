@@ -197,7 +197,8 @@ def recover_income_check(check, annual, mappings):
         if not row or row['cells']!=mapping['expected_cells']:
             raise ValueError('Reviewed interest-income table changed')
         candidates.append(dict(mapping,concept='SourceReviewedAnnualTable',value=mapping['value_decimal'],
-            dimensions=[],row_label=mapping['reported_label'],context_id='original-table-row-'+str(mapping['row_ordinal'])))
+            dimensions=[],row_label=mapping['reported_label'],context_id='original-table-row-'+str(mapping['row_ordinal']),
+            available_from_session=annual['available_from_session']))
     exact=[f for f in candidates if f['classification']=='reported_gross_interest_candidate'
            and Decimal(f['value'])>=0 and f['period_end']==annual['report_date']]
     revenue=check.get('revenue_candidate')

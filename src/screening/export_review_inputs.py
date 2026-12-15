@@ -119,6 +119,12 @@ def export_company(company, wahed_position, cutoff):
             "status": income["status"],
             "reported_revenue_observation": reported_fact(income.get("revenue_candidate"), cutoff),
             "reported_interest_component": reported_fact(income.get("interest_candidate"), cutoff),
+            "reported_combined_interest_observations": [
+                reported_fact(fact, cutoff)
+                for fact in income.get("recovered_interest_disclosures", [])
+                if fact.get("classification") == "combined_interest_and_dividends_not_separate_gross_interest"
+                and fact.get("concept") == "SourceReviewedAnnualTable"
+            ],
             "reviewed_noncompliant_income_total_usd": reviewed_total(income),
         },
         "business_activity": {
