@@ -1,4 +1,4 @@
-"""Run a fixed-window, equal-weight portfolio demo from the SPUS stock list."""
+"""Run a fixed-window equal-weight portfolio from dated fund holdings."""
 
 import argparse
 from datetime import date, datetime
@@ -11,11 +11,14 @@ import pandas as pd
 
 from .data.price_audit import require_audited_prices
 from .data.reconciliation import save_json, sha256
+from .screening.export_review_inputs import WAHED
 
 STARTING_VALUE = 10_000
 BENCHMARK = "SPY"
 DEMO_CONFIG = Path("configs/portfolio_demo_spus_20250831.json")
 ENTRY_PREDICTIONS = Path("reports/portfolio_demo_spus_phase9/entry_predictions.json")
+HLAL_HOLDINGS = Path("reports/screening/ftse_yasaar_2025_v13/screening_inputs.json")
+HLAL_PREDICTIONS = Path("reports/portfolio_demo_hlal/entry_predictions.json")
 PREDICTION_CLASSES = {"return": ("Lower", "Middle", "Higher"), "risk": ("Low", "Medium", "High")}
 
 
@@ -86,14 +89,39 @@ def display_predictions(source, tickers, expected_session, price_hash):
     return result
 
 
-def run(repo, prices_path, out):
-    list_path = repo / DEMO_CONFIG
-    holdings = json.loads(list_path.read_text(encoding="utf-8"))
+def hlal_holdings(snapshot, registered_tickers):
+    """Select holdings from the previously verified SEC snapshot."""
+    filing = snapshot["external_holdings_source"]
+    companies = snapshot["companies"]
+    if filing != WAHED or [row["ticker"] for row in companies] != registered_tickers:
+        raise ValueError("HLAL holdings must match the registered filing and research universe")
+    return {
+        "fund_ticker": filing["ticker"],
+        "screening_basis": "Wahed HLAL holdings reported in SEC Form N-PORT",
+        "holdings_as_of": filing["holdings_as_of"],
+        "filing_accepted_at_et": filing["sec_accepted_at_et"],
+        "filing_url": filing["filing_index_url"],
+        "demo_cutoff": snapshot["information_cutoff"],
+        "company_tickers": [row["ticker"] for row in companies if row["wahed_holding"] is not None],
+    }
+
+
+def run(repo, prices_path, out, fund="hlal"):
     pipeline = json.loads((repo / "configs/data_pipeline.json").read_text(encoding="utf-8"))
     universe = json.loads((repo / "configs/screening_universe.json").read_text(encoding="utf-8"))
+    if fund == "hlal":
+        list_path, prediction_path = repo / HLAL_HOLDINGS, repo / HLAL_PREDICTIONS
+        holdings = hlal_holdings(json.loads(list_path.read_text(encoding="utf-8")), universe["company_tickers"])
+    elif fund == "spus":
+        list_path, prediction_path = repo / DEMO_CONFIG, repo / ENTRY_PREDICTIONS
+        holdings = json.loads(list_path.read_text(encoding="utf-8"))
+        if (len(holdings["company_tickers"]) != 29
+                or not set(holdings["company_tickers"]) <= set(universe["company_tickers"])):
+            raise ValueError("Expected the 29 registered SPUS demo stocks in the FYP universe")
+        holdings["filing_url"] = holdings["source"]["filing_url"]
+    else:
+        raise ValueError("Expected fund 'hlal' or 'spus'")
     tickers = holdings["company_tickers"]
-    if len(tickers) != 29 or not set(tickers) <= set(universe["company_tickers"]):
-        raise ValueError("Expected the 29 registered SPUS demo stocks in the FYP universe")
     if out.exists():
         raise FileExistsError(f"Choose a new output directory: {out}")
 
@@ -112,7 +140,6 @@ def run(repo, prices_path, out):
     prices = pd.read_csv(prices_path)
     stocks, portfolio, benchmark = build_paths(prices, tickers, sessions)
 
-    prediction_path = repo / ENTRY_PREDICTIONS
     source = json.loads(prediction_path.read_text(encoding="utf-8"))
     signal = calendar.previous_session(sessions[0]).date().isoformat()
     predictions = display_predictions(source, tickers, signal, input_hash)
@@ -121,7 +148,9 @@ def run(repo, prices_path, out):
     last = stocks.iloc[-1]
     report = {
         "strategy": "equal_weight_at_entry_buy_and_hold",
+        "fund_ticker": holdings["fund_ticker"],
         "eligibility_source": holdings["screening_basis"],
+        "filing_url": holdings["filing_url"],
         "holdings_as_of": holdings["holdings_as_of"],
         "filing_accepted_at_et": holdings["filing_accepted_at_et"],
         "stock_list_sha256": sha256(list_path),
@@ -166,7 +195,7 @@ def render_report(report):
     portfolio = report["portfolio_performance"]
     benchmark = report["benchmark_performance"]
     lines = [
-        "# SPUS portfolio demo",
+        f'# {report["fund_ticker"]} equal-weight portfolio',
         "",
         f'At the close on **{report["start_session"]}**, the demo split **${report["starting_value_usd"]:,}**',
         f'equally across **{len(report["holdings"])} stocks** and held them through **{report["end_session"]}**.',
@@ -180,9 +209,10 @@ def render_report(report):
         "",
         "The simulation uses adjusted closes and assumes fractional allocations. Trading costs,",
         "taxes and purification are outside its scope. All holdings start at the same weight",
-        "and drift with their returns. This is a single historical window using the",
-        "29-stock SPUS demo list and an equal-weight rule.",
-        "SPY serves only as a broad-market comparison.",
+        "and drift with their returns. SPY serves only as a broad-market comparison.",
+        f'The stock list comes from **{report["fund_ticker"]}** holdings dated **{report["holdings_as_of"]}**.',
+        f'The filing was public before entry. [SEC holdings filing]({report["filing_url"]})',
+        "HalalifyAI reports its own Shariah screening results separately.",
         "",
         "## Holdings",
         "",
@@ -216,6 +246,7 @@ def render_report(report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prices", type=Path, help="Path to the registered audited prices")
+    parser.add_argument("--fund", choices=("hlal", "spus"), default="hlal", help="Dated fund holdings to use")
     parser.add_argument("--out", type=Path, required=True, help="New output directory")
     options = parser.parse_args()
-    run(Path.cwd(), options.prices, options.out)
+    run(Path.cwd(), options.prices, options.out, options.fund)

@@ -5,6 +5,10 @@ The V7 historical 2025 screen has **22 rule failures, 28 undecided stocks and 0 
 Read [all 50 results](reports/screening/ftse_yasaar_2025_v7/results.md) or
 [the per-stock data gaps](reports/screening/ftse_yasaar_2025_v7/data_gaps.csv).
 
+The default equal-weight portfolio uses dated Wahed HLAL holdings. Open the
+[portfolio and stock predictions](reports/portfolio_demo_hlal/results.md) or
+[reproduce the run](docs/portfolio_hlal.md).
+
 Python AI service for Halalify.
 
 The service will provide:
@@ -128,7 +132,7 @@ as the code. `configs/data_pipeline.json` records its exact checksum. Use
 `src/data` has **10 main Python files**, with two investigation tools under
 `src/data/research/`. See [the file map and individual commands](docs/data_workflow.md).
 
-## Historical screening implementation — 20 October 2026
+## Historical screening implementation â€” 20 October 2026
 
 The current screening implementation and source review are documented in [screening_methodology.md](docs/screening_methodology.md). The executed retained-data screen covers all 50 stocks as of **31 December 2025**: **0 complete evidenced research passes, 21 initial-filter failures and 29 requiring review**. These are not current-market or official Yasaar verdicts.
 

@@ -24,3 +24,4 @@ reports/screening/ftse_yasaar_2025_provider_check/*.json -text whitespace=blank-
 reports/screening/ftse_yasaar_2025_v12/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/screening/ftse_yasaar_2025_alternative_source/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/screening/ftse_yasaar_2025_v13/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/portfolio_demo_hlal/entry_predictions.json -text

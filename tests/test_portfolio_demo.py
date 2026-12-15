@@ -1,7 +1,8 @@
 import pandas as pd
 import pytest
 
-from src.portfolio_demo import build_paths, display_predictions, performance
+from src.portfolio_demo import build_paths, display_predictions, hlal_holdings, performance
+from src.screening.export_review_inputs import WAHED
 
 
 @pytest.fixture
@@ -60,3 +61,29 @@ def test_demo_displays_classes_and_rejects_stale_or_missing_forecasts():
         display_predictions(source, ["AAA"], "2025-10-30", "snapshot")
     with pytest.raises(ValueError, match="one prediction"):
         display_predictions(source, ["AAA", "BBB"], "2025-10-29", "snapshot")
+
+
+def test_hlal_uses_dated_positions_and_never_applies_the_later_screen():
+    companies = [
+        {"ticker": "AAA", "wahed_holding": {"reported_name": "Company A"},
+         "research_status": "fails_initial_filters"},
+        {"ticker": "BBB", "wahed_holding": {"reported_name": "Company B"},
+         "research_status": "needs_review"},
+        {"ticker": "CCC", "wahed_holding": None,
+         "research_status": "passes_research_filters"},
+    ]
+    snapshot = {
+        "external_holdings_source": WAHED.copy(),
+        "information_cutoff": "2025-12-31",
+        "companies": companies,
+    }
+    holdings = hlal_holdings(snapshot, ["AAA", "BBB", "CCC"])
+    assert holdings["company_tickers"] == ["AAA", "BBB"]
+    assert holdings["holdings_as_of"] == "2025-08-31"
+    assert holdings["filing_accepted_at_et"] == "2025-10-29T11:12:41-04:00"
+    assert companies[0]["research_status"] == "fails_initial_filters"
+    with pytest.raises(ValueError, match="registered filing and research universe"):
+        hlal_holdings(snapshot, ["AAA", "CCC"])
+    snapshot["external_holdings_source"]["holdings_as_of"] = "2025-11-30"
+    with pytest.raises(ValueError, match="registered filing and research universe"):
+        hlal_holdings(snapshot, ["AAA", "BBB", "CCC"])
