@@ -1,0 +1,2488 @@
+{
+  "start_session": "2024-08-01",
+  "end_session": "2025-12-31",
+  "starting_value_usd": 10000,
+  "closing_valuations": 356,
+  "monthly_allocations": 17,
+  "performance": {
+    "equal_weight": {
+      "ending_value_usd": 11825.27,
+      "return_pct": 18.252726,
+      "max_drawdown_pct": -19.367957,
+      "annualized_realized_volatility_pct": 17.354546,
+      "average_monthly_one_way_turnover_pct": 4.131056
+    },
+    "spy": {
+      "ending_value_usd": 12787.51,
+      "return_pct": 27.875111,
+      "max_drawdown_pct": -18.754263,
+      "annualized_realized_volatility_pct": 18.039179,
+      "average_monthly_one_way_turnover_pct": null
+    }
+  },
+  "rebalances": [
+    {
+      "rebalance_date": "2024-08-01",
+      "signal_date": "2024-07-31",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0001145549-24-046260",
+      "holdings_public_at_et": "2024-07-29T13:59:03-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "LLY",
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": null
+      }
+    },
+    {
+      "rebalance_date": "2024-09-03",
+      "signal_date": "2024-08-30",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0001145549-24-046260",
+      "holdings_public_at_et": "2024-07-29T13:59:03-04:00",
+      "stock_count": 22,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "LLY",
+        "MRK",
+        "TMO"
+      ],
+      "equal_weight_pct": 4.545455,
+      "one_way_turnover_pct": {
+        "equal_weight": 5.028927
+      }
+    },
+    {
+      "rebalance_date": "2024-10-01",
+      "signal_date": "2024-09-30",
+      "holdings_as_of": "2024-05-31",
+      "sec_accession": "0001145549-24-046260",
+      "holdings_public_at_et": "2024-07-29T13:59:03-04:00",
+      "stock_count": 22,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "LLY",
+        "MRK",
+        "TMO"
+      ],
+      "equal_weight_pct": 4.545455,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.560645
+      }
+    },
+    {
+      "rebalance_date": "2024-11-01",
+      "signal_date": "2024-10-31",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0001145549-24-064071",
+      "holdings_public_at_et": "2024-10-18T11:46:43-04:00",
+      "stock_count": 22,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "MRK",
+        "TMO"
+      ],
+      "equal_weight_pct": 4.545455,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.191175
+      }
+    },
+    {
+      "rebalance_date": "2024-12-02",
+      "signal_date": "2024-11-29",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0001145549-24-064071",
+      "holdings_public_at_et": "2024-10-18T11:46:43-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 4.912018
+      }
+    },
+    {
+      "rebalance_date": "2025-01-02",
+      "signal_date": "2024-12-31",
+      "holdings_as_of": "2024-08-31",
+      "sec_accession": "0001145549-24-064071",
+      "holdings_public_at_et": "2024-10-18T11:46:43-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.740132
+      }
+    },
+    {
+      "rebalance_date": "2025-02-03",
+      "signal_date": "2025-01-31",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0001145549-25-003191",
+      "holdings_public_at_et": "2025-01-24T13:55:43-05:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.284485
+      }
+    },
+    {
+      "rebalance_date": "2025-03-03",
+      "signal_date": "2025-02-28",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0001145549-25-003191",
+      "holdings_public_at_et": "2025-01-24T13:55:43-05:00",
+      "stock_count": 24,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "TMO",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [],
+      "equal_weight_pct": 4.166667,
+      "one_way_turnover_pct": {
+        "equal_weight": 6.593334
+      }
+    },
+    {
+      "rebalance_date": "2025-04-01",
+      "signal_date": "2025-03-31",
+      "holdings_as_of": "2024-11-30",
+      "sec_accession": "0001145549-25-003191",
+      "holdings_public_at_et": "2025-01-24T13:55:43-05:00",
+      "stock_count": 24,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "TMO",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [],
+      "equal_weight_pct": 4.166667,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.935235
+      }
+    },
+    {
+      "rebalance_date": "2025-05-01",
+      "signal_date": "2025-04-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0001145549-25-027271",
+      "holdings_public_at_et": "2025-04-28T12:51:02-04:00",
+      "stock_count": 24,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "TMO",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [],
+      "equal_weight_pct": 4.166667,
+      "one_way_turnover_pct": {
+        "equal_weight": 3.070331
+      }
+    },
+    {
+      "rebalance_date": "2025-06-02",
+      "signal_date": "2025-05-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0001145549-25-027271",
+      "holdings_public_at_et": "2025-04-28T12:51:02-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 5.31504
+      }
+    },
+    {
+      "rebalance_date": "2025-07-01",
+      "signal_date": "2025-06-30",
+      "holdings_as_of": "2025-02-28",
+      "sec_accession": "0001145549-25-027271",
+      "holdings_public_at_et": "2025-04-28T12:51:02-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 2.241922
+      }
+    },
+    {
+      "rebalance_date": "2025-08-01",
+      "signal_date": "2025-07-31",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0001145549-25-049786",
+      "holdings_public_at_et": "2025-07-30T08:57:25-04:00",
+      "stock_count": 23,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "UPS",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO"
+      ],
+      "equal_weight_pct": 4.347826,
+      "one_way_turnover_pct": {
+        "equal_weight": 3.189454
+      }
+    },
+    {
+      "rebalance_date": "2025-09-02",
+      "signal_date": "2025-08-29",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0001145549-25-049786",
+      "holdings_public_at_et": "2025-07-30T08:57:25-04:00",
+      "stock_count": 22,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO",
+        "UPS"
+      ],
+      "equal_weight_pct": 4.545455,
+      "one_way_turnover_pct": {
+        "equal_weight": 5.161422
+      }
+    },
+    {
+      "rebalance_date": "2025-10-01",
+      "signal_date": "2025-09-30",
+      "holdings_as_of": "2025-05-31",
+      "sec_accession": "0001145549-25-049786",
+      "holdings_public_at_et": "2025-07-30T08:57:25-04:00",
+      "stock_count": 22,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "KO",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO",
+        "UPS"
+      ],
+      "equal_weight_pct": 4.545455,
+      "one_way_turnover_pct": {
+        "equal_weight": 4.19137
+      }
+    },
+    {
+      "rebalance_date": "2025-11-03",
+      "signal_date": "2025-10-31",
+      "holdings_as_of": "2025-08-31",
+      "sec_accession": "0000894189-25-012333",
+      "holdings_public_at_et": "2025-10-29T11:12:41-04:00",
+      "stock_count": 21,
+      "included_tickers": [
+        "AAPL",
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "TMO",
+        "UPS"
+      ],
+      "equal_weight_pct": 4.761905,
+      "one_way_turnover_pct": {
+        "equal_weight": 7.491587
+      }
+    },
+    {
+      "rebalance_date": "2025-12-01",
+      "signal_date": "2025-11-28",
+      "holdings_as_of": "2025-08-31",
+      "sec_accession": "0000894189-25-012333",
+      "holdings_public_at_et": "2025-10-29T11:12:41-04:00",
+      "stock_count": 20,
+      "included_tickers": [
+        "MSFT",
+        "AMD",
+        "ADBE",
+        "CRM",
+        "CSCO",
+        "INTC",
+        "GOOGL",
+        "META",
+        "TSLA",
+        "NKE",
+        "JNJ",
+        "MRK",
+        "ABT",
+        "DHR",
+        "XOM",
+        "CVX",
+        "COP",
+        "SLB",
+        "PG",
+        "LIN"
+      ],
+      "excluded_failed_tickers": [
+        "AAPL",
+        "TMO",
+        "UPS"
+      ],
+      "equal_weight_pct": 5.0,
+      "one_way_turnover_pct": {
+        "equal_weight": 6.189824
+      }
+    }
+  ],
+  "daily_values": [
+    {
+      "date": "2024-08-01",
+      "equal_weight": 10000.0,
+      "spy": 10000.0
+    },
+    {
+      "date": "2024-08-02",
+      "equal_weight": 9792.5,
+      "spy": 9813.84
+    },
+    {
+      "date": "2024-08-05",
+      "equal_weight": 9537.01,
+      "spy": 9528.08
+    },
+    {
+      "date": "2024-08-06",
+      "equal_weight": 9532.56,
+      "spy": 9615.96
+    },
+    {
+      "date": "2024-08-07",
+      "equal_weight": 9503.66,
+      "spy": 9551.7
+    },
+    {
+      "date": "2024-08-08",
+      "equal_weight": 9710.34,
+      "spy": 9772.45
+    },
+    {
+      "date": "2024-08-09",
+      "equal_weight": 9723.69,
+      "spy": 9815.54
+    },
+    {
+      "date": "2024-08-12",
+      "equal_weight": 9695.5,
+      "spy": 9820.64
+    },
+    {
+      "date": "2024-08-13",
+      "equal_weight": 9814.44,
+      "spy": 9982.23
+    },
+    {
+      "date": "2024-08-14",
+      "equal_weight": 9808.44,
+      "spy": 10013.8
+    },
+    {
+      "date": "2024-08-15",
+      "equal_weight": 10011.09,
+      "spy": 10185.41
+    },
+    {
+      "date": "2024-08-16",
+      "equal_weight": 10036.34,
+      "spy": 10208.27
+    },
+    {
+      "date": "2024-08-19",
+      "equal_weight": 10139.86,
+      "spy": 10305.8
+    },
+    {
+      "date": "2024-08-20",
+      "equal_weight": 10099.64,
+      "spy": 10288.98
+    },
+    {
+      "date": "2024-08-21",
+      "equal_weight": 10132.94,
+      "spy": 10324.32
+    },
+    {
+      "date": "2024-08-22",
+      "equal_weight": 10032.94,
+      "spy": 10243.43
+    },
+    {
+      "date": "2024-08-23",
+      "equal_weight": 10139.67,
+      "spy": 10352.29
+    },
+    {
+      "date": "2024-08-26",
+      "equal_weight": 10140.06,
+      "spy": 10327.53
+    },
+    {
+      "date": "2024-08-27",
+      "equal_weight": 10123.81,
+      "spy": 10341.71
+    },
+    {
+      "date": "2024-08-28",
+      "equal_weight": 10025.73,
+      "spy": 10281.6
+    },
+    {
+      "date": "2024-08-29",
+      "equal_weight": 10079.92,
+      "spy": 10282.55
+    },
+    {
+      "date": "2024-08-30",
+      "equal_weight": 10170.18,
+      "spy": 10380.83
+    },
+    {
+      "date": "2024-09-03",
+      "equal_weight": 9973.97,
+      "spy": 10167.07
+    },
+    {
+      "date": "2024-09-04",
+      "equal_weight": 9960.91,
+      "spy": 10146.28
+    },
+    {
+      "date": "2024-09-05",
+      "equal_weight": 9926.79,
+      "spy": 10121.71
+    },
+    {
+      "date": "2024-09-06",
+      "equal_weight": 9773.16,
+      "spy": 9951.24
+    },
+    {
+      "date": "2024-09-09",
+      "equal_weight": 9863.51,
+      "spy": 10062.75
+    },
+    {
+      "date": "2024-09-10",
+      "equal_weight": 9879.21,
+      "spy": 10106.59
+    },
+    {
+      "date": "2024-09-11",
+      "equal_weight": 9924.05,
+      "spy": 10210.16
+    },
+    {
+      "date": "2024-09-12",
+      "equal_weight": 9984.56,
+      "spy": 10296.16
+    },
+    {
+      "date": "2024-09-13",
+      "equal_weight": 9990.82,
+      "spy": 10350.02
+    },
+    {
+      "date": "2024-09-16",
+      "equal_weight": 10076.48,
+      "spy": 10365.33
+    },
+    {
+      "date": "2024-09-17",
+      "equal_weight": 10118.32,
+      "spy": 10369.49
+    },
+    {
+      "date": "2024-09-18",
+      "equal_weight": 10067.6,
+      "spy": 10338.68
+    },
+    {
+      "date": "2024-09-19",
+      "equal_weight": 10264.81,
+      "spy": 10515.2
+    },
+    {
+      "date": "2024-09-20",
+      "equal_weight": 10286.96,
+      "spy": 10497.06
+    },
+    {
+      "date": "2024-09-23",
+      "equal_weight": 10349.62,
+      "spy": 10523.14
+    },
+    {
+      "date": "2024-09-24",
+      "equal_weight": 10377.09,
+      "spy": 10553.38
+    },
+    {
+      "date": "2024-09-25",
+      "equal_weight": 10358.95,
+      "spy": 10530.14
+    },
+    {
+      "date": "2024-09-26",
+      "equal_weight": 10391.08,
+      "spy": 10571.9
+    },
+    {
+      "date": "2024-09-27",
+      "equal_weight": 10443.63,
+      "spy": 10556.41
+    },
+    {
+      "date": "2024-09-30",
+      "equal_weight": 10477.16,
+      "spy": 10598.74
+    },
+    {
+      "date": "2024-10-01",
+      "equal_weight": 10428.7,
+      "spy": 10503.86
+    },
+    {
+      "date": "2024-10-02",
+      "equal_weight": 10397.71,
+      "spy": 10508.21
+    },
+    {
+      "date": "2024-10-03",
+      "equal_weight": 10375.96,
+      "spy": 10489.12
+    },
+    {
+      "date": "2024-10-04",
+      "equal_weight": 10476.54,
+      "spy": 10584.38
+    },
+    {
+      "date": "2024-10-07",
+      "equal_weight": 10369.0,
+      "spy": 10488.75
+    },
+    {
+      "date": "2024-10-08",
+      "equal_weight": 10409.79,
+      "spy": 10587.97
+    },
+    {
+      "date": "2024-10-09",
+      "equal_weight": 10437.66,
+      "spy": 10661.3
+    },
+    {
+      "date": "2024-10-10",
+      "equal_weight": 10416.31,
+      "spy": 10642.59
+    },
+    {
+      "date": "2024-10-11",
+      "equal_weight": 10427.97,
+      "spy": 10706.28
+    },
+    {
+      "date": "2024-10-14",
+      "equal_weight": 10470.66,
+      "spy": 10793.79
+    },
+    {
+      "date": "2024-10-15",
+      "equal_weight": 10370.63,
+      "spy": 10710.06
+    },
+    {
+      "date": "2024-10-16",
+      "equal_weight": 10399.75,
+      "spy": 10756.55
+    },
+    {
+      "date": "2024-10-17",
+      "equal_weight": 10407.45,
+      "spy": 10757.5
+    },
+    {
+      "date": "2024-10-18",
+      "equal_weight": 10414.44,
+      "spy": 10798.89
+    },
+    {
+      "date": "2024-10-21",
+      "equal_weight": 10365.19,
+      "spy": 10781.12
+    },
+    {
+      "date": "2024-10-22",
+      "equal_weight": 10326.07,
+      "spy": 10775.45
+    },
+    {
+      "date": "2024-10-23",
+      "equal_weight": 10230.08,
+      "spy": 10676.99
+    },
+    {
+      "date": "2024-10-24",
+      "equal_weight": 10303.96,
+      "spy": 10700.04
+    },
+    {
+      "date": "2024-10-25",
+      "equal_weight": 10331.07,
+      "spy": 10696.26
+    },
+    {
+      "date": "2024-10-28",
+      "equal_weight": 10327.59,
+      "spy": 10729.34
+    },
+    {
+      "date": "2024-10-29",
+      "equal_weight": 10326.44,
+      "spy": 10746.73
+    },
+    {
+      "date": "2024-10-30",
+      "equal_weight": 10246.91,
+      "spy": 10714.22
+    },
+    {
+      "date": "2024-10-31",
+      "equal_weight": 10121.02,
+      "spy": 10504.24
+    },
+    {
+      "date": "2024-11-01",
+      "equal_weight": 10189.01,
+      "spy": 10548.47
+    },
+    {
+      "date": "2024-11-04",
+      "equal_weight": 10162.86,
+      "spy": 10525.79
+    },
+    {
+      "date": "2024-11-05",
+      "equal_weight": 10239.87,
+      "spy": 10653.17
+    },
+    {
+      "date": "2024-11-06",
+      "equal_weight": 10463.33,
+      "spy": 10917.96
+    },
+    {
+      "date": "2024-11-07",
+      "equal_weight": 10552.89,
+      "spy": 11002.44
+    },
+    {
+      "date": "2024-11-08",
+      "equal_weight": 10591.79,
+      "spy": 11050.07
+    },
+    {
+      "date": "2024-11-11",
+      "equal_weight": 10651.45,
+      "spy": 11060.65
+    },
+    {
+      "date": "2024-11-12",
+      "equal_weight": 10580.59,
+      "spy": 11026.25
+    },
+    {
+      "date": "2024-11-13",
+      "equal_weight": 10615.23,
+      "spy": 11031.54
+    },
+    {
+      "date": "2024-11-14",
+      "equal_weight": 10537.48,
+      "spy": 10960.67
+    },
+    {
+      "date": "2024-11-15",
+      "equal_weight": 10430.65,
+      "spy": 10820.25
+    },
+    {
+      "date": "2024-11-18",
+      "equal_weight": 10519.04,
+      "spy": 10864.66
+    },
+    {
+      "date": "2024-11-19",
+      "equal_weight": 10502.28,
+      "spy": 10904.35
+    },
+    {
+      "date": "2024-11-20",
+      "equal_weight": 10510.33,
+      "spy": 10907.94
+    },
+    {
+      "date": "2024-11-21",
+      "equal_weight": 10553.81,
+      "spy": 10966.53
+    },
+    {
+      "date": "2024-11-22",
+      "equal_weight": 10645.71,
+      "spy": 11000.55
+    },
+    {
+      "date": "2024-11-25",
+      "equal_weight": 10651.45,
+      "spy": 11037.78
+    },
+    {
+      "date": "2024-11-26",
+      "equal_weight": 10653.12,
+      "spy": 11095.42
+    },
+    {
+      "date": "2024-11-27",
+      "equal_weight": 10606.35,
+      "spy": 11061.97
+    },
+    {
+      "date": "2024-11-29",
+      "equal_weight": 10665.8,
+      "spy": 11130.58
+    },
+    {
+      "date": "2024-12-02",
+      "equal_weight": 10717.63,
+      "spy": 11150.61
+    },
+    {
+      "date": "2024-12-03",
+      "equal_weight": 10669.8,
+      "spy": 11155.71
+    },
+    {
+      "date": "2024-12-04",
+      "equal_weight": 10686.6,
+      "spy": 11225.08
+    },
+    {
+      "date": "2024-12-05",
+      "equal_weight": 10647.36,
+      "spy": 11206.55
+    },
+    {
+      "date": "2024-12-06",
+      "equal_weight": 10653.08,
+      "spy": 11227.72
+    },
+    {
+      "date": "2024-12-09",
+      "equal_weight": 10609.98,
+      "spy": 11169.89
+    },
+    {
+      "date": "2024-12-10",
+      "equal_weight": 10611.81,
+      "spy": 11135.3
+    },
+    {
+      "date": "2024-12-11",
+      "equal_weight": 10684.47,
+      "spy": 11221.3
+    },
+    {
+      "date": "2024-12-12",
+      "equal_weight": 10610.55,
+      "spy": 11163.46
+    },
+    {
+      "date": "2024-12-13",
+      "equal_weight": 10557.51,
+      "spy": 11161.2
+    },
+    {
+      "date": "2024-12-16",
+      "equal_weight": 10569.45,
+      "spy": 11209.01
+    },
+    {
+      "date": "2024-12-17",
+      "equal_weight": 10560.1,
+      "spy": 11162.71
+    },
+    {
+      "date": "2024-12-18",
+      "equal_weight": 10261.32,
+      "spy": 10830.07
+    },
+    {
+      "date": "2024-12-19",
+      "equal_weight": 10212.96,
+      "spy": 10826.67
+    },
+    {
+      "date": "2024-12-20",
+      "equal_weight": 10263.14,
+      "spy": 10956.7
+    },
+    {
+      "date": "2024-12-23",
+      "equal_weight": 10347.27,
+      "spy": 11022.28
+    },
+    {
+      "date": "2024-12-24",
+      "equal_weight": 10457.68,
+      "spy": 11144.94
+    },
+    {
+      "date": "2024-12-26",
+      "equal_weight": 10443.18,
+      "spy": 11145.7
+    },
+    {
+      "date": "2024-12-27",
+      "equal_weight": 10365.14,
+      "spy": 11028.33
+    },
+    {
+      "date": "2024-12-30",
+      "equal_weight": 10241.33,
+      "spy": 10902.46
+    },
+    {
+      "date": "2024-12-31",
+      "equal_weight": 10252.9,
+      "spy": 10862.77
+    },
+    {
+      "date": "2025-01-02",
+      "equal_weight": 10185.7,
+      "spy": 10836.12
+    },
+    {
+      "date": "2025-01-03",
+      "equal_weight": 10272.17,
+      "spy": 10971.63
+    },
+    {
+      "date": "2025-01-06",
+      "equal_weight": 10281.61,
+      "spy": 11034.76
+    },
+    {
+      "date": "2025-01-07",
+      "equal_weight": 10269.21,
+      "spy": 10910.02
+    },
+    {
+      "date": "2025-01-08",
+      "equal_weight": 10230.04,
+      "spy": 10926.08
+    },
+    {
+      "date": "2025-01-10",
+      "equal_weight": 10102.1,
+      "spy": 10759.2
+    },
+    {
+      "date": "2025-01-13",
+      "equal_weight": 10202.27,
+      "spy": 10775.83
+    },
+    {
+      "date": "2025-01-14",
+      "equal_weight": 10195.5,
+      "spy": 10790.76
+    },
+    {
+      "date": "2025-01-15",
+      "equal_weight": 10340.05,
+      "spy": 10986.94
+    },
+    {
+      "date": "2025-01-16",
+      "equal_weight": 10351.42,
+      "spy": 10965.77
+    },
+    {
+      "date": "2025-01-17",
+      "equal_weight": 10468.8,
+      "spy": 11075.96
+    },
+    {
+      "date": "2025-01-21",
+      "equal_weight": 10517.61,
+      "spy": 11177.26
+    },
+    {
+      "date": "2025-01-22",
+      "equal_weight": 10511.72,
+      "spy": 11240.2
+    },
+    {
+      "date": "2025-01-23",
+      "equal_weight": 10563.81,
+      "spy": 11301.43
+    },
+    {
+      "date": "2025-01-24",
+      "equal_weight": 10526.81,
+      "spy": 11268.55
+    },
+    {
+      "date": "2025-01-27",
+      "equal_weight": 10591.48,
+      "spy": 11109.03
+    },
+    {
+      "date": "2025-01-28",
+      "equal_weight": 10560.9,
+      "spy": 11204.66
+    },
+    {
+      "date": "2025-01-29",
+      "equal_weight": 10524.12,
+      "spy": 11154.39
+    },
+    {
+      "date": "2025-01-30",
+      "equal_weight": 10514.52,
+      "spy": 11214.3
+    },
+    {
+      "date": "2025-01-31",
+      "equal_weight": 10413.09,
+      "spy": 11154.58
+    },
+    {
+      "date": "2025-02-03",
+      "equal_weight": 10353.93,
+      "spy": 11079.55
+    },
+    {
+      "date": "2025-02-04",
+      "equal_weight": 10429.46,
+      "spy": 11153.82
+    },
+    {
+      "date": "2025-02-05",
+      "equal_weight": 10361.75,
+      "spy": 11198.99
+    },
+    {
+      "date": "2025-02-06",
+      "equal_weight": 10275.93,
+      "spy": 11237.93
+    },
+    {
+      "date": "2025-02-07",
+      "equal_weight": 10171.02,
+      "spy": 11135.11
+    },
+    {
+      "date": "2025-02-10",
+      "equal_weight": 10279.86,
+      "spy": 11210.71
+    },
+    {
+      "date": "2025-02-11",
+      "equal_weight": 10351.23,
+      "spy": 11219.22
+    },
+    {
+      "date": "2025-02-12",
+      "equal_weight": 10371.91,
+      "spy": 11183.12
+    },
+    {
+      "date": "2025-02-13",
+      "equal_weight": 10500.39,
+      "spy": 11301.05
+    },
+    {
+      "date": "2025-02-14",
+      "equal_weight": 10468.14,
+      "spy": 11300.67
+    },
+    {
+      "date": "2025-02-18",
+      "equal_weight": 10618.25,
+      "spy": 11333.75
+    },
+    {
+      "date": "2025-02-19",
+      "equal_weight": 10614.18,
+      "spy": 11360.4
+    },
+    {
+      "date": "2025-02-20",
+      "equal_weight": 10661.93,
+      "spy": 11313.15
+    },
+    {
+      "date": "2025-02-21",
+      "equal_weight": 10541.53,
+      "spy": 11119.62
+    },
+    {
+      "date": "2025-02-24",
+      "equal_weight": 10527.48,
+      "spy": 11069.15
+    },
+    {
+      "date": "2025-02-25",
+      "equal_weight": 10451.76,
+      "spy": 11013.97
+    },
+    {
+      "date": "2025-02-26",
+      "equal_weight": 10388.36,
+      "spy": 11019.64
+    },
+    {
+      "date": "2025-02-27",
+      "equal_weight": 10304.44,
+      "spy": 10843.68
+    },
+    {
+      "date": "2025-02-28",
+      "equal_weight": 10432.66,
+      "spy": 11012.83
+    },
+    {
+      "date": "2025-03-03",
+      "equal_weight": 10288.44,
+      "spy": 10820.06
+    },
+    {
+      "date": "2025-03-04",
+      "equal_weight": 10169.54,
+      "spy": 10691.92
+    },
+    {
+      "date": "2025-03-05",
+      "equal_weight": 10242.7,
+      "spy": 10806.83
+    },
+    {
+      "date": "2025-03-06",
+      "equal_weight": 10192.73,
+      "spy": 10614.99
+    },
+    {
+      "date": "2025-03-07",
+      "equal_weight": 10275.69,
+      "spy": 10674.53
+    },
+    {
+      "date": "2025-03-10",
+      "equal_weight": 10059.66,
+      "spy": 10390.09
+    },
+    {
+      "date": "2025-03-11",
+      "equal_weight": 9958.06,
+      "spy": 10303.72
+    },
+    {
+      "date": "2025-03-12",
+      "equal_weight": 10001.01,
+      "spy": 10358.53
+    },
+    {
+      "date": "2025-03-13",
+      "equal_weight": 9893.22,
+      "spy": 10220.37
+    },
+    {
+      "date": "2025-03-14",
+      "equal_weight": 10058.63,
+      "spy": 10431.48
+    },
+    {
+      "date": "2025-03-17",
+      "equal_weight": 10150.25,
+      "spy": 10511.99
+    },
+    {
+      "date": "2025-03-18",
+      "equal_weight": 10084.22,
+      "spy": 10398.4
+    },
+    {
+      "date": "2025-03-19",
+      "equal_weight": 10102.26,
+      "spy": 10511.61
+    },
+    {
+      "date": "2025-03-20",
+      "equal_weight": 10099.31,
+      "spy": 10481.19
+    },
+    {
+      "date": "2025-03-21",
+      "equal_weight": 10092.42,
+      "spy": 10484.59
+    },
+    {
+      "date": "2025-03-24",
+      "equal_weight": 10231.82,
+      "spy": 10672.45
+    },
+    {
+      "date": "2025-03-25",
+      "equal_weight": 10225.35,
+      "spy": 10697.96
+    },
+    {
+      "date": "2025-03-26",
+      "equal_weight": 10158.8,
+      "spy": 10570.39
+    },
+    {
+      "date": "2025-03-27",
+      "equal_weight": 10147.76,
+      "spy": 10542.23
+    },
+    {
+      "date": "2025-03-28",
+      "equal_weight": 9970.48,
+      "spy": 10329.99
+    },
+    {
+      "date": "2025-03-31",
+      "equal_weight": 10018.14,
+      "spy": 10399.35
+    },
+    {
+      "date": "2025-04-01",
+      "equal_weight": 9993.25,
+      "spy": 10428.64
+    },
+    {
+      "date": "2025-04-02",
+      "equal_weight": 10036.45,
+      "spy": 10494.6
+    },
+    {
+      "date": "2025-04-03",
+      "equal_weight": 9584.18,
+      "spy": 9977.51
+    },
+    {
+      "date": "2025-04-04",
+      "equal_weight": 8995.17,
+      "spy": 9393.32
+    },
+    {
+      "date": "2025-04-07",
+      "equal_weight": 8875.24,
+      "spy": 9376.69
+    },
+    {
+      "date": "2025-04-08",
+      "equal_weight": 8641.85,
+      "spy": 9229.84
+    },
+    {
+      "date": "2025-04-09",
+      "equal_weight": 9454.29,
+      "spy": 10199.01
+    },
+    {
+      "date": "2025-04-10",
+      "equal_weight": 9005.77,
+      "spy": 9752.23
+    },
+    {
+      "date": "2025-04-11",
+      "equal_weight": 9172.37,
+      "spy": 9926.1
+    },
+    {
+      "date": "2025-04-14",
+      "equal_weight": 9246.36,
+      "spy": 10022.49
+    },
+    {
+      "date": "2025-04-15",
+      "equal_weight": 9182.01,
+      "spy": 9994.33
+    },
+    {
+      "date": "2025-04-16",
+      "equal_weight": 9033.31,
+      "spy": 9772.26
+    },
+    {
+      "date": "2025-04-17",
+      "equal_weight": 9105.0,
+      "spy": 9786.24
+    },
+    {
+      "date": "2025-04-21",
+      "equal_weight": 8946.63,
+      "spy": 9553.21
+    },
+    {
+      "date": "2025-04-22",
+      "equal_weight": 9139.72,
+      "spy": 9801.74
+    },
+    {
+      "date": "2025-04-23",
+      "equal_weight": 9227.52,
+      "spy": 9953.7
+    },
+    {
+      "date": "2025-04-24",
+      "equal_weight": 9371.54,
+      "spy": 10163.1
+    },
+    {
+      "date": "2025-04-25",
+      "equal_weight": 9426.42,
+      "spy": 10236.62
+    },
+    {
+      "date": "2025-04-28",
+      "equal_weight": 9434.43,
+      "spy": 10240.59
+    },
+    {
+      "date": "2025-04-29",
+      "equal_weight": 9479.15,
+      "spy": 10305.04
+    },
+    {
+      "date": "2025-04-30",
+      "equal_weight": 9430.1,
+      "spy": 10309.2
+    },
+    {
+      "date": "2025-05-01",
+      "equal_weight": 9449.13,
+      "spy": 10382.15
+    },
+    {
+      "date": "2025-05-02",
+      "equal_weight": 9591.48,
+      "spy": 10536.37
+    },
+    {
+      "date": "2025-05-05",
+      "equal_weight": 9494.51,
+      "spy": 10475.89
+    },
+    {
+      "date": "2025-05-06",
+      "equal_weight": 9405.1,
+      "spy": 10388.39
+    },
+    {
+      "date": "2025-05-07",
+      "equal_weight": 9440.15,
+      "spy": 10432.05
+    },
+    {
+      "date": "2025-05-08",
+      "equal_weight": 9516.05,
+      "spy": 10504.62
+    },
+    {
+      "date": "2025-05-09",
+      "equal_weight": 9500.18,
+      "spy": 10491.39
+    },
+    {
+      "date": "2025-05-12",
+      "equal_weight": 9859.67,
+      "spy": 10838.01
+    },
+    {
+      "date": "2025-05-13",
+      "equal_weight": 9869.9,
+      "spy": 10909.64
+    },
+    {
+      "date": "2025-05-14",
+      "equal_weight": 9825.5,
+      "spy": 10923.63
+    },
+    {
+      "date": "2025-05-15",
+      "equal_weight": 9896.42,
+      "spy": 10976.92
+    },
+    {
+      "date": "2025-05-16",
+      "equal_weight": 9975.01,
+      "spy": 11046.47
+    },
+    {
+      "date": "2025-05-19",
+      "equal_weight": 9933.71,
+      "spy": 11058.57
+    },
+    {
+      "date": "2025-05-20",
+      "equal_weight": 9896.57,
+      "spy": 11021.34
+    },
+    {
+      "date": "2025-05-21",
+      "equal_weight": 9742.24,
+      "spy": 10835.55
+    },
+    {
+      "date": "2025-05-22",
+      "equal_weight": 9757.45,
+      "spy": 10839.9
+    },
+    {
+      "date": "2025-05-23",
+      "equal_weight": 9666.88,
+      "spy": 10765.81
+    },
+    {
+      "date": "2025-05-27",
+      "equal_weight": 9862.73,
+      "spy": 10989.78
+    },
+    {
+      "date": "2025-05-28",
+      "equal_weight": 9783.18,
+      "spy": 10926.08
+    },
+    {
+      "date": "2025-05-29",
+      "equal_weight": 9803.61,
+      "spy": 10969.17
+    },
+    {
+      "date": "2025-05-30",
+      "equal_weight": 9762.24,
+      "spy": 10957.08
+    },
+    {
+      "date": "2025-06-02",
+      "equal_weight": 9783.3,
+      "spy": 11018.69
+    },
+    {
+      "date": "2025-06-03",
+      "equal_weight": 9860.36,
+      "spy": 11081.63
+    },
+    {
+      "date": "2025-06-04",
+      "equal_weight": 9846.33,
+      "spy": 11078.6
+    },
+    {
+      "date": "2025-06-05",
+      "equal_weight": 9745.87,
+      "spy": 11025.12
+    },
+    {
+      "date": "2025-06-06",
+      "equal_weight": 9890.51,
+      "spy": 11138.33
+    },
+    {
+      "date": "2025-06-09",
+      "equal_weight": 9950.27,
+      "spy": 11148.34
+    },
+    {
+      "date": "2025-06-10",
+      "equal_weight": 10122.84,
+      "spy": 11211.47
+    },
+    {
+      "date": "2025-06-11",
+      "equal_weight": 10060.99,
+      "spy": 11179.53
+    },
+    {
+      "date": "2025-06-12",
+      "equal_weight": 10081.81,
+      "spy": 11223.94
+    },
+    {
+      "date": "2025-06-13",
+      "equal_weight": 9989.86,
+      "spy": 11098.45
+    },
+    {
+      "date": "2025-06-16",
+      "equal_weight": 10091.88,
+      "spy": 11204.1
+    },
+    {
+      "date": "2025-06-17",
+      "equal_weight": 9988.15,
+      "spy": 11108.28
+    },
+    {
+      "date": "2025-06-18",
+      "equal_weight": 9970.13,
+      "spy": 11106.58
+    },
+    {
+      "date": "2025-06-20",
+      "equal_weight": 9969.17,
+      "spy": 11080.49
+    },
+    {
+      "date": "2025-06-23",
+      "equal_weight": 10014.51,
+      "spy": 11189.92
+    },
+    {
+      "date": "2025-06-24",
+      "equal_weight": 10090.98,
+      "spy": 11313.72
+    },
+    {
+      "date": "2025-06-25",
+      "equal_weight": 10076.22,
+      "spy": 11319.95
+    },
+    {
+      "date": "2025-06-26",
+      "equal_weight": 10141.61,
+      "spy": 11408.59
+    },
+    {
+      "date": "2025-06-27",
+      "equal_weight": 10232.53,
+      "spy": 11465.29
+    },
+    {
+      "date": "2025-06-30",
+      "equal_weight": 10212.19,
+      "spy": 11520.1
+    },
+    {
+      "date": "2025-07-01",
+      "equal_weight": 10293.17,
+      "spy": 11516.32
+    },
+    {
+      "date": "2025-07-02",
+      "equal_weight": 10346.01,
+      "spy": 11568.48
+    },
+    {
+      "date": "2025-07-03",
+      "equal_weight": 10373.09,
+      "spy": 11659.77
+    },
+    {
+      "date": "2025-07-07",
+      "equal_weight": 10239.54,
+      "spy": 11572.83
+    },
+    {
+      "date": "2025-07-08",
+      "equal_weight": 10341.68,
+      "spy": 11566.4
+    },
+    {
+      "date": "2025-07-09",
+      "equal_weight": 10344.16,
+      "spy": 11635.77
+    },
+    {
+      "date": "2025-07-10",
+      "equal_weight": 10422.23,
+      "spy": 11668.65
+    },
+    {
+      "date": "2025-07-11",
+      "equal_weight": 10381.21,
+      "spy": 11627.64
+    },
+    {
+      "date": "2025-07-14",
+      "equal_weight": 10317.43,
+      "spy": 11649.75
+    },
+    {
+      "date": "2025-07-15",
+      "equal_weight": 10246.74,
+      "spy": 11600.05
+    },
+    {
+      "date": "2025-07-16",
+      "equal_weight": 10292.9,
+      "spy": 11638.79
+    },
+    {
+      "date": "2025-07-17",
+      "equal_weight": 10298.58,
+      "spy": 11710.04
+    },
+    {
+      "date": "2025-07-18",
+      "equal_weight": 10263.31,
+      "spy": 11701.54
+    },
+    {
+      "date": "2025-07-21",
+      "equal_weight": 10300.15,
+      "spy": 11723.65
+    },
+    {
+      "date": "2025-07-22",
+      "equal_weight": 10382.75,
+      "spy": 11725.35
+    },
+    {
+      "date": "2025-07-23",
+      "equal_weight": 10495.54,
+      "spy": 11825.14
+    },
+    {
+      "date": "2025-07-24",
+      "equal_weight": 10475.05,
+      "spy": 11828.92
+    },
+    {
+      "date": "2025-07-25",
+      "equal_weight": 10489.01,
+      "spy": 11879.0
+    },
+    {
+      "date": "2025-07-28",
+      "equal_weight": 10526.68,
+      "spy": 11875.98
+    },
+    {
+      "date": "2025-07-29",
+      "equal_weight": 10494.42,
+      "spy": 11844.61
+    },
+    {
+      "date": "2025-07-30",
+      "equal_weight": 10385.11,
+      "spy": 11829.68
+    },
+    {
+      "date": "2025-07-31",
+      "equal_weight": 10278.5,
+      "spy": 11785.45
+    },
+    {
+      "date": "2025-08-01",
+      "equal_weight": 10158.5,
+      "spy": 11592.11
+    },
+    {
+      "date": "2025-08-04",
+      "equal_weight": 10250.56,
+      "spy": 11768.44
+    },
+    {
+      "date": "2025-08-05",
+      "equal_weight": 10262.78,
+      "spy": 11708.72
+    },
+    {
+      "date": "2025-08-06",
+      "equal_weight": 10293.39,
+      "spy": 11798.49
+    },
+    {
+      "date": "2025-08-07",
+      "equal_weight": 10307.85,
+      "spy": 11788.47
+    },
+    {
+      "date": "2025-08-08",
+      "equal_weight": 10413.56,
+      "spy": 11880.52
+    },
+    {
+      "date": "2025-08-11",
+      "equal_weight": 10375.03,
+      "spy": 11856.89
+    },
+    {
+      "date": "2025-08-12",
+      "equal_weight": 10492.85,
+      "spy": 11983.14
+    },
+    {
+      "date": "2025-08-13",
+      "equal_weight": 10598.58,
+      "spy": 12024.15
+    },
+    {
+      "date": "2025-08-14",
+      "equal_weight": 10591.52,
+      "spy": 12025.29
+    },
+    {
+      "date": "2025-08-15",
+      "equal_weight": 10627.39,
+      "spy": 11997.13
+    },
+    {
+      "date": "2025-08-18",
+      "equal_weight": 10591.9,
+      "spy": 11994.48
+    },
+    {
+      "date": "2025-08-19",
+      "equal_weight": 10618.06,
+      "spy": 11929.47
+    },
+    {
+      "date": "2025-08-20",
+      "equal_weight": 10557.23,
+      "spy": 11897.72
+    },
+    {
+      "date": "2025-08-21",
+      "equal_weight": 10534.39,
+      "spy": 11850.09
+    },
+    {
+      "date": "2025-08-22",
+      "equal_weight": 10755.85,
+      "spy": 12032.09
+    },
+    {
+      "date": "2025-08-25",
+      "equal_weight": 10712.82,
+      "spy": 11979.17
+    },
+    {
+      "date": "2025-08-26",
+      "equal_weight": 10691.08,
+      "spy": 12029.26
+    },
+    {
+      "date": "2025-08-27",
+      "equal_weight": 10736.52,
+      "spy": 12056.66
+    },
+    {
+      "date": "2025-08-28",
+      "equal_weight": 10759.57,
+      "spy": 12099.37
+    },
+    {
+      "date": "2025-08-29",
+      "equal_weight": 10742.24,
+      "spy": 12027.18
+    },
+    {
+      "date": "2025-09-02",
+      "equal_weight": 10656.22,
+      "spy": 11938.16
+    },
+    {
+      "date": "2025-09-03",
+      "equal_weight": 10665.24,
+      "spy": 12002.8
+    },
+    {
+      "date": "2025-09-04",
+      "equal_weight": 10699.14,
+      "spy": 12103.15
+    },
+    {
+      "date": "2025-09-05",
+      "equal_weight": 10643.32,
+      "spy": 12068.0
+    },
+    {
+      "date": "2025-09-08",
+      "equal_weight": 10635.82,
+      "spy": 12097.67
+    },
+    {
+      "date": "2025-09-09",
+      "equal_weight": 10656.32,
+      "spy": 12125.64
+    },
+    {
+      "date": "2025-09-10",
+      "equal_weight": 10643.54,
+      "spy": 12160.61
+    },
+    {
+      "date": "2025-09-11",
+      "equal_weight": 10716.74,
+      "spy": 12261.72
+    },
+    {
+      "date": "2025-09-12",
+      "equal_weight": 10702.03,
+      "spy": 12257.56
+    },
+    {
+      "date": "2025-09-15",
+      "equal_weight": 10745.4,
+      "spy": 12322.96
+    },
+    {
+      "date": "2025-09-16",
+      "equal_weight": 10814.93,
+      "spy": 12305.95
+    },
+    {
+      "date": "2025-09-17",
+      "equal_weight": 10858.07,
+      "spy": 12290.64
+    },
+    {
+      "date": "2025-09-18",
+      "equal_weight": 10948.35,
+      "spy": 12348.09
+    },
+    {
+      "date": "2025-09-19",
+      "equal_weight": 10943.29,
+      "spy": 12409.33
+    },
+    {
+      "date": "2025-09-22",
+      "equal_weight": 10914.63,
+      "spy": 12467.92
+    },
+    {
+      "date": "2025-09-23",
+      "equal_weight": 10914.16,
+      "spy": 12400.07
+    },
+    {
+      "date": "2025-09-24",
+      "equal_weight": 10951.27,
+      "spy": 12360.57
+    },
+    {
+      "date": "2025-09-25",
+      "equal_weight": 10945.87,
+      "spy": 12303.68
+    },
+    {
+      "date": "2025-09-26",
+      "equal_weight": 11050.97,
+      "spy": 12374.18
+    },
+    {
+      "date": "2025-09-29",
+      "equal_weight": 11013.46,
+      "spy": 12408.95
+    },
+    {
+      "date": "2025-09-30",
+      "equal_weight": 11024.07,
+      "spy": 12455.63
+    },
+    {
+      "date": "2025-10-01",
+      "equal_weight": 11185.31,
+      "spy": 12497.97
+    },
+    {
+      "date": "2025-10-02",
+      "equal_weight": 11172.03,
+      "spy": 12512.52
+    },
+    {
+      "date": "2025-10-03",
+      "equal_weight": 11152.29,
+      "spy": 12512.33
+    },
+    {
+      "date": "2025-10-06",
+      "equal_weight": 11328.89,
+      "spy": 12557.12
+    },
+    {
+      "date": "2025-10-07",
+      "equal_weight": 11293.98,
+      "spy": 12510.63
+    },
+    {
+      "date": "2025-10-08",
+      "equal_weight": 11354.75,
+      "spy": 12585.1
+    },
+    {
+      "date": "2025-10-09",
+      "equal_weight": 11303.8,
+      "spy": 12548.81
+    },
+    {
+      "date": "2025-10-10",
+      "equal_weight": 11005.36,
+      "spy": 12209.56
+    },
+    {
+      "date": "2025-10-13",
+      "equal_weight": 11132.56,
+      "spy": 12396.86
+    },
+    {
+      "date": "2025-10-14",
+      "equal_weight": 11111.92,
+      "spy": 12381.74
+    },
+    {
+      "date": "2025-10-15",
+      "equal_weight": 11182.92,
+      "spy": 12436.73
+    },
+    {
+      "date": "2025-10-16",
+      "equal_weight": 11158.72,
+      "spy": 12352.06
+    },
+    {
+      "date": "2025-10-17",
+      "equal_weight": 11230.01,
+      "spy": 12422.18
+    },
+    {
+      "date": "2025-10-20",
+      "equal_weight": 11398.87,
+      "spy": 12551.27
+    },
+    {
+      "date": "2025-10-21",
+      "equal_weight": 11460.68,
+      "spy": 12551.08
+    },
+    {
+      "date": "2025-10-22",
+      "equal_weight": 11434.1,
+      "spy": 12485.87
+    },
+    {
+      "date": "2025-10-23",
+      "equal_weight": 11514.84,
+      "spy": 12559.96
+    },
+    {
+      "date": "2025-10-24",
+      "equal_weight": 11556.8,
+      "spy": 12662.58
+    },
+    {
+      "date": "2025-10-27",
+      "equal_weight": 11681.92,
+      "spy": 12811.89
+    },
+    {
+      "date": "2025-10-28",
+      "equal_weight": 11671.2,
+      "spy": 12845.91
+    },
+    {
+      "date": "2025-10-29",
+      "equal_weight": 11620.15,
+      "spy": 12852.15
+    },
+    {
+      "date": "2025-10-30",
+      "equal_weight": 11507.5,
+      "spy": 12710.78
+    },
+    {
+      "date": "2025-10-31",
+      "equal_weight": 11509.52,
+      "spy": 12752.55
+    },
+    {
+      "date": "2025-11-03",
+      "equal_weight": 11462.21,
+      "spy": 12776.36
+    },
+    {
+      "date": "2025-11-04",
+      "equal_weight": 11317.92,
+      "spy": 12624.97
+    },
+    {
+      "date": "2025-11-05",
+      "equal_weight": 11373.05,
+      "spy": 12668.82
+    },
+    {
+      "date": "2025-11-06",
+      "equal_weight": 11220.01,
+      "spy": 12532.74
+    },
+    {
+      "date": "2025-11-07",
+      "equal_weight": 11235.18,
+      "spy": 12545.22
+    },
+    {
+      "date": "2025-11-10",
+      "equal_weight": 11357.71,
+      "spy": 12740.83
+    },
+    {
+      "date": "2025-11-11",
+      "equal_weight": 11487.77,
+      "spy": 12770.12
+    },
+    {
+      "date": "2025-11-12",
+      "equal_weight": 11504.38,
+      "spy": 12777.12
+    },
+    {
+      "date": "2025-11-13",
+      "equal_weight": 11455.24,
+      "spy": 12565.25
+    },
+    {
+      "date": "2025-11-14",
+      "equal_weight": 11478.69,
+      "spy": 12563.17
+    },
+    {
+      "date": "2025-11-17",
+      "equal_weight": 11366.61,
+      "spy": 12445.99
+    },
+    {
+      "date": "2025-11-18",
+      "equal_weight": 11352.07,
+      "spy": 12341.48
+    },
+    {
+      "date": "2025-11-19",
+      "equal_weight": 11286.85,
+      "spy": 12389.3
+    },
+    {
+      "date": "2025-11-20",
+      "equal_weight": 11121.78,
+      "spy": 12200.3
+    },
+    {
+      "date": "2025-11-21",
+      "equal_weight": 11273.38,
+      "spy": 12322.01
+    },
+    {
+      "date": "2025-11-24",
+      "equal_weight": 11378.6,
+      "spy": 12503.26
+    },
+    {
+      "date": "2025-11-25",
+      "equal_weight": 11474.43,
+      "spy": 12620.82
+    },
+    {
+      "date": "2025-11-26",
+      "equal_weight": 11498.17,
+      "spy": 12707.94
+    },
+    {
+      "date": "2025-11-28",
+      "equal_weight": 11631.05,
+      "spy": 12777.31
+    },
+    {
+      "date": "2025-12-01",
+      "equal_weight": 11609.33,
+      "spy": 12719.09
+    },
+    {
+      "date": "2025-12-02",
+      "equal_weight": 11629.9,
+      "spy": 12742.53
+    },
+    {
+      "date": "2025-12-03",
+      "equal_weight": 11749.57,
+      "spy": 12786.76
+    },
+    {
+      "date": "2025-12-04",
+      "equal_weight": 11738.99,
+      "spy": 12796.02
+    },
+    {
+      "date": "2025-12-05",
+      "equal_weight": 11817.88,
+      "spy": 12820.4
+    },
+    {
+      "date": "2025-12-08",
+      "equal_weight": 11675.18,
+      "spy": 12781.84
+    },
+    {
+      "date": "2025-12-09",
+      "equal_weight": 11699.68,
+      "spy": 12770.88
+    },
+    {
+      "date": "2025-12-10",
+      "equal_weight": 11845.27,
+      "spy": 12855.55
+    },
+    {
+      "date": "2025-12-11",
+      "equal_weight": 11881.17,
+      "spy": 12885.41
+    },
+    {
+      "date": "2025-12-12",
+      "equal_weight": 11826.6,
+      "spy": 12746.88
+    },
+    {
+      "date": "2025-12-15",
+      "equal_weight": 11829.68,
+      "spy": 12727.6
+    },
+    {
+      "date": "2025-12-16",
+      "equal_weight": 11738.49,
+      "spy": 12692.82
+    },
+    {
+      "date": "2025-12-17",
+      "equal_weight": 11707.25,
+      "spy": 12553.16
+    },
+    {
+      "date": "2025-12-18",
+      "equal_weight": 11733.75,
+      "spy": 12648.03
+    },
+    {
+      "date": "2025-12-19",
+      "equal_weight": 11729.55,
+      "spy": 12762.56
+    },
+    {
+      "date": "2025-12-22",
+      "equal_weight": 11797.07,
+      "spy": 12842.13
+    },
+    {
+      "date": "2025-12-23",
+      "equal_weight": 11803.51,
+      "spy": 12900.91
+    },
+    {
+      "date": "2025-12-24",
+      "equal_weight": 11844.41,
+      "spy": 12946.27
+    },
+    {
+      "date": "2025-12-26",
+      "equal_weight": 11831.83,
+      "spy": 12944.95
+    },
+    {
+      "date": "2025-12-29",
+      "equal_weight": 11833.3,
+      "spy": 12898.83
+    },
+    {
+      "date": "2025-12-30",
+      "equal_weight": 11865.52,
+      "spy": 12882.95
+    },
+    {
+      "date": "2025-12-31",
+      "equal_weight": 11825.27,
+      "spy": 12787.51
+    }
+  ],
+  "price_input_sha256": "3eff4484f22a4e9b5c921541adbadfe3b37022a0d11c52c4742af3fbd7767df1",
+  "screening_method": "Retrospective initial financial failure checks, limited to original filings available at signal",
+  "backtest_inputs_sha256": "4d802b557fb408abfc20b0306c0d434f5a2562e57d5ec1da7d7ef1b655e67236"
+}

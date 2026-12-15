@@ -13,14 +13,13 @@ from .portfolio_demo import STARTING_VALUE, build_paths, performance
 from .portfolio_prediction_demo import tilt_weights
 
 INPUTS = Path("reports/portfolio_spus_monthly/inputs.json")
-STRATEGIES = ("prediction_weighted", "equal_weight", "spy")
 
 
 def latest_snapshot(snapshots, signal):
     """Only earlier publication dates can feed an after-close signal."""
     available = [row for row in snapshots if pd.Timestamp(row["accepted_at_et"]).date() < signal.date()]
     if not available:
-        raise ValueError(f"No published SPUS holdings for {signal.date()}")
+        raise ValueError(f"No published fund holdings for {signal.date()}")
     return max(available, key=lambda row: row["holdings_as_of"])
 
 
@@ -29,20 +28,23 @@ def one_way_turnover(previous, target):
     return float((old - new).abs().sum() / 2)
 
 
-def backtest(prices, source, universe):
+def monthly_schedule(source):
     start, end = pd.Timestamp(source["begin"]), pd.Timestamp(source["end"])
     calendar = xc.get_calendar("XNYS", start=start - pd.Timedelta(days=10), end=end)
     sessions = calendar.sessions_in_range(start, end)
     boundaries = sessions.to_series().groupby(sessions.to_period("M")).first().tolist()
+    return calendar, sessions, boundaries
+
+
+def backtest(prices, source, universe):
+    calendar, sessions, boundaries = monthly_schedule(source)
     batches = source["rebalances"]
     if [row["rebalance_date"] for row in batches] != [day.date().isoformat() for day in boundaries]:
         raise ValueError("Expected a rebalance at every first trading-day close")
     training_end = max(pd.Timestamp(item["training"]["max_target_window_end"]) for item in source["models"].values())
 
-    current = dict.fromkeys(STRATEGIES, STARTING_VALUE)
-    old_weights = {}
-    daily_segments, trades = [], []
-    for i, (day, batch) in enumerate(zip(boundaries, batches)):
+    allocations = []
+    for day, batch in zip(boundaries, batches):
         signal = calendar.previous_session(day)
         if pd.Timestamp(batch["signal_date"]) != signal or signal <= training_end:
             raise ValueError(f"Invalid prediction date for {day.date()}")
@@ -56,9 +58,26 @@ def backtest(prices, source, universe):
             "prediction_weighted": tilt_weights(batch["predictions"], tickers),
             "equal_weight": pd.Series(1 / len(tickers), index=tickers),
         }
+        allocations.append((target, {
+            "rebalance_date": batch["rebalance_date"], "signal_date": batch["signal_date"],
+            "holdings_as_of": snapshot["holdings_as_of"], "sec_accession": snapshot["accession"],
+            "stock_count": len(tickers),
+            "prediction_weights_pct": {t: round(float(w * 100), 6) for t, w in target["prediction_weighted"].items()},
+            "equal_weight_pct": round(100 / len(tickers), 6),
+        }))
+    return simulate_monthly(prices, sessions, boundaries, allocations)
+
+
+def simulate_monthly(prices, sessions, boundaries, allocations):
+    strategies = (*allocations[0][0], "spy")
+    current = dict.fromkeys(strategies, STARTING_VALUE)
+    old_weights = {}
+    daily_segments, trades = [], []
+    for i, (day, (target, metadata)) in enumerate(zip(boundaries, allocations, strict=True)):
+        tickers = list(target["equal_weight"].index)
         turnover = {name: one_way_turnover(old_weights[name], weights) if name in old_weights else None
                     for name, weights in target.items()}
-        last_day = boundaries[i + 1] if i + 1 < len(boundaries) else end
+        last_day = boundaries[i + 1] if i + 1 < len(boundaries) else sessions[-1]
         window = sessions[(sessions >= day) & (sessions <= last_day)]
         stock_paths, _, benchmark = build_paths(prices, tickers, window)
         stock_growth = stock_paths.div(stock_paths.iloc[0])
@@ -73,11 +92,7 @@ def backtest(prices, source, universe):
         # Keep that closing valuation once, in the new segment.
         daily_segments.append(segment.iloc[:-1] if i + 1 < len(boundaries) else segment)
         trades.append({
-            "rebalance_date": batch["rebalance_date"], "signal_date": batch["signal_date"],
-            "holdings_as_of": snapshot["holdings_as_of"], "sec_accession": snapshot["accession"],
-            "stock_count": len(tickers),
-            "prediction_weights_pct": {t: round(float(w * 100), 6) for t, w in target["prediction_weighted"].items()},
-            "equal_weight_pct": round(100 / len(tickers), 6),
+            **metadata,
             "one_way_turnover_pct": {name: None if value is None else round(value * 100, 6)
                                      for name, value in turnover.items()},
         })
@@ -86,17 +101,19 @@ def backtest(prices, source, universe):
     if not daily.index.equals(sessions):
         raise ValueError("Backtest did not produce one valuation per exchange session")
     metrics = {}
-    for name in STRATEGIES:
+    for name in strategies:
         values = daily[name]
         daily_returns = values.pct_change(fill_method=None).dropna()
         turnover_series = [trade["one_way_turnover_pct"][name] for trade in trades[1:]] if name != "spy" else []
         metrics[name] = {
             **performance(values),
-            "annualized_realized_volatility_pct": round(float(daily_returns.std() * np.sqrt(252) * 100), 6),
+            "annualized_realized_volatility_pct": (
+                round(float(daily_returns.std() * np.sqrt(252) * 100), 6) if len(daily_returns) > 1 else None
+            ),
             "average_monthly_one_way_turnover_pct": round(float(np.mean(turnover_series)), 6) if turnover_series else None,
         }
     return {
-        "start_session": start.date().isoformat(), "end_session": end.date().isoformat(),
+        "start_session": sessions[0].date().isoformat(), "end_session": sessions[-1].date().isoformat(),
         "starting_value_usd": STARTING_VALUE, "closing_valuations": len(daily),
         "monthly_allocations": len(trades), "performance": metrics, "rebalances": trades,
         "daily_values": [{"date": day.date().isoformat(), **{name: round(float(value), 2) for name, value in row.items()}}

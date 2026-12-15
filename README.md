@@ -9,6 +9,8 @@ The default equal-weight portfolio uses 20 dated Wahed HLAL holdings after
 applying the December Shariah exclusions. Open the
 [portfolio and stock predictions](reports/portfolio_demo_hlal_filtered/results.md)
 or [reproduce the hindsight comparison](docs/portfolio_hlal.md).
+The [monthly HLAL backtest](reports/portfolio_hlal_monthly/results.md) uses the
+holdings and SEC financial evidence available at each rebalance.
 
 Python AI service for Halalify.
 
