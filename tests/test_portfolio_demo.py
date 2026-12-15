@@ -63,7 +63,7 @@ def test_demo_displays_classes_and_rejects_stale_or_missing_forecasts():
         display_predictions(source, ["AAA", "BBB"], "2025-10-29", "snapshot")
 
 
-def test_hlal_uses_dated_positions_and_never_applies_the_later_screen():
+def test_hlal_only_excludes_failed_holdings_from_the_filtered_portfolio():
     companies = [
         {"ticker": "AAA", "wahed_holding": {"reported_name": "Company A"},
          "research_status": "fails_initial_filters"},
@@ -78,7 +78,13 @@ def test_hlal_uses_dated_positions_and_never_applies_the_later_screen():
         "companies": companies,
     }
     holdings = hlal_holdings(snapshot, ["AAA", "BBB", "CCC"])
-    assert holdings["company_tickers"] == ["AAA", "BBB"]
+    assert holdings["company_tickers"] == ["BBB"]
+    assert holdings["forecast_tickers"] == ["AAA", "BBB"]
+    assert holdings["excluded_failed_tickers"] == ["AAA"]
+
+    unfiltered = hlal_holdings(snapshot, ["AAA", "BBB", "CCC"], exclude_failed=False)
+    assert unfiltered["company_tickers"] == ["AAA", "BBB"]
+    assert unfiltered["excluded_failed_tickers"] == []
     assert holdings["holdings_as_of"] == "2025-08-31"
     assert holdings["filing_accepted_at_et"] == "2025-10-29T11:12:41-04:00"
     assert companies[0]["research_status"] == "fails_initial_filters"

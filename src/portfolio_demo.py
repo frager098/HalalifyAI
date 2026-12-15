@@ -89,12 +89,17 @@ def display_predictions(source, tickers, expected_session, price_hash):
     return result
 
 
-def hlal_holdings(snapshot, registered_tickers):
+def hlal_holdings(snapshot, registered_tickers, *, exclude_failed=True):
     """Select holdings from the previously verified SEC snapshot."""
     filing = snapshot["external_holdings_source"]
     companies = snapshot["companies"]
     if filing != WAHED or [row["ticker"] for row in companies] != registered_tickers:
         raise ValueError("HLAL holdings must match the registered filing and research universe")
+    held = [row for row in companies if row["wahed_holding"] is not None]
+    excluded = [
+        row["ticker"] for row in held
+        if exclude_failed and row["research_status"] == "fails_initial_filters"
+    ]
     return {
         "fund_ticker": filing["ticker"],
         "screening_basis": "Wahed HLAL holdings reported in SEC Form N-PORT",
@@ -102,16 +107,22 @@ def hlal_holdings(snapshot, registered_tickers):
         "filing_accepted_at_et": filing["sec_accepted_at_et"],
         "filing_url": filing["filing_index_url"],
         "demo_cutoff": snapshot["information_cutoff"],
-        "company_tickers": [row["ticker"] for row in companies if row["wahed_holding"] is not None],
+        "company_tickers": [row["ticker"] for row in held if row["ticker"] not in excluded],
+        "forecast_tickers": [row["ticker"] for row in held],
+        "excluded_failed_tickers": excluded,
     }
 
 
 def run(repo, prices_path, out, fund="hlal"):
     pipeline = json.loads((repo / "configs/data_pipeline.json").read_text(encoding="utf-8"))
     universe = json.loads((repo / "configs/screening_universe.json").read_text(encoding="utf-8"))
-    if fund == "hlal":
+    if fund in ("hlal", "hlal-unfiltered"):
         list_path, prediction_path = repo / HLAL_HOLDINGS, repo / HLAL_PREDICTIONS
-        holdings = hlal_holdings(json.loads(list_path.read_text(encoding="utf-8")), universe["company_tickers"])
+        holdings = hlal_holdings(
+            json.loads(list_path.read_text(encoding="utf-8")),
+            universe["company_tickers"],
+            exclude_failed=fund == "hlal",
+        )
     elif fund == "spus":
         list_path, prediction_path = repo / DEMO_CONFIG, repo / ENTRY_PREDICTIONS
         holdings = json.loads(list_path.read_text(encoding="utf-8"))
@@ -120,7 +131,7 @@ def run(repo, prices_path, out, fund="hlal"):
             raise ValueError("Expected the 29 registered SPUS demo stocks in the FYP universe")
         holdings["filing_url"] = holdings["source"]["filing_url"]
     else:
-        raise ValueError("Expected fund 'hlal' or 'spus'")
+        raise ValueError("Expected 'hlal', 'hlal-unfiltered', or 'spus'")
     tickers = holdings["company_tickers"]
     if out.exists():
         raise FileExistsError(f"Choose a new output directory: {out}")
@@ -142,7 +153,10 @@ def run(repo, prices_path, out, fund="hlal"):
 
     source = json.loads(prediction_path.read_text(encoding="utf-8"))
     signal = calendar.previous_session(sessions[0]).date().isoformat()
-    predictions = display_predictions(source, tickers, signal, input_hash)
+    predictions = [
+        row for row in display_predictions(source, holdings.get("forecast_tickers", tickers), signal, input_hash)
+        if row["ticker"] in tickers
+    ]
 
     allocated = STARTING_VALUE / len(tickers)
     last = stocks.iloc[-1]
@@ -185,6 +199,13 @@ def run(repo, prices_path, out, fund="hlal"):
         ],
     }
 
+    if holdings.get("excluded_failed_tickers"):
+        report["screening_exclusions"] = {
+            "research_screen_as_of": holdings["demo_cutoff"],
+            "tickers": holdings["excluded_failed_tickers"],
+            "point_in_time_at_entry": holdings["demo_cutoff"] < report["start_session"],
+        }
+
     out.mkdir(parents=True, exist_ok=False)
     save_json(out / "results.json", report)
     (out / "results.md").write_text(render_report(report), encoding="utf-8")
@@ -194,9 +215,19 @@ def run(repo, prices_path, out, fund="hlal"):
 def render_report(report):
     portfolio = report["portfolio_performance"]
     benchmark = report["benchmark_performance"]
+    selection_notes = []
+    if exclusions := report.get("screening_exclusions"):
+        excluded = ", ".join(exclusions["tickers"])
+        selection_notes = [
+            f'The **{exclusions["research_screen_as_of"]}** Shariah screen excludes **{excluded}**.',
+        ]
+        if not exclusions["point_in_time_at_entry"]:
+            selection_notes.append("This is a hindsight comparison because the screen is dated after the portfolio entry.")
+        selection_notes.append("")
     lines = [
         f'# {report["fund_ticker"]} equal-weight portfolio',
         "",
+        *selection_notes,
         f'At the close on **{report["start_session"]}**, the demo split **${report["starting_value_usd"]:,}**',
         f'equally across **{len(report["holdings"])} stocks** and held them through **{report["end_session"]}**.',
         f'The comparison put the same amount into **{report["benchmark"]}**, an S&P 500 fund.',
@@ -246,7 +277,8 @@ def render_report(report):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prices", type=Path, help="Path to the registered audited prices")
-    parser.add_argument("--fund", choices=("hlal", "spus"), default="hlal", help="Dated fund holdings to use")
+    parser.add_argument("--fund", choices=("hlal", "hlal-unfiltered", "spus"), default="hlal",
+                        help="Use HLAL with screening exclusions, the full HLAL list, or SPUS")
     parser.add_argument("--out", type=Path, required=True, help="New output directory")
     options = parser.parse_args()
     run(Path.cwd(), options.prices, options.out, options.fund)

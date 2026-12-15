@@ -5,9 +5,10 @@ The V7 historical 2025 screen has **22 rule failures, 28 undecided stocks and 0 
 Read [all 50 results](reports/screening/ftse_yasaar_2025_v7/results.md) or
 [the per-stock data gaps](reports/screening/ftse_yasaar_2025_v7/data_gaps.csv).
 
-The default equal-weight portfolio uses dated Wahed HLAL holdings. Open the
-[portfolio and stock predictions](reports/portfolio_demo_hlal/results.md) or
-[reproduce the run](docs/portfolio_hlal.md).
+The default equal-weight portfolio uses 20 dated Wahed HLAL holdings after
+applying the December Shariah exclusions. Open the
+[portfolio and stock predictions](reports/portfolio_demo_hlal_filtered/results.md)
+or [reproduce the hindsight comparison](docs/portfolio_hlal.md).
 
 Python AI service for Halalify.
 
