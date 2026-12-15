@@ -4,7 +4,7 @@
 
 The final setup uses a monthly equal-weight portfolio based on dated Wahed HLAL
 holdings and compares it with SPY on the same dates.
-[Portfolio decision and run instructions](docs/fyp_portfolio.md)
+[Portfolio decision and run instructions](docs/fyp_portfolio.md) · [Portfolio app setup](docs/fyp_portfolio_app.md)
 
 - [Monthly holdings and backtest results](reports/portfolio_hlal_monthly/results.md)
 - [Return and risk forecast tables](reports/portfolio_hlal_monthly/forecasts.md)
