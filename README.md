@@ -8,7 +8,7 @@ holdings and compares it with SPY on the same dates.
 
 - [Monthly holdings and backtest results](reports/portfolio_hlal_monthly/results.md)
 - [Return and risk forecast tables](reports/portfolio_hlal_monthly/forecasts.md)
-- [Original 50-stock screening report](reports/screening/ftse_yasaar_2025_v13/results.md)
+- [Independent screening and implementation guide](docs/fyp_shariah_screening.md)
 
 Python AI service for Halalify.
 
