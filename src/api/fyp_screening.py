@@ -3,8 +3,11 @@
 from functools import lru_cache
 import json
 from pathlib import Path
+import sqlite3
 
 from fastapi import APIRouter, HTTPException
+
+from ..screening import akinda
 
 router = APIRouter(prefix="/fyp/screening", tags=["Shariah screening"])
 REPORT = Path(__file__).resolve().parents[2] / "reports/screening/ftse_yasaar_2025_v13"
@@ -68,3 +71,14 @@ def published_screening():
         "counts": summary["counts"],
         "companies": companies,
     }
+
+@router.get("/akinda/{ticker}")
+def akinda_verdict(ticker: str):
+    """Serve one stored third-party verdict without applying it to the FTSE screen."""
+    if ticker not in akinda.project_tickers():
+        raise HTTPException(404, "Stock is outside the screening universe")
+    try:
+        result = akinda.lookup(ticker)
+    except sqlite3.Error as error:
+        raise HTTPException(503, "Akinda screening cache is temporarily unavailable") from error
+    return {"ticker": ticker, "provider": "Akinda", "methodology": "AAOIFI", "result": result}

@@ -21,3 +21,5 @@ For a review, pair the company’s consolidated annual revenue with its gross in
 ## App integration
 
 Start the three services using the app setup guide. HalalifyAPI sends the app’s `GET /api/v1/screening` request to `GET /fyp/screening` in HalalifyAI. The response includes `research_status`, `portfolio_eligible`, check results and outstanding review tasks for all 50 tickers. It reads the versioned report files in the checkout. [App setup guide](fyp_portfolio_app.md)
+
+The Screening page can also show a dated third-party AAOIFI verdict. [Akinda setup and coverage](akinda_screening.md)
