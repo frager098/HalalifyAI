@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from .fyp_portfolio import router as portfolio_router
 from .fyp_screening import router as screening_router
+from .halal_terminal_screening import router as halal_terminal_router
 
 app = FastAPI(
     title="Halalify AI Service",
@@ -15,6 +16,7 @@ app = FastAPI(
 
 app.include_router(portfolio_router)
 app.include_router(screening_router)
+app.include_router(halal_terminal_router)
 
 
 @app.get("/")
