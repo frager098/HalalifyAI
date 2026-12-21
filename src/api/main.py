@@ -3,6 +3,7 @@ from fastapi.exceptions import RequestValidationError
 
 from src.api.phase9_route import router, prediction_validation_error
 from src.api.phase9_operation import PredictionOperationMiddleware
+from src.api.halal_terminal_screening import router as halal_terminal_router
 
 app = FastAPI(
     title="Halalify AI Service",
@@ -14,6 +15,7 @@ app = FastAPI(
 )
 
 app.include_router(router)
+app.include_router(halal_terminal_router)
 app.add_middleware(PredictionOperationMiddleware)
 app.add_exception_handler(RequestValidationError, prediction_validation_error)
 
