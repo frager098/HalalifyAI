@@ -12,6 +12,8 @@ On the Screening page, credit the source with wording equivalent to the followin
 
 **Source test.** The pinned [1 November 2026 CSV](https://raw.githubusercontent.com/goww7/sp500-shariah-compliance/b625dfe1ecbc32415a944e3265503b70f8797a48/data/sp500-compliance.csv) (`3e35cd0467b6cc036ab9184268d9185b5526ea1fb2e1044a71c84f54b4d0340f`) and [1 December 2026 CSV](https://raw.githubusercontent.com/goww7/sp500-shariah-compliance/5db6f3ccd4149516fa50073655ad873e80b3ff87/data/sp500-compliance.csv) (`c8dca7438380b2ce7d77f5d889825b51215ae35a173a18851db57c81f332ae00`) each matched all 50 stocks with no duplicate tickers, invalid dates, or unknown verdict values. Both had a blank company name for FISV, outside the current cohort. The tested FTSE column had 24 compliant, 18 non-compliant, and 8 insufficient-data results in each release for the cohort. HON and PG changed status. These files contain dated provider verdicts. Independent verification of the five checks still requires the underlying evidence. Portfolio use requires separate approval.
 
+The [December 2026 FTSE results](../../reports/screening/halal_terminal_ftse_2026-12-01.md) list all 50 verdicts and screening dates, with the available provider explanations and unresolved discrepancies.
+
 Use `python -m src.screening.halal_terminal --published-on YYYY-MM-DD --revision FULL_COMMIT_SHA` to import a pinned release into `data/interim/screening/halal_terminal.sqlite3`. For a local CSV, add `--csv PATH --sha256 EXPECTED_HASH`. Use `--cache PATH` for a separate verification run.
 
 ## Automated refresh
