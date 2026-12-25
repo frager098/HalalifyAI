@@ -858,15 +858,14 @@ methodology gate stops dependent compliant-mode backtesting; record the blocker 
 substituting present-day eligibility or assumed prices. Keep Shariah screening
 separate from ML and retain Phase 9 predictions as development evidence.
 
-- [ ] **10.1 Freeze the evaluation protocol.** Record the historical universe,
+- [x] **10.1 Freeze the evaluation protocol.** Record the historical universe,
   period, rebalance dates, prediction cutoff, portfolio objective, risk-profile
   mapping, position and sector limits, cash treatment, execution timing,
-  trading-cost reporting, benchmark, metrics, and acceptance criteria. Obtain team
-  and supervisor approval for choices that are still open. **Done when:** a
+  trading-cost reporting, benchmark, metrics, and acceptance criteria. Obtain project owner
+  approval for the final protocol. **Done when:** a
   versioned protocol identifies every rule before backtest results are viewed.
-  **Draft prepared:** [evaluation protocol v1](phase10/EVALUATION_PROTOCOL_V1.md)
-  lists the existing constraints, proposed rules, and decisions requiring
-  approval. The protocol is not frozen until those decisions are recorded.
+  The project owner approved and froze [evaluation protocol v1](phase10/EVALUATION_PROTOCOL_V1.md)
+  on 2026-12-23. SHA-256: `229eb96e09563a441b3fe8a2da4a3717d686a6a18bb1d94dee7470478284ec19`.
 - [ ] **10.2 Approve the Shariah methodology.** Name the standard and version,
   business-activity exclusions, financial ratios and thresholds, data fields,
   missing-data policy, and effective-date rules. Document how special cases

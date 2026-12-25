@@ -1,9 +1,7 @@
-# Phase 10 evaluation protocol v1 — approval draft
+# Phase 10 evaluation protocol v1
 
-**Status:** Draft for team and supervisor review, 2026-12-06. No portfolio
-backtest is authorized by this draft. Freeze an approved revision before
-looking at portfolio results. Record approvers, date, and the final file hash
-in the approval record. Do not edit an approved version in place.
+**Status:** Approved and frozen by the project owner. The project owner approved the historical replay, coverage, and benchmark amendments within
+version 1 before viewing portfolio backtest results.
 
 ## Existing constraints
 
@@ -23,27 +21,27 @@ in the approval record. Do not edit an approved version in place.
   evidence for these models, not untouched portfolio tests. A later untouched
   claim needs a newly reserved period before its outcomes are inspected.
 
-## Decisions to freeze before implementation
+## Approved evaluation rules
 
-| ID | Decision | Proposed starting rule for review | Approval status |
+| ID | Decision | Evaluation rule | Implementation or evidence status |
 | --- | --- | --- | --- |
-| P1 | Universe and period | Use the existing 50-stock research universe. Choose the exact start/end dates only after the historical screening and execution-price coverage audit. Record dated membership and exclusions; do not present the selected universe as survivorship-free. | Open |
-| P2 | Rebalance calendar | Make the portfolio decision after the close of the last trading session of each calendar month. Simulate the resulting trades at the next tradable session's open. Define the first and last rebalance dates after the historical coverage audit. | Monthly frequency and calendar rule decided; historical date range open |
-| P3 | Information cutoff | Freeze market features, predictions, and screening inputs at each rebalance close. An SEC fact becomes eligible only after its documented public availability. Reject missing or unverifiable availability. | Open |
+| P1 | Universe and period | Use the existing 50-stock research universe. Begin the portfolio comparison with the decision after the 2024-07-31 close, the first month-end in the saved post-training Phase 9 prediction period. Earlier market data may supply lookback features and covariance inputs but is not a performance period for this fixed-model AI portfolio comparison. Make the last decision after the 2025-11-28 close and value the final holdings at the 2025-12-31 close. Record dated membership and exclusions, and disclose survivorship bias. | Planned dates agreed; historical coverage checked in Step 10.3 |
+| P2 | Rebalance calendar | Make the portfolio decision after the close of the last trading session of each calendar month. Simulate the resulting trades at the next tradable session's open. The first and last planned decisions follow the 2024-07-31 and 2025-11-28 closes, respectively. | Monthly calendar and decision dates agreed |
+| P3 | Information cutoff | Freeze market features, predictions, and screening inputs at each rebalance close. An SEC fact becomes eligible only after its documented public availability. Reject missing or unverifiable availability. | Cutoff approved |
 | P4 | Screening mode and Shariah eligibility | The user freely selects Shariah-compliant or unrestricted mode. Record and display each stock as pass, fail, or unknown in either mode. In compliant mode, admit only stocks passing the approved historical screen, so unknown status is ineligible. In unrestricted mode, screening status alone does not exclude a stock. No model prediction can override compliant-mode screening. | Mode choice and unknown-status display decided; methodology pending |
-| P5 | Portfolio objective | Compare two selection breadths: all mode-eligible stocks and the top 30 mode-eligible stocks by Phase 9 return score. Within each breadth, compare (1) equal weighting, (2) a modest score-based AI tilt, and (3) constrained minimum variance as a research comparison. Use the same screening mode, risk preference, rebalance dates, stock and sector caps, cash treatment, and trade timing for matched comparisons. Minimum variance uses Ledoit-Wolf shrinkage covariance from the latest 252 completed daily stock returns available by the decision close. If a candidate lacks that complete window or the covariance estimate is invalid, report minimum variance unavailable for that breadth and date; retain the other two methods for a matched comparison. Choose a final selection and weighting method only after reviewing return before trading costs, downside risk, turnover, concentration, and holdings. Use the score-based tilt formula below as the proposed rule; never treat rank scores as expected percentage returns. | Both breadths, three-method comparison, 252-return window, and covariance estimator decided; historical feasibility and final method open |
+| P5 | Portfolio objective | Compare two selection breadths: all mode-eligible stocks and the top 30 mode-eligible stocks by Phase 9 return score. Within each breadth, compare (1) equal weighting, (2) a modest score-based AI tilt, and (3) constrained minimum variance as a research comparison. Use the same screening mode, risk preference, rebalance dates, stock and sector caps, cash treatment, and trade timing for matched comparisons. Minimum variance uses Ledoit-Wolf shrinkage covariance using at least 240 shared daily returns within the latest 252 completed trading sessions. If coverage falls below that minimum or the covariance estimate is invalid, report minimum variance unavailable for that breadth and date; retain the other two methods for a matched comparison. Choose a final selection and weighting method only after reviewing return before trading costs, downside risk, turnover, concentration, and holdings. Use the score-based tilt formula below as the proposed rule; never treat rank scores as expected percentage returns. | Both breadths, three-method comparison, 252-session window, 240-return minimum, and covariance estimator decided; historical feasibility and final method open |
 | P6 | Risk preference | The user selects cautious, balanced, or growth. At rebalance, stocks predicted High risk may together receive at most 20% of total portfolio value for cautious, 35% for balanced, or 50% for growth. These are ceilings, not target weights or requirements to buy High-risk stocks. Measure exposure against total portfolio value including cash. Keep the model's Low, Medium, and High class definitions fixed across profiles. A Phase 9 request missing a required model input makes that prediction run unavailable under the current service contract; do not silently drop that stock from the panel. Check historical feasibility. | Profiles and numerical ceilings decided; historical feasibility open |
 | P7 | Position and sector limits | The user selects **Keep limits firm** or **Stay invested**, independently of screening mode and risk preference. Firm limits cap each stock at 5% and each sector at 30% of total portfolio value at rebalance. Stay invested starts with those limits; only when they increase feasible investment, it may raise the stock cap to at most 10% and the sector cap to at most 40%, using the smallest common relaxation level specified below. Never exceed these relaxed caps or the risk-profile High-risk ceiling. Use the same allocation rule for matched methods. Do not impose a separate hard minimum-holdings count; report actual holdings and cash. Use a dated, versioned sector classification, preferring historical GICS if usable, as specified below. | Caps, redistribution, no separate minimum, and sector-source policy decided; historical sector coverage pending |
 | P8 | Cash and total return | Under either allocation choice, hold any capital that cannot be assigned within its applicable stock, sector, and risk caps as cash, earning zero return in the research backtest. If no stocks qualify, hold 100% cash for that rebalance. Include dividends once in total return; account for splits by adjusting shares without creating a gain or loss. Verify the accounting basis for adjusted prices and corporate actions in the historical audit so no event is counted twice. For an unverifiable spin-off, merger, delisting, or other material action, mark affected results unavailable instead of inventing proceeds. Apply the same conventions to matched methods. Any dividend purification in Shariah-compliant mode depends on the approved methodology and historical income data. | Zero-return cash, total-return and corporate-action principles decided; data accounting verification and purification methodology pending |
 | P9 | Execution prices | After each monthly after-close decision, simulate trades at the next tradable session's open. Verify usable historical open prices and their adjustment basis before implementation. If a required open cannot be verified after repair, do not execute that month's planned rebalance; carry positions and cash and record the missed rebalance. A required compliant-mode screening exit follows the separate rule below. At the backtest end, value holdings at the last verified close without inventing a final sale. Never use label returns as executed returns. | Next-session open, missing-open, and end-valuation rules decided; historical price and corporate-action audit pending |
 | P10 | Trading costs | Report only simulated portfolio return before trading costs. Do not insert an unsupported commission, spread, or slippage estimate. Show turnover and clearly disclose beside every return display that a real investor may pay execution costs and receive a different return. The platform does not execute trades. | Before-cost return and disclosure decided |
-| P11 | Benchmark | For each screening mode, run two equal-weight comparisons on the same rebalance dates: all mode-eligible stocks (no ML rank selection) and the top 30 mode-eligible stocks selected by Phase 9 return score (ML selection, but no ML weight tilt). Match execution, caps, cash, and missing-run rules to the AI-tilted and minimum-variance methods within each breadth. Compare top-30 equal weight with all-eligible equal weight to isolate selection; compare AI tilt with equal weight within the same breadth to isolate weighting. | Two matched equal-weight comparisons decided; detailed allocation rules pending |
+| P11 | Benchmark | Compare both selection breadths and all three weighting methods under both risk classifiers. Add an equal-weight top-30 comparison ranked by trailing 20-session return. Use the matched comparison rules below. | Comparison design and trailing-volatility settings approved. |
 
 ### Portfolio selection breadths (P5 and P11)
 
 The Phase 9 prediction request still uses its valid declared active universe of
-45-50 stocks; the portfolio breadth choice happens only after a complete valid
-prediction run and the selected screening mode. At each rebalance, sort the
+45-50 stocks; portfolio selection follows the prediction coverage check below and the selected
+screening mode. At each rebalance, sort the
 mode-eligible stocks by descending Phase 9 return score, breaking exact ties by
 ticker as in Phase 9. The **all-eligible** breadth considers every eligible
 stock. The **top-30** breadth considers the first `min(30, eligible_count)`
@@ -54,17 +52,66 @@ actual holdings count. Report cash and the number of eligible stocks excluded
 by top-30 selection at every rebalance. Neither breadth is declared the final
 product choice before the matched backtest is reviewed.
 
-For minimum variance, use the latest 252 completed daily returns per candidate
-stock available by the decision close, with no future returns. This requires
-253 consecutive verified price observations ending no later than that close.
-Estimate the covariance matrix with Ledoit-Wolf shrinkage. Minimize the
-candidate stocks' estimated portfolio variance subject to the same invested
-share and stock, sector, and risk caps determined below; this prevents the
-zero-return cash position from trivially solving a minimum-variance problem.
-If any candidate lacks the complete window or the estimate is invalid, mark
-minimum variance unavailable for that breadth and date, record why, and keep
-the equal-weight and AI-tilt methods on their common candidate set. Step 10.3
-checks historical coverage before portfolio results are viewed.
+### Benchmark comparisons (P11)
+
+For each screening mode, risk profile, and cap setting, compare the 12
+combinations of two selection breadths (all eligible or Phase 9 top 30),
+three weighting methods (equal weight, modest AI tilt, or constrained minimum
+variance), and two risk class sources (Phase 9 or trailing volatility).
+Apply the same High-risk ceiling to either classifier. For the trailing
+volatility classifier, use the latest 20 completed one-session total
+returns through the decision close. Calculate their sample standard
+deviation multiplied by `sqrt(252)`. Apply the frozen Phase 9 cutoffs
+in annualized decimal units: Low at or below `0.18147671306250138`,
+Medium above that through `0.27948690312156266`, and High above the
+second cutoff. Use the existing cutoffs without recalibration.
+
+If a stock lacks a complete verified 20-return window, exclude it from
+both arms of the matched risk-classifier comparison for that date and
+record the reason. Apply this check after validating the saved predictions
+and before screening or ranking. If fewer than 45 usable stocks remain,
+skip that rebalance for both arms and carry holdings and cash under the
+existing screening-exit rules. Apply the same candidate pool to the
+matched ranking comparison using trailing-volatility classes.
+
+For the additional comparison, rank candidates by their completed trailing
+20-session total return through the decision close, descending with ticker
+ascending for ties. Select up to 30, start with equal weights, and use the
+trailing-volatility risk classes. Compare with the Phase 9 top-30 equal-weight
+variant using the same trailing-volatility classes. Both arms start from a
+common eligible candidate pool before ranking.
+
+Compare methods by changing one choice at a time. Keep dates, candidate
+eligibility rules, caps, execution, and cash treatment matched. Use the same
+prediction coverage gate for these research comparisons. Where a control
+needs extra historical data, record its coverage and use shared uninterrupted
+valuation periods for direct comparisons. Report any missed rebalances.
+
+Review return, drawdown, turnover, concentration, cash, and holding counts
+within each risk profile. Prefer the simpler method if the observed differences
+are small. Report the strongest candidate among the tested methods as development
+evidence. A separate reserved period can check whether the choice holds up.
+
+For minimum variance, use the latest 252 completed trading sessions through
+the decision close as the lookback window. Keep only dates with a verified
+one-session return for every candidate. A return needs valid prices at the
+closes of that session and the immediately preceding trading session. Drop
+a date for all candidates if any candidate lacks that return. Do not fill
+gaps, use multi-session returns, or extend the window to replace missing dates.
+
+Require at least 240 shared return dates. Estimate covariance using
+Ledoit-Wolf shrinkage on those aligned returns. Minimize estimated portfolio
+variance at the same invested share and under the same stock, sector, and risk
+caps determined below.
+
+With fewer than 240 shared returns or an invalid covariance estimate, record
+the reason and skip the minimum-variance rebalance for that breadth and date.
+Carry its holdings and cash forward, subject to required Shariah exits. If
+it has never invested, remain in cash. Equal weight and AI tilt can rebalance
+when their inputs are valid. Keep the missed rebalance in the comparison
+when all portfolios can be valued. Report valuation gaps and compare over
+shared uninterrupted periods. The separate 45-stock prediction coverage
+check still applies before portfolio selection.
 
 ### Proposed modest AI score tilt (P5)
 
@@ -180,14 +227,26 @@ unavailable instead of inventing cash proceeds, a new security, or a return.
 Step 10.3 must verify the available open prices, closes, adjustment factors,
 and event records before the specific accounting implementation is frozen.
 
-### Unavailable monthly prediction run
+### Historical prediction replay and portfolio coverage
 
-Construct new portfolio target weights only after FastAPI returns a complete,
-valid Phase 9 prediction set for the requested active universe, with both
-return and risk predictions for every requested stock. If the run fails for
-missing input, unavailable models, or another service error, do not construct
-new target weights for that month or substitute a partial prediction panel.
-Show **portfolio update unavailable** with the recorded reason.
+The backtest simulates how the portfolio rules would operate on historical
+dates. Read the saved Phase 9 predictions from
+[predictions.csv](../../reports/model_evaluation/phase9_reused_period_evaluation_v1/predictions.csv).
+Validate each monthly set against the decision session, frozen model identities,
+and declared active roster. Use saved return rank scores and predicted risk
+classes. The backtest can replay these results without calling FastAPI.
+
+Require at least 45 distinct stocks from a valid Phase 9 ranking with both a
+valid return score and risk class before screening or top-30 selection. If an
+individual saved prediction is missing or invalid, exclude that stock from the
+new allocation and log the ticker and reason. Give all matched methods the
+same remaining inputs and preserve their saved scores. The final portfolio
+may hold fewer than 45 stocks after screening and allocation.
+
+If fewer than 45 usable stocks remain or no valid ranking exists, create no
+new target weights and record **portfolio update unavailable** with the reason.
+The live FastAPI contract still requires a complete response for its declared
+active universe. A rejected API request supplies no predictions to reuse.
 
 In the backtest, keep the failed month in the performance timeline. Subject to
 the screening-exit rule below, carry existing holdings and zero-return cash
@@ -236,9 +295,7 @@ Phase 9 predictions and package identities, selected
 weights, and any exclusion reason. The trade ledger must record intended
 weights, simulated shares/notional, reference open price, cash, holdings,
 portfolio value, and turnover. Mark unavailable predictions or prices; never
-fill them with later values. A missing required Phase 9 input invalidates the
-prediction run under the current contract, so do not construct a new portfolio
-from a silently reduced prediction panel. Apply the unavailable-run, screening
+fill them with later values. Apply the historical prediction coverage, screening
 exit, and missing-price rules above.
 
 Report total and annualized return, annualized volatility, Sharpe ratio with
@@ -282,7 +339,7 @@ For `D` consecutive valid trading-day returns:
 
 Report the observed period length beside annualized figures; do not interpret
 them as a forecast. The 252-day annualization convention is distinct from the
-252 historical daily returns used as minimum-variance inputs.
+252-session lookback used to estimate minimum-variance weights.
 
 **Acceptance criteria for the evaluation:** the frozen inputs and code reproduce
 both ledgers and metrics; every compliant-mode holding passed the approved
@@ -299,9 +356,7 @@ result. Predictive accuracy alone does not pass this gate.
 
 ## Approval record
 
-Before Step 10.4 or a portfolio backtest, fill in: approved protocol version
-and SHA-256; team and supervisor names/date; decisions P1–P11; approved
-Shariah specification identity; exact metric formulas; and any changes from
-this draft. Step 10.3 may inspect coverage without viewing strategy outcomes.
-
-**Current gate:** Not approved. Step 10.1 is prepared for review, not complete.
+The project owner approved and froze version 1. The approval date and file
+checksum are recorded in the Phase 10 roadmap. Step 10.2 supplies the approved
+screening specification. Step 10.3 verifies coverage for the planned dates.
+Run compliant-mode comparisons only when those prerequisites are satisfied.
