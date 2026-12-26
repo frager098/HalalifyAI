@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "scope": "phase9_local_research_inference_handoff",
+  "implementation_commit": "d529aa47a49839c0126f08b6bb1854ac62fe3160",
+  "evidence_status": "development_only",
+  "hash_modes": {
+    "raw_bytes": "Exact file bytes; preserve immutable model/specification/metadata artifacts.",
+    "utf8_lf": "UTF-8 text with universal newlines normalized to LF; portable across Git Windows checkouts."
+  },
+  "files": [
+    {
+      "path": "configs/phase9_serving_contract_v1.json",
+      "hash_mode": "utf8_lf",
+      "sha256": "d6e8fe533d8f72b865357f2c537f2736f608bfddbba9ebedf30d820f5e1dce9f"
+    },
+    {
+      "path": "configs/phase9_inference_contract_v1.json",
+      "hash_mode": "raw_bytes",
+      "sha256": "eed051bcaa3e25b2121d6f62734dfcbb49bad78afa97a19ca61a3d055fbe3258"
+    },
+    {
+      "path": "configs/api_logging.json",
+      "hash_mode": "utf8_lf",
+      "sha256": "209acfad2eaa25d61f54082f7ea98e5e8440a026d1795d93119d703f5958176e"
+    },
+    {
+      "path": "requirements.txt",
+      "hash_mode": "utf8_lf",
+      "sha256": "26f27760ab93ce0fecfa147358ce548798c3c7cf2ad06f3a25a385a5b31f9296"
+    },
+    {
+      "path": "data/processed/model_inputs/phase6_expanded_features_v1/dataset_metadata.json",
+      "hash_mode": "raw_bytes",
+      "sha256": "0f1df79371f9fe45f09f7b8ddb576629ac744f01e51e3d2238c79dd7f8563f27"
+    },
+    {
+      "path": "reports/model_evaluation/phase9_return_package_v1/manifest.json",
+      "hash_mode": "raw_bytes",
+      "sha256": "d5025df0007f6e81fd916b3ca9a058bd1c0f5b4c08251c0cf1857a610ac47e86"
+    },
+    {
+      "path": "reports/model_evaluation/phase9_return_package_v1/return_model.joblib",
+      "hash_mode": "raw_bytes",
+      "sha256": "e7c0e21f644363f069ffd9d52a2bf0c299fed7cd043e80ba844779ae700d401c"
+    },
+    {
+      "path": "reports/model_evaluation/phase9_risk_package_v1/manifest.json",
+      "hash_mode": "raw_bytes",
+      "sha256": "61fd008dd378f410d81f9083ef60d9633e63b99577fe447f23afbebe5b3b268d"
+    },
+    {
+      "path": "reports/model_evaluation/phase9_risk_package_v1/risk_model.joblib",
+      "hash_mode": "raw_bytes",
+      "sha256": "5e05f753e21fbbe3c528f5e6d25707ee9080cb61a91afcbd3826ec7258465fae"
+    },
+    {
+      "path": "reports/model_evaluation/phase9_reused_period_evaluation_v1/report.json",
+      "hash_mode": "raw_bytes",
+      "sha256": "dea3247ab331d319b1d4d6f884281090b9e90d071e6520a7d93c08ca51b9b783"
+    },
+    {
+      "path": "backend_contract/phase9_integration_v1/request.json",
+      "hash_mode": "utf8_lf",
+      "sha256": "2cd214efe9e367d20700b41d282e696db282d803a80f8cef5c72a7c4f28e150c"
+    },
+    {
+      "path": "backend_contract/phase9_integration_v1/response.json",
+      "hash_mode": "utf8_lf",
+      "sha256": "52a9be016f9868061805daa0897c5118ef57207b9b5910945d9f32532a8ace25"
+    },
+    {
+      "path": "src/model_training/phase9_prediction.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "defc9efb4fd786f8190bd8d14d4d54bd876dff640fc86c09e7c83413dd74b250"
+    },
+    {
+      "path": "src/model_training/phase9_feature_inference.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "65c0f7dc85fa374c3af6a8cd783362343643b5607df0f5472d60fb8ec154dab4"
+    },
+    {
+      "path": "src/feature_engineering/market_features.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "21927c63a4c2e9a8d6ba31d386230a7e25ebeee4c88ec061d96940cb174825fc"
+    },
+    {
+      "path": "src/feature_engineering/phase6_expansion_features.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "ec3293b61eaf730e30b2ad0d22ae8e496f401ea028b6097b4e149e1c4254a282"
+    },
+    {
+      "path": "src/api/__init__.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/api/main.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "35f38727486e6fa5c451e9d04a1d5c7f6ba041e2996c1544598301c303118b27"
+    },
+    {
+      "path": "src/api/phase9_adapter.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "2eb438bb5f20e3d53715b2fd0d288f56bf4876d628a0e114385a3ae7d84a5bf5"
+    },
+    {
+      "path": "src/api/phase9_benchmark_validation.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "4ff7c74397c2795775d7a1b6a49b2a5281f222cdcca5b63f0b1fafef19ffa44c"
+    },
+    {
+      "path": "src/api/phase9_contract.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "e7fae03025f916e968d40b12229f5116ba7a63b6edcca00d0fa1744449598ebf"
+    },
+    {
+      "path": "src/api/phase9_operation.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "b3a2afd6a5a891d04ac83f6e4182a722cb16ad06c68ed6383bbe83f286129c2a"
+    },
+    {
+      "path": "src/api/phase9_panel_validation.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "2aaf254f885a90f3a81876276cf3c95eeea86449feb21c78366c756434be4e1b"
+    },
+    {
+      "path": "src/api/phase9_response.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "51cc5e13223aa8c01405632a34e757f5cb4623d4b6dac41f82e2e4dcf1910393"
+    },
+    {
+      "path": "src/api/phase9_route.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "fdb67aba5507f10f4bdfa6ace4d4f3e2f8857913933f2b1fd822343d84b6deec"
+    },
+    {
+      "path": "src/api/phase9_schemas.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "3110cd1db57bf30d46254e2e3ac4048bf0f6579522e17d8b865eb1bc97d3d1a9"
+    },
+    {
+      "path": "src/api/phase9_service.py",
+      "hash_mode": "utf8_lf",
+      "sha256": "13076cd815440beefcf0aa7a3b1ace38d8f5643bbc3b06fff451d26f89db60f2"
+    }
+  ],
+  "self_hash_included": false
+}

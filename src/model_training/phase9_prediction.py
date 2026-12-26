@@ -17,6 +17,10 @@ RETURN_PACKAGE = Path("reports/model_evaluation/phase9_return_package_v1")
 RISK_PACKAGE = Path("reports/model_evaluation/phase9_risk_package_v1")
 
 
+class FeatureInputError(ValueError):
+    """The supplied panel cannot produce the required model features."""
+
+
 def _load_package(root: Path, task: str):
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     model_path = root / f"{task}_model.joblib"
@@ -51,7 +55,10 @@ def predict_phase9(
     risk_package: Path = RISK_PACKAGE,
 ) -> dict:
     """Predict all active peers; rank by return score with ticker tie-break."""
-    features = reconstruct_phase9_features(bars, decision_date, expected_tickers)
+    try:
+        features = reconstruct_phase9_features(bars, decision_date, expected_tickers)
+    except ValueError as exc:
+        raise FeatureInputError(str(exc)) from exc
     return_info, return_model = _load_package(Path(return_package), "return")
     risk_info, risk_model = _load_package(Path(risk_package), "risk")
     ret = _checked_probabilities(return_model, features, return_info["feature_order"], "return")
