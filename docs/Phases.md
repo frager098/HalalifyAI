@@ -866,22 +866,32 @@ separate from ML and retain Phase 9 predictions as development evidence.
   versioned protocol identifies every rule before backtest results are viewed.
   The project owner approved and froze [evaluation protocol v1](phase10/EVALUATION_PROTOCOL_V1.md)
   on 2026-12-23. SHA-256: `229eb96e09563a441b3fe8a2da4a3717d686a6a18bb1d94dee7470478284ec19`.
-- [ ] **10.2 Approve the Shariah methodology.** Name the standard and version,
-  business-activity exclusions, financial ratios and thresholds, data fields,
-  missing-data policy, and effective-date rules. Document how special cases
-  are reviewed. **Done when:** an approved, versioned specification can assign
-  pass, fail, or unknown without using model predictions.
-- [ ] **10.3 Audit historical inputs.** Inventory market prices, corporate
+- [x] **10.2 Approve the Shariah methodology.** The project owner approved
+  [Shariah screening policy v1](phase10/SHARIAH_SCREENING_POLICY_V1.md),
+  including the provider verdict mapping, evidence cutoff, and historical
+  coverage rule. Step 10.3 verifies coverage for the planned backtest.
+- [x] **10.3 Audit historical inputs.** Inventory market prices, corporate
   actions, security identities, SEC facts and filing availability, market-cap
   inputs, and their coverage on proposed rebalance dates. Record source hashes,
   gaps, delistings, and survivorship limits. **Done when:** an input report
   identifies which dates and stocks are supportable and which requirements
   block a valid screen or return calculation.
+  See the [historical input audit v1](phase10/HISTORICAL_INPUT_AUDIT_V1.md).
+  The unrestricted comparison has numeric coverage but still requires price
+  accounting and security-identity verification. The compliant comparison
+  is unavailable with the approved historical screening evidence on hand.
+  The owner selected [SEC SIC divisions](phase10/SEC_SIC_SECTOR_POLICY_V1.md)
+  for the historical sector panel. The verified panel classifies all 850
+  ticker-decision pairs across 17 rebalances.
 - [ ] **10.4 Build the point-in-time eligibility panel.** For each rebalance,
   apply the approved screen using only information available by its cutoff;
   save each stock's status, source dates, values, and compliant-mode exclusion reason. **Done
   when:** a reviewable panel and checks show that no later filing or current
   compliance status determines a historical holding.
+  **Next implementation step.** Use the verified historical sector panel.
+  Record Unknown where approved screening evidence is unavailable by the
+  cutoff. Unknown status excludes a stock in compliant mode and is displayed
+  without excluding it on screening grounds in unrestricted mode.
 - [ ] **10.5 Freeze the portfolio input contract.** Align eligible stocks with
   Phase 9 return ranks and risk classes at each cutoff. Define missing or stale
   prediction handling and verify model/package identities; never interpret a

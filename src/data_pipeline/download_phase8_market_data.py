@@ -100,7 +100,10 @@ def _request_pages(
         "limit": 10000,
         "sort": "asc",
     }
+    if "asof" in config:
+        params["asof"] = config["asof"]
     page_token: str | None = None
+    seen_tokens: set[str] = set()
     pages: list[dict[str, Any]] = []
     bars: list[dict[str, Any]] = []
     page_number = 1
@@ -133,6 +136,9 @@ def _request_pages(
         page_token = payload.get("next_page_token")
         if not page_token:
             break
+        if not isinstance(page_token, str) or page_token in seen_tokens:
+            raise ValueError("Alpaca bars returned an invalid or repeated page token")
+        seen_tokens.add(page_token)
         page_number += 1
 
     return pages, bars
