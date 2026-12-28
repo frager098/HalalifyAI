@@ -8,6 +8,8 @@ The [approved phase 1 specification](Approved%20phases%20specifications.md) sets
 
 ## Phase 1 — Define the prediction tasks and selection rules
 
+The [Phase 1 v2 specification](PHASE1_MODEL_EVALUATION_V2.md) defines the updated market, verified SEC, and sentiment experiments and records the unused-test requirement.
+
 - Keep separate return and risk models with a 20-trading-session horizon and predictions made after session **t** closes.
 - For the new return task, classify each eligible stock's future return as Lower, Middle, or Higher **relative to other eligible stocks on the same date**. Evaluate ordering across stocks as the primary stock-selection objective. Compare class quality with macro F1, per-class precision and recall, ordinal error, and a confusion matrix. Where a classifier supplies probabilities, its proposed ranking score is `P(Higher) - P(Lower)`.
 - For risk, retain future annualized realized volatility as the target quantity. Define Low, Medium, and High using the pooled training outcomes' 1/3 and 2/3 quantiles. Freeze the boundaries for each fitted model or chronological fold. Make macro F1 primary and report High-risk recall, severe underestimation, ordinal error, and probability quality.
