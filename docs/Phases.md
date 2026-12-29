@@ -21,6 +21,8 @@ The [Phase 1 v2 specification](PHASE1_MODEL_EVALUATION_V2.md) defines the update
 
 ## Phase 2 — Repair and validate source data
 
+The [Phase 2 v2 audit](PHASE2_MODEL_EVALUATION_V2.md) records SEC identity, filing availability, and sentiment timing checks for the updated comparison.
+
 Work through these steps in order. Mark a step complete only when its evidence is saved. A finding can be **resolved**, **excluded from the next dataset**, or **open with a documented limitation**; do not turn an open finding into a verified flag. Keep all original raw files and the existing modeling snapshot unchanged.
 
 **2026-10-22 status:** All 14 steps have been executed with saved evidence and dispositions. The market-only research gate is open; SEC predictors remain excluded. The 18 price checksum mismatches were recovered to their exact original digests in a separate snapshot. Event magnitudes and complete historical identities remain unverified. See [the phase 2 data decision](DATA_REVIEW.md#phase-2-decision--2026-10-22) and `reports/data_validation/v1/consolidated_review/phase2_report.json`. Checked boxes mean the stated review/evidence work is complete, including explicit exclusions and limitations; they do not mean every finding is resolved.
