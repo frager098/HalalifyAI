@@ -16,11 +16,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pandas as pd
-import requests
 import exchange_calendars as xc
+
+if TYPE_CHECKING:
+    import requests
 
 
 DEFAULT_CONFIG = "configs/phase8_market_data_collection_v1.json"
@@ -270,13 +272,16 @@ def collect(config_path: Path, root: Path, session: requests.Session | None = No
     output = root / config["output_root"] / dataset_version
     output.mkdir(parents=True, exist_ok=False)
     headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret}
-    client = session or requests.Session()
+    if session is None:
+        import requests
+
+        session = requests.Session()
 
     page_records: list[dict[str, Any]] = []
     collected: dict[str, list[dict[str, Any]]] = {}
     for adjustment in config["adjustments"]:
         pages, bars = _request_pages(
-            session=client,
+            session=session,
             headers=headers,
             config=config,
             adjustment=adjustment,
