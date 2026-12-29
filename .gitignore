@@ -75,6 +75,7 @@ reports/model_evaluation/
 /tmp/phase9_pytest/
 /tmp/phase9_final_fit_executed.ipynb
 /phase9_sec_inputs.zip
+/model_evaluation_v2_final_test_inputs.zip
 # Planning and research documents
 plan.md
 docs/plan.md
