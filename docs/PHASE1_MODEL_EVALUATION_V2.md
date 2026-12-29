@@ -23,7 +23,7 @@ The verified SEC financial observation must match the original filing, issuer, a
 
 - Use the four frozen walk-forward development folds for the existing v2 notebook. Training labels must finish strictly before the next validation block begins. Keep all stocks on each date together. Fit transforms and risk thresholds inside each training fold.
 - Compare return against the current Logistic Regression and momentum baselines. Compare risk against the current HistGradientBoosting and trailing-volatility baselines. The candidate must improve the primary metric on average and in at least three of four matched folds against the current learned baseline. For risk, also require no drop in average High recall and no increase in total High-to-Low errors. Apply these rules separately to each task.
-- Keep the existing development cutoff of 1 July 2024 for the current notebook. The previously viewed 2024–2025 periods and the January–September 2026 benchmark evaluation cannot serve as a fresh final test. A fresh window is **pending**. Register its exact dates, eligible sources, and evaluation protocol before viewing outcomes. Lock the candidate using development evidence and access the new test once.
+- Keep the existing development cutoff of 1 July 2024 for the current notebook. The previously viewed 2024–2025 periods and the January–September 2026 benchmark evaluation cannot serve as a fresh final test. [Phase 3](PHASE3_MODEL_EVALUATION_V2.md) records the locked candidates and the reserved 2027 test period.
 - Maintain the current app models while evaluating challengers. Listwise scores can be assessed for ranking. Any change to the app's three-probability output requires a separate decision.
 
 ## Branch references

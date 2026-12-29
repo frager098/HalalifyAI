@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "reserved_unopened",
+  "locked_on": "2026-12-29",
+  "branch": "feature/model-evaluation-v2",
+  "decision_time": "after_session_close",
+  "exchange_calendar": "XNYS",
+  "horizon_trading_sessions": 20,
+  "reference_universe": "existing Phase 9 50-stock research universe and eligibility rules",
+  "return": {
+    "model_version": "phase9_return_v1",
+    "inputs": "market_only",
+    "feature_specification": "configs/phase9_inference_contract_v1.json",
+    "feature_specification_sha256": "ab34578bc52baabea820d8536bdae3c43bf637c14ed7ddaaac879d77bba170e7",
+    "artifact_sha256": "e7c0e21f644363f069ffd9d52a2bf0c299fed7cd043e80ba844779ae700d401c",
+    "estimator": "LogisticRegression with fitted StandardScaler",
+    "C": 0.1,
+    "training_last_target_end": "2024-06-28",
+    "ranking_score": "P(Higher) - P(Lower)",
+    "primary_metric": "mean within-date Spearman",
+    "comparison": "20-session momentum on identical return rows"
+  },
+  "risk": {
+    "procedure": "20-session trailing realized volatility",
+    "inputs": ["volatility_20d"],
+    "threshold_source": "configs/phase8_procedure_freeze_v1.json",
+    "threshold_source_sha256": "a19fcc1e5b1014c250dcd6dd5fe378ca48880cd8e8baa66fc39a010d73d47d2f",
+    "training_last_target_end": "2025-12-31",
+    "low_upper_inclusive": 0.18488299831813548,
+    "medium_upper_inclusive": 0.2816141905811629,
+    "primary_metric": "macro F1",
+    "safety_metrics": ["high-risk recall", "high-to-low error count and rate"]
+  },
+  "test": {
+    "first_prediction_date_inclusive": "2027-01-04",
+    "last_prediction_date_inclusive": "2027-03-31",
+    "date_rule": "Standard XNYS sessions within the inclusive bounds. Keep the boundaries fixed.",
+    "market_source": "Audited Alpaca SIP adjusted daily prices and SPY on the shared exchange calendar",
+    "warmup_rule": "Allow earlier bars only to build causal features. Exclude dates outside the test window from scoring.",
+    "outcome_rule": "Wait for all 20 subsequent exchange sessions after the last prediction date. Post-window bars provide outcomes only.",
+    "model_access": "Run inference on eligible after-close features using the frozen procedures. Keep labels separate until scoring.",
+    "evaluation_rule": "Score once after protocol and input checks. Record missing coverage and exact matched keys. Reuse no test outcomes for training, tuning, feature selection, or threshold changes.",
+    "outcomes_opened": false,
+    "evaluation_run": false
+  },
+  "four_way_development_report_sha256": "962dc29dad6f6456b9c432f60b5bfd7d3ec4bf093466eacb9dc620338d4f8738"
+}
