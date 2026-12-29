@@ -13,4 +13,12 @@ The SEC 8-K sources differ by four or five hours for 139 acceptance timestamps. 
 
 The October ZIP lacks 68 referenced history pages. The verified results cover the exact filings checked above. Continuous historical ticker and exchange identity for every market row requires additional evidence. GDELT supplies an archive observation time. The audit leaves publisher publication time and independent reproduction of ticker-level GDELT tone open. There were 3,726 stock-date rows with archive batches and no scored news. Keep those distinct from neutral sentiment.
 
-The local audit report is `reports/model_evaluation/model_evaluation_v2/phase2_input_audit_v1.json`. It records input checksums and accession-level exceptions. No source data, labels, or production models changed. Before the four-way comparison, record the common development cohort and verify that the GDELT ticker-level tone can be traced back to the archived inputs.
+The local audit report is `reports/model_evaluation/model_evaluation_v2/phase2_input_audit_v1.json`. It records input checksums and accession-level exceptions. No source data, labels, or production models changed.
+
+## Verified scores and shared development dataset
+
+The archived headline filters, ticker matching, deduplication, and session assignment from sentiment commit `704b9ca` reproduced the daily tone, article counts, and archive coverage for all **56,500 development stock-date rows**. The largest score difference was below 10⁻¹⁶. The 2024 export was restricted to New York archive dates before 1 July.
+
+The shared dataset at `data/processed/model_inputs/phase2_four_way_development_v1/development_dataset.csv` has **54,500 rows across 50 stocks**, from 2 January 2020 to 30 May 2024. The last outcome ends 28 June 2024. There are 44,386 rows with verified SEC financials, 50,895 with GDELT scores, and 597 with SEC 8-K scores. Blank scores represent missing observations. An observed neutral score remains zero.
+
+The adjacent `manifest.json` records source checksums, feature lists, and matching row hashes for all four walk-forward folds. Each model task uses the same train and validation rows across market only, market + SEC, market + sentiment, and market + both. Training outcomes end before each validation period. Fit imputation and risk cutoffs inside each training fold. The data files are Git-ignored. The four-way training run and the final test are still pending.
