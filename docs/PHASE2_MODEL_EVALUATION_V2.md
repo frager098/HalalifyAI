@@ -21,4 +21,17 @@ The archived headline filters, ticker matching, deduplication, and session assig
 
 The shared dataset at `data/processed/model_inputs/phase2_four_way_development_v1/development_dataset.csv` has **54,500 rows across 50 stocks**, from 2 January 2020 to 30 May 2024. The last outcome ends 28 June 2024. There are 44,386 rows with verified SEC financials, 50,895 with GDELT scores, and 597 with SEC 8-K scores. Blank scores represent missing observations. An observed neutral score remains zero.
 
-The adjacent `manifest.json` records source checksums, feature lists, and matching row hashes for all four walk-forward folds. Each model task uses the same train and validation rows across market only, market + SEC, market + sentiment, and market + both. Training outcomes end before each validation period. Fit imputation and risk cutoffs inside each training fold. The data files are Git-ignored. The four-way training run and the final test are still pending.
+The adjacent `manifest.json` records source checksums, feature lists, and matching row hashes for all four walk-forward folds. Each model task uses the same train and validation rows across market only, market + SEC, market + sentiment, and market + both. Training outcomes end before each validation period. Fit imputation and risk cutoffs inside each training fold. The data files are Git-ignored.
+
+## Four-way development results
+
+The [comparison runner](../src/model_training/four_way_comparison_v1.py) completed 152 fold results on the shared 2020–2024 development data. Its local output is `reports/model_evaluation/model_evaluation_v2/four_way_comparison_v1.json`. The final test stayed closed.
+
+| Inputs | Best return rank correlation | Best learned risk macro F1 |
+| --- | --- | --- |
+| Market only | 0.00756 · listwise ranker | 0.53016 · ordinal logistic |
+| Market + SEC | −0.00109 · listwise ranker | 0.53080 · ordinal logistic |
+| Market + sentiment | 0.00833 · listwise ranker | 0.53028 · ordinal logistic |
+| Market + both | −0.00174 · ordinal logistic | 0.53030 · ordinal logistic |
+
+Sentiment improved the listwise ranker in three of four paired folds, but the mean gain was only 0.00077 and overall rank association remained close to zero. For risk, the simple trailing-volatility benchmark scored 0.54083 and had 1,055 High-to-Low errors. The best learned risk model scored 0.53080 and had 1,281 such errors. The narrower common training history differs from the earlier v2 market/SEC run.
